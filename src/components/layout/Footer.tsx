@@ -40,55 +40,10 @@ export default function Footer() {
           {/* Directory Columns (8 Columns) */}
           <div className="md:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-8 text-xs">
 
-            {/* Column 1: Shop / Catalogue */}
+            {/* Column 1: Client Care */}
             <div>
               <span className="text-[11px] font-mono uppercase tracking-widest text-snoov-charcoal font-semibold block mb-4">
-                01 / CATALOGUE
-              </span>
-              <ul className="space-y-3 text-snoov-muted">
-                <li>
-                  <Link href="/collections" className="hover:text-snoov-green transition-colors">
-                    All Collections
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/coming-soon" className="hover:text-snoov-green transition-colors text-snoov-green font-medium flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#580D1A] animate-pulse" />
-                    <span>Drop 02 (Coming Soon)</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/collections?filter=new" className="hover:text-snoov-green transition-colors text-snoov-green font-medium">
-                    New Arrivals (SS26)
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/collections/pants" className="hover:text-snoov-green transition-colors">
-                    Cargo & Relaxed Pants
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/collections/hoodies" className="hover:text-snoov-green transition-colors">
-                    Fine-Gauge Knitwear
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/collections/outerwear" className="hover:text-snoov-green transition-colors">
-                    Outerwear & Trench
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/collections/accessories" className="hover:text-snoov-green transition-colors">
-                    Vegetable-Tanned Leather
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Column 2: Client Care */}
-            <div>
-              <span className="text-[11px] font-mono uppercase tracking-widest text-snoov-charcoal font-semibold block mb-4">
-                02 / CLIENT CARE
+                01 / CLIENT CARE
               </span>
               <ul className="space-y-3 text-snoov-muted">
                 <li>
@@ -129,10 +84,10 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Column 3: Brand & Connect */}
+            {/* Column 2: Brand & Connect */}
             <div>
               <span className="text-[11px] font-mono uppercase tracking-widest text-snoov-charcoal font-semibold block mb-4">
-                03 / BRAND
+                02 / BRAND
               </span>
               <ul className="space-y-3 text-snoov-muted">
                 <li>
@@ -180,6 +135,45 @@ export default function Footer() {
               </ul>
             </div>
 
+            {/* Column 3: Legal & Policies */}
+            <div>
+              <span className="text-[11px] font-mono uppercase tracking-widest text-snoov-charcoal font-semibold block mb-4">
+                03 / LEGAL & POLICIES
+              </span>
+              <ul className="space-y-3 text-snoov-muted">
+                <li>
+                  <Link href="/privacy" className="hover:text-snoov-green transition-colors">
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/terms-and-conditions" className="hover:text-snoov-green transition-colors">
+                    Terms & Conditions
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/cookie-policy" className="hover:text-snoov-green transition-colors">
+                    Cookie Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/accessibility" className="hover:text-snoov-green transition-colors">
+                    Accessibility Statement
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/sustainability" className="hover:text-snoov-green transition-colors">
+                    Traceability & Audit
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/shipping-returns" className="hover:text-snoov-green transition-colors">
+                    Shipping & Exchange Terms
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
           </div>
 
         </div>
@@ -188,24 +182,10 @@ export default function Footer() {
         {/* Bottom Legal & Copyright Bar */}
         <div className="pt-8 mt-4 border-t border-snoov-border flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] font-mono text-snoov-muted uppercase tracking-wider text-center sm:text-left">
           <div>
-            © {new Date().getFullYear()} ALL RIGHTS RESERVED.
+            © {new Date().getFullYear()} BEYOND HUMANS (A UNIT OF KOLOSSAL). ALL RIGHTS RESERVED.
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-center">
-            <Link href="/privacy" className="hover:text-snoov-charcoal transition-colors">
-              Privacy Policy
-            </Link>
-            <Link href="/terms-and-conditions" className="hover:text-snoov-charcoal transition-colors">
-              Terms & Conditions
-            </Link>
-            <Link href="/cookie-policy" className="hover:text-snoov-charcoal transition-colors">
-              Cookie Policy
-            </Link>
-            <Link href="/accessibility" className="hover:text-snoov-charcoal transition-colors">
-              Accessibility
-            </Link>
-            <Link href="/sustainability" className="hover:text-snoov-charcoal transition-colors">
-              Traceability & Audit
-            </Link>
+          <div className="text-[10px] font-mono text-neutral-400 tracking-wider">
+            PAN-INDIA EXPRESS &bull; GST COMPLIANT INVOICING
           </div>
         </div>
 
