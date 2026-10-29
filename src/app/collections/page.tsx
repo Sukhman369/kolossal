@@ -78,7 +78,7 @@ export default async function CollectionsPage() {
               ALL COLLECTIONS
             </h1>
             <p className="text-xs sm:text-sm font-light text-neutral-600 max-w-xl leading-relaxed">
-              Every garment and artifact engineered by Beyond Humans. Designed with architectural proportions, 
+              Every garment and artifact engineered by Beyond Humans. Designed with architectural proportions,
               custom-milled textiles, and zero seasonal obsolescence.
             </p>
           </div>
@@ -142,7 +142,7 @@ export default async function CollectionsPage() {
                   className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                
+
                 {/* Item Count Pill */}
                 <div className="absolute top-4 right-4 px-3.5 py-1 rounded-full bg-white/95 border border-[#580D1A]/20 backdrop-blur-md text-[10px] font-mono text-[#580D1A] font-semibold shadow-sm">
                   {col.itemCount}

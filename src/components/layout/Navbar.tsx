@@ -16,6 +16,7 @@ export default function Navbar() {
   const isHome = pathname === '/';
   const { cart, openCart } = useCart();
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isAtTop, setIsAtTop] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // 3D B Letter Intro Animation States
@@ -87,14 +88,19 @@ export default function Navbar() {
     }
   };
 
-  // Scroll detection
+  // Scroll detection - header hides on scroll and reappears when reaching the top
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 15);
+      const currentScrollY = window.scrollY;
+      setIsScrolled(currentScrollY > 15);
+      setIsAtTop(currentScrollY <= 20);
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const isHeaderVisible = isAtTop || mobileMenuOpen;
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -129,21 +135,27 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Top Announcement Bar */}
-      <div className="fixed top-0 left-0 right-0 z-50 h-8 sm:h-9 bg-[#580D1A] text-[#FAF9F7] flex items-center justify-center px-4 shadow-sm select-none">
-        <p className="text-[9px] sm:text-[10px] md:text-[11px] font-mono tracking-[0.18em] sm:tracking-[0.25em] uppercase font-medium truncate sm:whitespace-normal">
-          COMPLIMENTARY WORLDWIDE EXPRESS OVER $250 &bull; DROP 001 ARCHIVES LIVE
-        </p>
-      </div>
-
-      {/* Main Navigation Header */}
-      <header
-        className={`fixed top-8 sm:top-9 left-0 right-0 z-40 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-[#FAF9F7]/95 backdrop-blur-md border-b border-neutral-200/80 shadow-xs py-2 sm:py-2.5'
-            : 'bg-[#FAF9F7]/85 backdrop-blur-sm border-b border-neutral-200/40 py-3 sm:py-3.5'
+      {/* Top Fixed Header Wrapper with slide out on scroll */}
+      <div
+        className={`fixed top-0 left-0 right-0 z-40 transition-transform duration-300 ease-in-out ${
+          isHeaderVisible ? 'translate-y-0' : '-translate-y-full'
         }`}
       >
+        {/* Top Announcement Bar */}
+        <div className="w-full h-8 sm:h-9 bg-[#580D1A] text-[#FAF9F7] flex items-center justify-center px-4 shadow-sm select-none">
+          <p className="text-[9px] sm:text-[10px] md:text-[11px] font-mono tracking-[0.18em] sm:tracking-[0.25em] uppercase font-medium truncate sm:whitespace-normal">
+            COMPLIMENTARY WORLDWIDE EXPRESS OVER $250 &bull; DROP 001 ARCHIVES LIVE
+          </p>
+        </div>
+
+        {/* Main Navigation Header */}
+        <header
+          className={`w-full transition-all duration-300 ${
+            isScrolled
+              ? 'bg-[#FAF9F7]/95 backdrop-blur-md border-b border-neutral-200/80 shadow-xs py-2 sm:py-2.5'
+              : 'bg-[#FAF9F7]/85 backdrop-blur-sm border-b border-neutral-200/40 py-3 sm:py-3.5'
+          }`}
+        >
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between h-14 sm:h-16">
           {/* =========================================================================
               LEFT COLUMN: Mobile Menu Trigger + Desktop Left Navigation
@@ -300,6 +312,7 @@ export default function Navbar() {
           </div>
         </div>
       </header>
+      </div>
 
       {/* =========================================================================
           MOBILE DRAWER MENU (Smooth Slide-In overlay)
