@@ -19,7 +19,10 @@ export default function Footer() {
                   BEYOND HUMANS
                 </span>
               </Link>
-              <span className="text-[10px] font-mono tracking-widest text-snoov-green uppercase font-semibold block mt-1">
+              <span className="text-[11px] font-mono tracking-wider text-[#580D1A] font-semibold block mt-1">
+                A unit of Kolossal
+              </span>
+              <span className="text-[10px] font-mono tracking-widest text-snoov-green uppercase font-semibold block mt-1.5">
                 INDUSTRIAL AREA, CHANDIGARH, INDIA · EST. 2026
               </span>
               <p className="mt-4 text-xs text-snoov-muted leading-relaxed font-sans max-w-sm">
