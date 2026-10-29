@@ -16,34 +16,22 @@ export default function FeaturedDrop({ products }: { products: Product[] }) {
       );
 
   return (
-    <section id="featured-drop" className="py-16 sm:py-24 md:py-32 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto bg-[#FAF9F7]">
-      {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-16 pb-6 sm:pb-8 border-b border-neutral-200/80 gap-6">
-        <div className="space-y-2">
-          <div className="text-[11px] font-mono tracking-[0.25em] text-[#580D1A] uppercase font-semibold">
-            CURATED CATALOG // DROP 001
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-neutral-950">
-            ARCHITECTURAL ESSENTIALS
-          </h2>
-        </div>
-
-        {/* Category Filters */}
-        <div className="flex flex-wrap items-center gap-2">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-2.5 rounded-full text-[11px] font-mono uppercase tracking-[0.2em] transition-all duration-300 ${
-                activeCategory === cat
-                  ? 'bg-[#580D1A] text-white font-semibold shadow-md shadow-[#580D1A]/20'
-                  : 'bg-white border border-neutral-200 text-neutral-600 hover:border-[#580D1A] hover:text-[#580D1A]'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
+    <section id="featured-drop" className="pt-8 sm:pt-10 md:pt-12 pb-16 sm:pb-24 md:pb-28 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto bg-[#FAF9F7]">
+      {/* Category Filters */}
+      <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-8 sm:mb-10 pb-4 border-b border-neutral-200/60">
+        {categories.map((cat) => (
+          <button
+            key={cat}
+            onClick={() => setActiveCategory(cat)}
+            className={`px-4 py-2.5 rounded-full text-[11px] font-mono uppercase tracking-[0.2em] transition-all duration-300 ${
+              activeCategory === cat
+                ? 'bg-[#580D1A] text-white font-semibold shadow-md shadow-[#580D1A]/20'
+                : 'bg-white border border-neutral-200 text-neutral-600 hover:border-[#580D1A] hover:text-[#580D1A]'
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
       </div>
 
       {/* Product Grid */}
