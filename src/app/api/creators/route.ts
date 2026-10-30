@@ -24,6 +24,8 @@ export interface CreatorApplicationParams {
   portfolioUrl?: string;
   note?: string;
   applicationId: string;
+  status?: 'pending' | 'approved' | 'seeded' | 'rejected';
+  createdAt?: string;
 }
 
 const DATA_DIR = path.join(process.cwd(), 'data');
@@ -159,6 +161,8 @@ export async function POST(req: NextRequest) {
       portfolioUrl: portfolioUrl?.trim() || undefined,
       note: note?.trim() || undefined,
       applicationId,
+      status: 'pending',
+      createdAt: new Date().toISOString(),
     };
 
     // Save locally
