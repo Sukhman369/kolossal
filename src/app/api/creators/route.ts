@@ -1,10 +1,30 @@
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs/promises';
 import path from 'path';
-import {
-  syncCreatorApplicationToShopify,
-  CreatorApplicationParams,
-} from '@/lib/commerce/shopify-customers';
+
+export interface CreatorApplicationParams {
+  name: string;
+  email?: string;
+  phone?: string;
+  address: {
+    street: string;
+    city: string;
+    state?: string;
+    postalCode: string;
+    country: string;
+  };
+  customCode: string;
+  seedingSize?: string;
+  socials: {
+    instagram: string;
+    youtube?: string;
+    facebook?: string;
+    linkedin?: string;
+  };
+  portfolioUrl?: string;
+  note?: string;
+  applicationId: string;
+}
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 const DATA_FILE = path.join(DATA_DIR, 'creator-applications.json');
@@ -145,15 +165,11 @@ export async function POST(req: NextRequest) {
     applications.push(record);
     await saveApplications(applications);
 
-    // Sync to Shopify Admin Customers API
-    const shopifyResult = await syncCreatorApplicationToShopify(record);
-
     return NextResponse.json({
       success: true,
       message: 'Application lodged successfully.',
       applicationId,
       customCode: sanitizedCode,
-      syncedToShopify: shopifyResult.synced,
       isExisting: false,
     });
   } catch (error) {
