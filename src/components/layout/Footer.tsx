@@ -23,12 +23,6 @@ export default function Footer() {
                 A conscious luxury streetwear brand focused on intentional cuts, tactile organic textiles, and enduring silhouette design.
               </p>
             </div>
-
-            <div className="mt-8 pt-6 border-t border-snoov-border/60">
-              <span className="text-[10px] font-mono text-snoov-charcoal/80 uppercase tracking-widest">
-                VERIFIED SUSTAINABLE STANDARDS · GOTS & EUROPEAN FLAX®
-              </span>
-            </div>
           </div>
 
           {/* Directory Columns (8 Columns) */}
