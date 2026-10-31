@@ -144,26 +144,6 @@ export default async function GarmentCarePage() {
                   </a>
                 </nav>
               </div>
-
-              {/* Repair Program Box */}
-              <div className="p-6 bg-snoov-charcoal text-snoov-canvas rounded-base border border-snoov-charcoal space-y-3">
-                <span className="text-[10px] font-mono tracking-widest uppercase text-snoov-sand/70 block">
-                  LIFETIME CIRCULARITY
-                </span>
-                <h4 className="font-serif text-lg font-normal text-snoov-canvas">
-                  Free Seam & Stitch Repair
-                </h4>
-                <p className="text-xs text-snoov-sand/80 leading-relaxed font-sans">
-                  If a seam relaxes or a rivet requires replacement over the life of your garment, our Chandigarh team will repair it free of charge.
-                </p>
-                <a
-                  href={`mailto:${contactEmail}?subject=Garment%20Repair%20Request`}
-                  className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-snoov-canvas underline decoration-snoov-sand/40 hover:decoration-snoov-canvas transition-colors pt-2"
-                >
-                  <span>Request Garment Repair</span>
-                  <span>↗</span>
-                </a>
-              </div>
             </div>
           </aside>
 
