@@ -19,9 +19,6 @@ export default function Footer() {
                   BEYOND HUMANS
                 </span>
               </Link>
-              <span className="text-[11px] font-mono tracking-wider text-[#580D1A] font-semibold block mt-1">
-                A unit of Kolossal
-              </span>
               <p className="mt-4 text-xs text-snoov-muted leading-relaxed font-sans max-w-sm">
                 A conscious luxury streetwear brand focused on intentional cuts, tactile organic textiles, and enduring silhouette design.
               </p>
