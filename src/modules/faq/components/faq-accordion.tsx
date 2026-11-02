@@ -17,7 +17,7 @@ const FAQ_DATA: FAQItem[] = [
     category: "orders",
     question: "How do limited capsule drops work?",
     answer:
-      "To eliminate overproduction and deadstock waste, BEYOND HUMANS releases garments in strictly disciplined capsule editions. Once an edition is archived, it is rarely restocked. Follow @beyondhumans.official on Instagram or join our community for private drop access.",
+      "To eliminate overproduction and deadstock waste, BEYOND HUMANS releases garments in strictly disciplined capsule editions. Once an edition is archived, it is rarely restocked. Follow @beyondhumans.bh on Instagram or join our community for private drop access.",
   },
   {
     id: "order-modifications",
@@ -52,9 +52,9 @@ const FAQ_DATA: FAQItem[] = [
   {
     id: "international-ddp",
     category: "shipping",
-    question: "Do you ship internationally, and are customs duties included (DDP)?",
+    question: "Do you ship internationally?",
     answer:
-      "Yes, we ship globally via DHL Express and FedEx Priority. For the US, UK, EU, UAE, and Canada, orders are dispatched Delivery Duty Paid (DDP)—all import duties and tariffs are prepaid by BEYOND HUMANS with zero surprise fees on delivery.",
+      "Worldwide shipping is currently being finalized and will launch very soon. Currently, we ship across all serviceable pin codes in India via Blue Dart Express and premium logistics partners with real-time end-to-end tracking.",
   },
 
   // 03. Sizing & Silhouettes
@@ -98,11 +98,11 @@ const FAQ_DATA: FAQItem[] = [
       "We use 100% GOTS certified organic rain-fed cotton (380–550 GSM), European Flax® certified natural linen, and non-toxic Oeko-Tex Standard 100 botanical dyes with zero harmful chemical runoff.",
   },
   {
-    id: "lifetime-repair",
+    id: "fabric-care",
     category: "sustainability",
-    question: "Does BEYOND HUMANS offer complimentary garment repairs?",
+    question: "How do I care for and preserve my garments?",
     answer:
-      "Yes. Every piece is built for years of wear. If a seam relaxes or hardware requires maintenance, our Chandigarh workshop provides complimentary artisan repairs. Visit our Garment Care page to initiate a service.",
+      "To preserve the tactile structure, color integrity, and longevity of our heavyweight organic fabrics, we recommend turning garments inside out, washing in cold water (30°C / 86°F) on a gentle cycle, and laying flat to air dry. Visit our dedicated Garment Care page for complete protocols.",
   },
 ]
 
