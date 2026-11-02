@@ -120,3 +120,4 @@ export async function DELETE(req: MedusaRequest, res: MedusaResponse) {
     res.status(500).json({ error: "Failed to delete subscriber" });
   }
 }
+
