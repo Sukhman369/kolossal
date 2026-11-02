@@ -111,7 +111,7 @@ export default function ComingSoon3DScene({
   return (
     <div
       ref={containerRef}
-      className={className || "relative w-full h-full flex items-center justify-center cursor-grab active:cursor-grabbing select-none"}
+      className={className || "relative w-full h-full flex items-center justify-center cursor-grab active:cursor-grabbing select-none touch-pan-y"}
     >
       {/* Deep atmospheric maroon radial halo */}
       <div
