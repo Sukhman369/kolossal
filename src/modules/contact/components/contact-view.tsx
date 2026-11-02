@@ -105,20 +105,43 @@ export default function ContactView() {
 
             {/* Community IG */}
             <a
-              href="https://www.instagram.com/beyondhumans.com/"
+              href="https://www.instagram.com/beyondhumans.bh/"
               target="_blank"
               rel="noreferrer"
               className="group p-5 bg-snoov-sand/40 hover:bg-snoov-sand/80 border border-snoov-border rounded-base flex items-center justify-between transition-all duration-300 block"
             >
               <div className="space-y-1">
                 <span className="text-xs font-mono font-bold text-snoov-charcoal uppercase block">
-                  INSTAGRAM COMMUNITY DM
+                  INSTAGRAM COMMUNITY
                 </span>
                 <span className="text-xs font-mono text-snoov-green block font-semibold">
-                  @beyondhumans.official
+                  @beyondhumans.bh
                 </span>
                 <p className="text-xs text-snoov-muted font-sans">
-                  Tag us in your fits or pitch creative community projects.
+                  Follow our latest drop archives and community features.
+                </p>
+              </div>
+              <span className="text-base text-snoov-charcoal group-hover:translate-x-1 transition-transform">
+                ↗
+              </span>
+            </a>
+
+            {/* Official Facebook */}
+            <a
+              href="https://www.facebook.com/profile.php?id=61595978014150"
+              target="_blank"
+              rel="noreferrer"
+              className="group p-5 bg-snoov-sand/40 hover:bg-snoov-sand/80 border border-snoov-border rounded-base flex items-center justify-between transition-all duration-300 block"
+            >
+              <div className="space-y-1">
+                <span className="text-xs font-mono font-bold text-snoov-charcoal uppercase block">
+                  FACEBOOK PAGE
+                </span>
+                <span className="text-xs font-mono text-snoov-green block font-semibold">
+                  Beyond Humans Official
+                </span>
+                <p className="text-xs text-snoov-muted font-sans">
+                  Connect with our brand community and updates.
                 </p>
               </div>
               <span className="text-base text-snoov-charcoal group-hover:translate-x-1 transition-transform">
@@ -128,13 +151,24 @@ export default function ContactView() {
 
           </div>
 
-          {/* Headquarters Coordinates Box */}
-          <div className="p-6 bg-snoov-sand/20 border border-snoov-border rounded-base space-y-3 font-mono text-xs text-snoov-charcoal">
-            <span className="text-[10px] uppercase text-snoov-green font-semibold block">
-              HEADQUARTERS & DISPATCH
-            </span>
-            
+          {/* Headquarters Coordinates & Hours Box */}
+          <div className="p-6 bg-snoov-sand/20 border border-snoov-border rounded-base space-y-4 font-mono text-xs text-snoov-charcoal">
             <div className="space-y-1">
+              <span className="text-[10px] uppercase text-snoov-green font-semibold block">
+                CONCIERGE WORKING HOURS
+              </span>
+              <strong className="block text-sm font-bold text-snoov-charcoal">
+                9:00 AM – 8:00 PM IST
+              </strong>
+              <span className="text-[11px] text-snoov-muted block">
+                Monday through Saturday · Rapid Desk Response
+              </span>
+            </div>
+
+            <div className="pt-2 border-t border-snoov-border/60 space-y-1">
+              <span className="text-[10px] uppercase text-snoov-green font-semibold block">
+                HEADQUARTERS & DISPATCH
+              </span>
               <strong className="block text-[11px] uppercase">BEYOND HUMANS · CHANDIGARH (TRICITY)</strong>
               <span className="text-[11px] text-snoov-muted block">30.7333° N, 76.7794° E</span>
               <span className="text-[11px] text-snoov-muted block">Industrial Area, Chandigarh 160002, India</span>

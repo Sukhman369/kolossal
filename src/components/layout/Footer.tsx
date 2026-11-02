@@ -95,8 +95,14 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <a href="https://www.instagram.com/beyondhumans.official/" target="_blank" rel="noreferrer" className="hover:text-snoov-green transition-colors flex items-center gap-1.5">
-                    <span>Instagram (@beyondhumans.official)</span>
+                  <a href="https://www.instagram.com/beyondhumans.bh/" target="_blank" rel="noreferrer" className="hover:text-snoov-green transition-colors flex items-center gap-1.5">
+                    <span>Instagram (@beyondhumans.bh)</span>
+                    <span className="text-[10px]">↗</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.facebook.com/profile.php?id=61595978014150" target="_blank" rel="noreferrer" className="hover:text-snoov-green transition-colors flex items-center gap-1.5">
+                    <span>Facebook</span>
                     <span className="text-[10px]">↗</span>
                   </a>
                 </li>
