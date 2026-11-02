@@ -232,7 +232,7 @@ export default function CreatorsPage() {
             Personalized Discount
           </h3>
           <p className="text-xs text-neutral-600 font-light leading-relaxed">
-            Choose your custom code (e.g. <span className="font-mono font-semibold text-[#580D1A]">ALEX10</span>). Your followers receive 10%–15% off architectural streetwear garments.
+            Choose your custom code (e.g. <span className="font-mono font-semibold text-[#580D1A]">BH_ALEX</span>). Your followers receive exclusive community privilege on architectural streetwear garments.
           </p>
         </div>
 
@@ -242,13 +242,13 @@ export default function CreatorsPage() {
             <DollarSign className="w-5 h-5" />
           </div>
           <span className="text-[10px] font-mono tracking-widest text-neutral-400 uppercase block font-semibold">
-            03 / COMMISSIONS
+            03 / REWARDS
           </span>
           <h3 className="text-sm font-bold uppercase tracking-wide text-neutral-950">
-            10%–15% Cash Royalties
+            Affiliate Royalties
           </h3>
           <p className="text-xs text-neutral-600 font-light leading-relaxed">
-            Earn continuous commissions on every sale tracked to your code or referral link, paid monthly via PayPal, Wise, or direct bank transfer.
+            Earn ongoing royalties on every sale tracked to your code or referral link, paid directly via your preferred payout method.
           </p>
         </div>
 
@@ -309,7 +309,7 @@ export default function CreatorsPage() {
           </div>
 
           <p className="text-xs text-neutral-500 font-mono max-w-md mx-auto leading-relaxed">
-            Upon approval, your vanity code will activate in our Shopify engine, and your first garment allocation package will be prepared for dispatch.
+            Upon approval, your vanity code will activate in our store engine, and your first garment allocation package will be prepared for dispatch.
           </p>
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -565,7 +565,7 @@ export default function CreatorsPage() {
                     required
                     name="customCode"
                     maxLength={12}
-                    placeholder="e.g. ARYAN10 or KABIR15"
+                    placeholder="e.g. ARYAN or KABIR"
                     value={formData.customCode}
                     onChange={handleInputChange}
                     className="w-full bg-neutral-50 border border-neutral-300 rounded-xl px-4 py-3 text-sm font-mono tracking-widest uppercase text-[#580D1A] font-bold placeholder:text-neutral-400 placeholder:font-normal focus:outline-none focus:border-[#580D1A] focus:bg-white transition-all"
@@ -577,7 +577,7 @@ export default function CreatorsPage() {
                     <span className="text-[#580D1A] font-bold">
                       {formData.customCode || '[YOUR_CODE]'}
                     </span>{' '}
-                    for 10%–15% privilege.
+                    for exclusive community privilege.
                   </span>
                   <span>{formData.customCode.length}/12</span>
                 </div>
