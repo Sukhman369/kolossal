@@ -1,16 +1,16 @@
 # Graph Report - kolossal  (2026-11-02)
 
 ## Corpus Check
-- 123 files · ~64,444 words
+- 123 files · ~64,632 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 756 nodes · 973 edges · 69 communities (45 shown, 24 thin omitted)
+- 758 nodes · 976 edges · 69 communities (45 shown, 24 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 1 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `0d0c33ac`
+- Built from commit: `d1cc4d8c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -45,7 +45,7 @@
 - Medusa Admin Creators Dashboard Extension
 - Contact & Inquiries View
 - Order Tracking & Status Form
-- NavBrand3DIntro.tsx
+- app/page.tsx
 - Shopify Customer Sync Legacy Utilities
 - Admin Order Invoice Widget
 - Admin India Standards Widget
@@ -105,7 +105,7 @@
 
 ### Community 0 - "commerce/index.ts"
 Cohesion: 0.06
-Nodes (35): CartPage(), CheckoutPage(), COUNTRY_CODE_MAP, COLLECTION_INFO, CollectionPage(), CollectionPageProps, generateMetadata(), resolveCollectionInfo() (+27 more)
+Nodes (37): CartPage(), CheckoutPage(), COUNTRY_CODE_MAP, COLLECTION_INFO, CollectionPage(), CollectionPageProps, generateMetadata(), resolveCollectionInfo() (+29 more)
 
 ### Community 1 - "Commerce Adapter & Cart State"
 Cohesion: 0.10
@@ -207,9 +207,9 @@ Nodes (3): metadata, ContactView(), INQUIRY_TOPICS
 Cohesion: 0.40
 Nodes (3): metadata, OrderTrackerForm(), TrackingResult
 
-### Community 30 - "NavBrand3DIntro.tsx"
-Cohesion: 0.43
-Nodes (6): NavBrand3DIntro, createBShape(), easeInOutCubic(), easeOutBack(), NavBrand3DIntro(), NavBrand3DIntroProps
+### Community 30 - "app/page.tsx"
+Cohesion: 0.25
+Nodes (6): BrandManifesto(), HeroBannerPlaceholder(), SLIDES, CATEGORIES, FeaturedDrop(), matchCategory()
 
 ### Community 54 - "devDependencies"
 Cohesion: 0.07
@@ -240,7 +240,7 @@ Cohesion: 0.33
 Nodes (5): Custom API Routes, Middleware, Parameters, Supported HTTP methods, Using the container
 
 ## Knowledge Gaps
-- **339 isolated node(s):** `{ MetadataStorage }`, `{ loadEnv }`, `name`, `version`, `description` (+334 more)
+- **340 isolated node(s):** `{ MetadataStorage }`, `{ loadEnv }`, `name`, `version`, `description` (+335 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **24 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -252,9 +252,9 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `outputs` connect `Turborepo Pipeline Configuration` to `Next.js Configuration & Lookbook Page`?**
   _High betweenness centrality (0.012) - this node is a cross-community bridge._
 - **What connects `{ MetadataStorage }`, `{ loadEnv }`, `name` to the rest of the system?**
-  _339 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _340 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `commerce/index.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.06240084611316764 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06440677966101695 - nodes in this community are weakly interconnected._
 - **Should `Commerce Adapter & Cart State` be split into smaller, more focused modules?**
   _Cohesion score 0.0996078431372549 - nodes in this community are weakly interconnected._
 - **Should `backend/package.json` be split into smaller, more focused modules?**

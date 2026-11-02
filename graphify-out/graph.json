@@ -30,6 +30,19 @@
       "source_location": "L6"
     },
     {
+      "id": "src_components_layout_navbrand3dintro_navbrand3dintroprops",
+      "label": "NavBrand3DIntroProps",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "commerce/index.ts",
+      "file_type": "code",
+      "norm_label": "navbrand3dintroprops",
+      "source_file": "src/components/layout/NavBrand3DIntro.tsx",
+      "source_location": "L6"
+    },
+    {
       "id": "src_components_products_collectionsproductgrid_collectionsproductgridprops",
       "label": "CollectionsProductGridProps",
       "_callable": true,
@@ -378,19 +391,6 @@
       "file_type": "code",
       "norm_label": "trackingresult",
       "source_file": "src/modules/order/components/order-tracker-form.tsx",
-      "source_location": "L6"
-    },
-    {
-      "id": "src_components_layout_navbrand3dintro_navbrand3dintroprops",
-      "label": "NavBrand3DIntroProps",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "NavBrand3DIntro.tsx",
-      "file_type": "code",
-      "norm_label": "navbrand3dintroprops",
-      "source_file": "src/components/layout/NavBrand3DIntro.tsx",
       "source_location": "L6"
     },
     {
@@ -777,18 +777,6 @@
       "source_location": "L61"
     },
     {
-      "id": "src_app_page_homepage",
-      "label": "HomePage()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "commerce/index.ts",
-      "file_type": "code",
-      "norm_label": "homepage()",
-      "source_file": "src/app/page.tsx",
-      "source_location": "L6"
-    },
-    {
       "id": "src_app_products_handle_page_generatemetadata",
       "label": "generateMetadata()",
       "_callable": true,
@@ -823,30 +811,6 @@
       "norm_label": "cartdrawer()",
       "source_file": "src/components/cart/CartDrawer.tsx",
       "source_location": "L9"
-    },
-    {
-      "id": "src_components_editorial_brandmanifesto_brandmanifesto",
-      "label": "BrandManifesto()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "commerce/index.ts",
-      "file_type": "code",
-      "norm_label": "brandmanifesto()",
-      "source_file": "src/components/editorial/BrandManifesto.tsx",
-      "source_location": "L3"
-    },
-    {
-      "id": "src_components_hero_herobannerplaceholder_herobannerplaceholder",
-      "label": "HeroBannerPlaceholder()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "commerce/index.ts",
-      "file_type": "code",
-      "norm_label": "herobannerplaceholder()",
-      "source_file": "src/components/hero/HeroBannerPlaceholder.tsx",
-      "source_location": "L26"
     },
     {
       "id": "src_components_layout_appshell_appshell",
@@ -885,6 +849,54 @@
       "source_location": "L14"
     },
     {
+      "id": "src_components_layout_navbrand3dintro_createbshape",
+      "label": "createBShape()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "commerce/index.ts",
+      "file_type": "code",
+      "norm_label": "createbshape()",
+      "source_file": "src/components/layout/NavBrand3DIntro.tsx",
+      "source_location": "L11"
+    },
+    {
+      "id": "src_components_layout_navbrand3dintro_easeinoutcubic",
+      "label": "easeInOutCubic()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "commerce/index.ts",
+      "file_type": "code",
+      "norm_label": "easeinoutcubic()",
+      "source_file": "src/components/layout/NavBrand3DIntro.tsx",
+      "source_location": "L51"
+    },
+    {
+      "id": "src_components_layout_navbrand3dintro_easeoutback",
+      "label": "easeOutBack()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "commerce/index.ts",
+      "file_type": "code",
+      "norm_label": "easeoutback()",
+      "source_file": "src/components/layout/NavBrand3DIntro.tsx",
+      "source_location": "L45"
+    },
+    {
+      "id": "src_components_layout_navbrand3dintro_navbrand3dintro",
+      "label": "NavBrand3DIntro()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "commerce/index.ts",
+      "file_type": "code",
+      "norm_label": "navbrand3dintro()",
+      "source_file": "src/components/layout/NavBrand3DIntro.tsx",
+      "source_location": "L55"
+    },
+    {
       "id": "src_components_products_collectionsproductgrid_collectionsproductgrid",
       "label": "CollectionsProductGrid()",
       "_callable": true,
@@ -895,18 +907,6 @@
       "norm_label": "collectionsproductgrid()",
       "source_file": "src/components/products/CollectionsProductGrid.tsx",
       "source_location": "L14"
-    },
-    {
-      "id": "src_components_products_featureddrop_featureddrop",
-      "label": "FeaturedDrop()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "commerce/index.ts",
-      "file_type": "code",
-      "norm_label": "featureddrop()",
-      "source_file": "src/components/products/FeaturedDrop.tsx",
-      "source_location": "L7"
     },
     {
       "id": "src_components_products_productcard_productcard",
@@ -2061,52 +2061,64 @@
       "source_location": "L22"
     },
     {
-      "id": "src_components_layout_navbrand3dintro_createbshape",
-      "label": "createBShape()",
+      "id": "src_app_page_homepage",
+      "label": "HomePage()",
       "_callable": true,
       "_origin": "ast",
       "community": 30,
-      "community_name": "NavBrand3DIntro.tsx",
+      "community_name": "app/page.tsx",
       "file_type": "code",
-      "norm_label": "createbshape()",
-      "source_file": "src/components/layout/NavBrand3DIntro.tsx",
-      "source_location": "L11"
+      "norm_label": "homepage()",
+      "source_file": "src/app/page.tsx",
+      "source_location": "L6"
     },
     {
-      "id": "src_components_layout_navbrand3dintro_easeinoutcubic",
-      "label": "easeInOutCubic()",
+      "id": "src_components_editorial_brandmanifesto_brandmanifesto",
+      "label": "BrandManifesto()",
       "_callable": true,
       "_origin": "ast",
       "community": 30,
-      "community_name": "NavBrand3DIntro.tsx",
+      "community_name": "app/page.tsx",
       "file_type": "code",
-      "norm_label": "easeinoutcubic()",
-      "source_file": "src/components/layout/NavBrand3DIntro.tsx",
-      "source_location": "L51"
+      "norm_label": "brandmanifesto()",
+      "source_file": "src/components/editorial/BrandManifesto.tsx",
+      "source_location": "L3"
     },
     {
-      "id": "src_components_layout_navbrand3dintro_easeoutback",
-      "label": "easeOutBack()",
+      "id": "src_components_hero_herobannerplaceholder_herobannerplaceholder",
+      "label": "HeroBannerPlaceholder()",
       "_callable": true,
       "_origin": "ast",
       "community": 30,
-      "community_name": "NavBrand3DIntro.tsx",
+      "community_name": "app/page.tsx",
       "file_type": "code",
-      "norm_label": "easeoutback()",
-      "source_file": "src/components/layout/NavBrand3DIntro.tsx",
-      "source_location": "L45"
+      "norm_label": "herobannerplaceholder()",
+      "source_file": "src/components/hero/HeroBannerPlaceholder.tsx",
+      "source_location": "L26"
     },
     {
-      "id": "src_components_layout_navbrand3dintro_navbrand3dintro",
-      "label": "NavBrand3DIntro()",
+      "id": "src_components_products_featureddrop_featureddrop",
+      "label": "FeaturedDrop()",
       "_callable": true,
       "_origin": "ast",
       "community": 30,
-      "community_name": "NavBrand3DIntro.tsx",
+      "community_name": "app/page.tsx",
       "file_type": "code",
-      "norm_label": "navbrand3dintro()",
-      "source_file": "src/components/layout/NavBrand3DIntro.tsx",
-      "source_location": "L55"
+      "norm_label": "featureddrop()",
+      "source_file": "src/components/products/FeaturedDrop.tsx",
+      "source_location": "L63"
+    },
+    {
+      "id": "src_components_products_featureddrop_matchcategory",
+      "label": "matchCategory()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "app/page.tsx",
+      "file_type": "code",
+      "norm_label": "matchcategory()",
+      "source_file": "src/components/products/FeaturedDrop.tsx",
+      "source_location": "L9"
     },
     {
       "id": "src_lib_commerce_shopify_customers_synccreatorapplicationtoshopify",
@@ -2685,17 +2697,6 @@
       "source_location": "L17"
     },
     {
-      "id": "src_app_page",
-      "label": "app/page.tsx",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "commerce/index.ts",
-      "file_type": "code",
-      "norm_label": "app/page.tsx",
-      "source_file": "src/app/page.tsx",
-      "source_location": "L1"
-    },
-    {
       "id": "src_app_products_handle_page",
       "label": "products/[handle]/page.tsx",
       "_origin": "ast",
@@ -2716,39 +2717,6 @@
       "norm_label": "cartdrawer.tsx",
       "source_file": "src/components/cart/CartDrawer.tsx",
       "source_location": "L1"
-    },
-    {
-      "id": "src_components_editorial_brandmanifesto",
-      "label": "BrandManifesto.tsx",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "commerce/index.ts",
-      "file_type": "code",
-      "norm_label": "brandmanifesto.tsx",
-      "source_file": "src/components/editorial/BrandManifesto.tsx",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_components_hero_herobannerplaceholder",
-      "label": "HeroBannerPlaceholder.tsx",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "commerce/index.ts",
-      "file_type": "code",
-      "norm_label": "herobannerplaceholder.tsx",
-      "source_file": "src/components/hero/HeroBannerPlaceholder.tsx",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_components_hero_herobannerplaceholder_slides",
-      "label": "SLIDES",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "commerce/index.ts",
-      "file_type": "code",
-      "norm_label": "slides",
-      "source_file": "src/components/hero/HeroBannerPlaceholder.tsx",
-      "source_location": "L6"
     },
     {
       "id": "src_components_layout_appshell",
@@ -2784,6 +2752,17 @@
       "source_location": "L1"
     },
     {
+      "id": "src_components_layout_navbar_navbrand3dintro",
+      "label": "NavBrand3DIntro",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "commerce/index.ts",
+      "file_type": "code",
+      "norm_label": "navbrand3dintro",
+      "source_file": "src/components/layout/Navbar.tsx",
+      "source_location": "L10"
+    },
+    {
       "id": "src_components_layout_navbar_rest_letters",
       "label": "REST_LETTERS",
       "_origin": "ast",
@@ -2795,6 +2774,17 @@
       "source_location": "L12"
     },
     {
+      "id": "src_components_layout_navbrand3dintro",
+      "label": "NavBrand3DIntro.tsx",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "commerce/index.ts",
+      "file_type": "code",
+      "norm_label": "navbrand3dintro.tsx",
+      "source_file": "src/components/layout/NavBrand3DIntro.tsx",
+      "source_location": "L1"
+    },
+    {
       "id": "src_components_products_collectionsproductgrid",
       "label": "CollectionsProductGrid.tsx",
       "_origin": "ast",
@@ -2803,17 +2793,6 @@
       "file_type": "code",
       "norm_label": "collectionsproductgrid.tsx",
       "source_file": "src/components/products/CollectionsProductGrid.tsx",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_components_products_featureddrop",
-      "label": "FeaturedDrop.tsx",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "commerce/index.ts",
-      "file_type": "code",
-      "norm_label": "featureddrop.tsx",
-      "source_file": "src/components/products/FeaturedDrop.tsx",
       "source_location": "L1"
     },
     {
@@ -5347,26 +5326,70 @@
       "source_location": "L56"
     },
     {
-      "id": "src_components_layout_navbar_navbrand3dintro",
-      "label": "NavBrand3DIntro",
+      "id": "src_app_page",
+      "label": "app/page.tsx",
       "_origin": "ast",
       "community": 30,
-      "community_name": "NavBrand3DIntro.tsx",
+      "community_name": "app/page.tsx",
       "file_type": "code",
-      "norm_label": "navbrand3dintro",
-      "source_file": "src/components/layout/Navbar.tsx",
-      "source_location": "L10"
+      "norm_label": "app/page.tsx",
+      "source_file": "src/app/page.tsx",
+      "source_location": "L1"
     },
     {
-      "id": "src_components_layout_navbrand3dintro",
-      "label": "NavBrand3DIntro.tsx",
+      "id": "src_components_editorial_brandmanifesto",
+      "label": "BrandManifesto.tsx",
       "_origin": "ast",
       "community": 30,
-      "community_name": "NavBrand3DIntro.tsx",
+      "community_name": "app/page.tsx",
       "file_type": "code",
-      "norm_label": "navbrand3dintro.tsx",
-      "source_file": "src/components/layout/NavBrand3DIntro.tsx",
+      "norm_label": "brandmanifesto.tsx",
+      "source_file": "src/components/editorial/BrandManifesto.tsx",
       "source_location": "L1"
+    },
+    {
+      "id": "src_components_hero_herobannerplaceholder",
+      "label": "HeroBannerPlaceholder.tsx",
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "app/page.tsx",
+      "file_type": "code",
+      "norm_label": "herobannerplaceholder.tsx",
+      "source_file": "src/components/hero/HeroBannerPlaceholder.tsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_components_hero_herobannerplaceholder_slides",
+      "label": "SLIDES",
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "app/page.tsx",
+      "file_type": "code",
+      "norm_label": "slides",
+      "source_file": "src/components/hero/HeroBannerPlaceholder.tsx",
+      "source_location": "L6"
+    },
+    {
+      "id": "src_components_products_featureddrop",
+      "label": "FeaturedDrop.tsx",
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "app/page.tsx",
+      "file_type": "code",
+      "norm_label": "featureddrop.tsx",
+      "source_file": "src/components/products/FeaturedDrop.tsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_components_products_featureddrop_categories",
+      "label": "CATEGORIES",
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "app/page.tsx",
+      "file_type": "code",
+      "norm_label": "categories",
+      "source_file": "src/components/products/FeaturedDrop.tsx",
+      "source_location": "L7"
     },
     {
       "id": "src_lib_commerce_shopify_customers",
@@ -9248,6 +9271,18 @@
       "context": "call",
       "source_file": "src/components/layout/NavBrand3DIntro.tsx",
       "source_location": "L216",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_products_featureddrop_featureddrop",
+      "target": "src_components_products_featureddrop_matchcategory",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/components/products/FeaturedDrop.tsx",
+      "source_location": "L67",
       "weight": 1.0
     },
     {
@@ -18634,7 +18669,29 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/products/FeaturedDrop.tsx",
+      "source_location": "L63",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_products_featureddrop",
+      "target": "src_components_products_featureddrop_categories",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/products/FeaturedDrop.tsx",
       "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_products_featureddrop",
+      "target": "src_components_products_featureddrop_matchcategory",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/products/FeaturedDrop.tsx",
+      "source_location": "L9",
       "weight": 1.0
     },
     {
@@ -19787,5 +19844,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "0d0c33ac9ffb072d648c41d14fa8c807965ea2ea"
+  "built_at_commit": "d1cc4d8c91ae679b1bc1e199c8b72b0c22188cc4"
 }

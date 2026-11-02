@@ -474,8 +474,8 @@
     "semantic_hash": "9b51ee4e86836299e155386167b593b3"
   },
   "src/components/hero/HeroBannerPlaceholder.tsx": {
-    "mtime": 1793621792.6001973,
-    "seen": 1793621811.8168068,
+    "mtime": 1793621858.0612803,
+    "seen": 1793622073.046001,
     "ast_hash": "1f01746dfb09ef1a2da61b62b6a88c0c",
     "semantic_hash": ""
   },
@@ -522,10 +522,10 @@
     "semantic_hash": "cec531425dae7be9d3223a7ffe22d3a7"
   },
   "src/components/products/FeaturedDrop.tsx": {
-    "mtime": 1793292708.9626417,
-    "seen": 1793621677.135531,
-    "ast_hash": "cd3c12354373a00cd6385eaa8f968c12",
-    "semantic_hash": "cd3c12354373a00cd6385eaa8f968c12"
+    "mtime": 1793622045.1013575,
+    "seen": 1793622073.04609,
+    "ast_hash": "aa90bd64cf189ff7c9b03b4d7904089d",
+    "semantic_hash": ""
   },
   "src/components/products/ProductCard.tsx": {
     "mtime": 1790583290.93761,
