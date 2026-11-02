@@ -27,10 +27,10 @@ interface CategoryData {
 
 const CATEGORIES: CategoryData[] = [
   {
-    id: "tees",
-    name: "Heavyweight T-Shirts & Mocknecks",
+    id: "tshirt",
+    name: "T-Shirts",
     silhouette: "Architectural Boxy Cut with Drop Shoulders",
-    fabricSpec: "380 GSM Rain-Fed GOTS Certified Organic Jersey",
+    fabricSpec: "280–380 GSM Heavyweight Organic Cotton Jersey",
     measurements: [
       { size: "S", intlUS: "36", intlUK: "36", intlEU: "46", intlJP: "1", chest: { cm: 112, in: 44.1 }, shoulder: { cm: 54, in: 21.3 }, length: { cm: 70, in: 27.6 }, sleeve: { cm: 23, in: 9.1 } },
       { size: "M", intlUS: "38", intlUK: "38", intlEU: "48", intlJP: "2", chest: { cm: 118, in: 46.5 }, shoulder: { cm: 56, in: 22.0 }, length: { cm: 73, in: 28.7 }, sleeve: { cm: 24, in: 9.4 } },
@@ -40,10 +40,23 @@ const CATEGORIES: CategoryData[] = [
     ],
   },
   {
+    id: "shirts",
+    name: "Shirts",
+    silhouette: "Structured Relaxed Cut with Clean Architectural Hem",
+    fabricSpec: "Premium Custom-Woven Cotton & Linen Canvas",
+    measurements: [
+      { size: "S", intlUS: "36", intlUK: "36", intlEU: "46", intlJP: "1", chest: { cm: 114, in: 44.9 }, shoulder: { cm: 52, in: 20.5 }, length: { cm: 72, in: 28.3 }, sleeve: { cm: 62, in: 24.4 } },
+      { size: "M", intlUS: "38", intlUK: "38", intlEU: "48", intlJP: "2", chest: { cm: 120, in: 47.2 }, shoulder: { cm: 54, in: 21.3 }, length: { cm: 75, in: 29.5 }, sleeve: { cm: 64, in: 25.2 } },
+      { size: "L", intlUS: "40", intlUK: "40", intlEU: "50", intlJP: "3", chest: { cm: 126, in: 49.6 }, shoulder: { cm: 56, in: 22.0 }, length: { cm: 78, in: 30.7 }, sleeve: { cm: 66, in: 26.0 } },
+      { size: "XL", intlUS: "42", intlUK: "42", intlEU: "52", intlJP: "4", chest: { cm: 132, in: 52.0 }, shoulder: { cm: 58, in: 22.8 }, length: { cm: 81, in: 31.9 }, sleeve: { cm: 68, in: 26.8 } },
+      { size: "XXL", intlUS: "44", intlUK: "44", intlEU: "54", intlJP: "5", chest: { cm: 138, in: 54.3 }, shoulder: { cm: 60, in: 23.6 }, length: { cm: 83, in: 32.7 }, sleeve: { cm: 69, in: 27.2 } },
+    ],
+  },
+  {
     id: "hoodies",
-    name: "Oversized Hoodies & Sweatshirts",
+    name: "Hoodies",
     silhouette: "Sculptural Heavyweight Fleece with Ribbed Hem",
-    fabricSpec: "480–520 GSM Organic French Terry & Brushed Cotton",
+    fabricSpec: "480–520 GSM Organic French Terry",
     measurements: [
       { size: "S", intlUS: "36", intlUK: "36", intlEU: "46", intlJP: "1", chest: { cm: 118, in: 46.5 }, shoulder: { cm: 58, in: 22.8 }, length: { cm: 68, in: 26.8 }, sleeve: { cm: 61, in: 24.0 } },
       { size: "M", intlUS: "38", intlUK: "38", intlEU: "48", intlJP: "2", chest: { cm: 124, in: 48.8 }, shoulder: { cm: 60, in: 23.6 }, length: { cm: 71, in: 28.0 }, sleeve: { cm: 63, in: 24.8 } },
@@ -53,16 +66,16 @@ const CATEGORIES: CategoryData[] = [
     ],
   },
   {
-    id: "overshirts",
-    name: "Heavyweight Overshirts & Outerwear",
-    silhouette: "Structured Workwear Silhouette with Layering Room",
-    fabricSpec: "100% European Flax® Linen & Organic Heavyweight Canvas",
+    id: "sweatshirts",
+    name: "Sweatshirts",
+    silhouette: "Classic Brutalist Crewneck with Drop Shoulders",
+    fabricSpec: "450–500 GSM Heavy Brushed Organic Fleece",
     measurements: [
-      { size: "S", intlUS: "36", intlUK: "36", intlEU: "46", intlJP: "1", chest: { cm: 114, in: 44.9 }, shoulder: { cm: 52, in: 20.5 }, length: { cm: 72, in: 28.3 }, sleeve: { cm: 62, in: 24.4 } },
-      { size: "M", intlUS: "38", intlUK: "38", intlEU: "48", intlJP: "2", chest: { cm: 120, in: 47.2 }, shoulder: { cm: 54, in: 21.3 }, length: { cm: 75, in: 29.5 }, sleeve: { cm: 64, in: 25.2 } },
-      { size: "L", intlUS: "40", intlUK: "40", intlEU: "50", intlJP: "3", chest: { cm: 126, in: 49.6 }, shoulder: { cm: 56, in: 22.0 }, length: { cm: 78, in: 30.7 }, sleeve: { cm: 66, in: 26.0 } },
-      { size: "XL", intlUS: "42", intlUK: "42", intlEU: "52", intlJP: "4", chest: { cm: 132, in: 52.0 }, shoulder: { cm: 58, in: 22.8 }, length: { cm: 81, in: 31.9 }, sleeve: { cm: 68, in: 26.8 } },
-      { size: "XXL", intlUS: "44", intlUK: "44", intlEU: "54", intlJP: "5", chest: { cm: 138, in: 54.3 }, shoulder: { cm: 60, in: 23.6 }, length: { cm: 83, in: 32.7 }, sleeve: { cm: 69, in: 27.2 } },
+      { size: "S", intlUS: "36", intlUK: "36", intlEU: "46", intlJP: "1", chest: { cm: 116, in: 45.7 }, shoulder: { cm: 56, in: 22.0 }, length: { cm: 67, in: 26.4 }, sleeve: { cm: 60, in: 23.6 } },
+      { size: "M", intlUS: "38", intlUK: "38", intlEU: "48", intlJP: "2", chest: { cm: 122, in: 48.0 }, shoulder: { cm: 58, in: 22.8 }, length: { cm: 70, in: 27.6 }, sleeve: { cm: 62, in: 24.4 } },
+      { size: "L", intlUS: "40", intlUK: "40", intlEU: "50", intlJP: "3", chest: { cm: 128, in: 50.4 }, shoulder: { cm: 60, in: 23.6 }, length: { cm: 73, in: 28.7 }, sleeve: { cm: 64, in: 25.2 } },
+      { size: "XL", intlUS: "42", intlUK: "42", intlEU: "52", intlJP: "4", chest: { cm: 134, in: 52.8 }, shoulder: { cm: 62, in: 24.4 }, length: { cm: 76, in: 29.9 }, sleeve: { cm: 66, in: 26.0 } },
+      { size: "XXL", intlUS: "44", intlUK: "44", intlEU: "54", intlJP: "5", chest: { cm: 140, in: 55.1 }, shoulder: { cm: 64, in: 25.2 }, length: { cm: 79, in: 31.1 }, sleeve: { cm: 67, in: 26.4 } },
     ],
   },
 ]
