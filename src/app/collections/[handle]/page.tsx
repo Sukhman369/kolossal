@@ -67,6 +67,8 @@ function resolveCollectionInfo(handle: string, allProducts: Product[]) {
   return null;
 }
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://beyondhumansshop.com';
+
 export async function generateMetadata({
   params,
 }: CollectionPageProps): Promise<Metadata> {
@@ -80,9 +82,25 @@ export async function generateMetadata({
     };
   }
 
+  const collectionUrl = `${siteUrl}/collections/${handle}`;
+
   return {
     title: `${info.title} | BEYOND HUMANS`,
     description: info.description,
+    alternates: {
+      canonical: collectionUrl,
+    },
+    openGraph: {
+      title: `${info.title} | BEYOND HUMANS`,
+      description: info.description,
+      url: collectionUrl,
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${info.title} | BEYOND HUMANS`,
+      description: info.description,
+    },
   };
 }
 
@@ -108,8 +126,30 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
     );
   }
 
+  const collectionUrl = `${siteUrl}/collections/${cleanHandle}`;
+  const collectionSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `${info.title} | BEYOND HUMANS`,
+    description: info.description,
+    url: collectionUrl,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: products.map((product, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        url: `${siteUrl}/products/${product.handle}`,
+        name: product.title,
+      })),
+    },
+  };
+
   return (
     <div className="pt-28 sm:pt-36 pb-20 sm:pb-32 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+      />
       {/* Breadcrumbs */}
       <nav className="flex items-center space-x-2 text-[11px] font-mono uppercase tracking-[0.2em] text-neutral-500 mb-6 sm:mb-10">
         <Link href="/" className="hover:text-[#580D1A] transition-colors">Home</Link>

@@ -1,11 +1,21 @@
 import type { MetadataRoute } from 'next';
+import { commerce, MOCK_PRODUCTS } from '../lib/commerce';
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.beyondhumans.com';
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://beyondhumansshop.com';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+const KNOWN_COLLECTIONS = [
+  'all',
+  'hoodies',
+  'outerwear',
+  'tees',
+  'pants',
+  'accessories',
+];
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
-  // Static pages with their priority and change frequency
+  // 1. Core High-Priority Hubs & Editorial Pages
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: BASE_URL,
@@ -15,6 +25,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE_URL}/collections`,
+      lastModified: now,
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/coming-soon`,
       lastModified: now,
       changeFrequency: 'daily',
       priority: 0.9,
@@ -62,7 +78,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     },
     {
-      url: `${BASE_URL}/returns`,
+      url: `${BASE_URL}/garment-care`,
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.5,
@@ -74,16 +90,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     {
-      url: `${BASE_URL}/garment-care`,
+      url: `${BASE_URL}/returns`,
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.5,
-    },
-    {
-      url: `${BASE_URL}/track-order`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.4,
     },
     {
       url: `${BASE_URL}/privacy`,
@@ -111,5 +121,32 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  return staticPages;
+  // 2. Collection Category Pages
+  const collectionPages: MetadataRoute.Sitemap = KNOWN_COLLECTIONS.map((handle) => ({
+    url: `${BASE_URL}/collections/${handle}`,
+    lastModified: now,
+    changeFrequency: 'daily',
+    priority: 0.8,
+  }));
+
+  // 3. Dynamic Products
+  let products = [];
+  try {
+    products = await commerce.getProducts({ limit: 100 });
+  } catch {
+    products = MOCK_PRODUCTS;
+  }
+
+  if (!products || products.length === 0) {
+    products = MOCK_PRODUCTS;
+  }
+
+  const productPages: MetadataRoute.Sitemap = products.map((product) => ({
+    url: `${BASE_URL}/products/${product.handle}`,
+    lastModified: now,
+    changeFrequency: 'daily',
+    priority: 0.8,
+  }));
+
+  return [...staticPages, ...collectionPages, ...productPages];
 }

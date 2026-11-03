@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { commerce } from '../../../lib/commerce';
 import ProductDetailView from '../../../components/products/ProductDetailView';
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://beyondhumansshop.com';
+
 interface ProductPageProps {
   params: Promise<{ handle: string }>;
 }
@@ -19,13 +21,27 @@ export async function generateMetadata({
     };
   }
 
+  const productUrl = `${siteUrl}/products/${product.handle}`;
+  const imageUrl = product.images[0]?.url;
+
   return {
     title: `${product.title} | BEYOND HUMANS`,
     description: product.description,
+    alternates: {
+      canonical: productUrl,
+    },
     openGraph: {
       title: `${product.title} | BEYOND HUMANS`,
       description: product.description,
-      images: product.images[0]?.url ? [{ url: product.images[0].url }] : [],
+      url: productUrl,
+      images: imageUrl ? [{ url: imageUrl }] : [],
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${product.title} | BEYOND HUMANS`,
+      description: product.description,
+      images: imageUrl ? [imageUrl] : [],
     },
   };
 }
@@ -41,8 +57,39 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const allProducts = await commerce.getProducts({ limit: 6 });
   const relatedProducts = allProducts.filter((p) => p.id !== product.id);
 
+  const productUrl = `${siteUrl}/products/${product.handle}`;
+  const productSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.title,
+    description: product.description,
+    image: product.images?.map((img) => img.url) || [],
+    sku: product.id,
+    brand: {
+      '@type': 'Brand',
+      name: 'BEYOND HUMANS',
+    },
+    offers: {
+      '@type': 'Offer',
+      url: productUrl,
+      priceCurrency: product.price.currencyCode || 'INR',
+      price: product.price.amount,
+      itemCondition: 'https://schema.org/NewCondition',
+      availability: 'https://schema.org/InStock',
+      seller: {
+        '@type': 'Organization',
+        name: 'BEYOND HUMANS',
+      },
+    },
+    category: product.category || 'Apparel',
+  };
+
   return (
     <div className="w-full bg-[#FAF9F7] min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+      />
       <ProductDetailView
         product={product}
         relatedProducts={relatedProducts}

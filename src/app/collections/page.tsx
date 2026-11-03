@@ -5,9 +5,25 @@ import { ArrowUpRight, SlidersHorizontal, Sparkles } from 'lucide-react';
 import { commerce } from '../../lib/commerce';
 import CollectionsProductGrid from '../../components/products/CollectionsProductGrid';
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://beyondhumansshop.com';
+
 export const metadata: Metadata = {
   title: 'Collections | BEYOND HUMANS',
   description: 'Explore all architectural apparel collections by Beyond Humans. Double-faced French terry hoodies, technical outerwear, relaxed trousers, and sterling silver jewelry.',
+  alternates: {
+    canonical: `${siteUrl}/collections`,
+  },
+  openGraph: {
+    title: 'Collections | BEYOND HUMANS',
+    description: 'Explore all architectural apparel collections by Beyond Humans. Double-faced French terry hoodies, technical outerwear, relaxed trousers, and sterling silver jewelry.',
+    url: `${siteUrl}/collections`,
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Collections | BEYOND HUMANS',
+    description: 'Explore all architectural apparel collections by Beyond Humans.',
+  },
 };
 
 const CURATED_STORIES = [

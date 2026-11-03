@@ -14,15 +14,17 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://beyondhumansshop.com';
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.beyondhumans.com'),
+  metadataBase: new URL(siteUrl),
   title: {
     default: 'BEYOND HUMANS | Architectural Heavyweight Streetwear',
     template: '%s | BEYOND HUMANS',
   },
   description: 'Limited edition 500 GSM organic cotton garments engineered in Industrial Area, Chandigarh, India. Brutalist silhouettes, oversized cuts, zero compromise on material integrity.',
   keywords: ['Beyond Humans', 'Heavyweight Streetwear', '500 GSM Hoodie', 'Luxury Streetwear India', 'Architectural Apparel', 'Chandigarh Streetwear', 'Organic Cotton Hoodie'],
-  authors: [{ name: 'BEYOND HUMANS', url: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.beyondhumans.com' }],
+  authors: [{ name: 'BEYOND HUMANS', url: siteUrl }],
   creator: 'BEYOND HUMANS',
   publisher: 'BEYOND HUMANS',
   alternates: {
@@ -31,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'BEYOND HUMANS | Architectural Heavyweight Streetwear',
     description: 'Limited edition 500 GSM organic cotton garments engineered in Industrial Area, Chandigarh, India.',
-    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.beyondhumans.com',
+    url: siteUrl,
     siteName: 'BEYOND HUMANS',
     type: 'website',
     locale: 'en_IN',
@@ -56,6 +58,54 @@ export const metadata: Metadata = {
   },
 };
 
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
+      name: 'BEYOND HUMANS',
+      legalName: 'Beyond Humans Apparel',
+      url: siteUrl,
+      logo: `${siteUrl}/logo.png`,
+      description:
+        'Architectural heavyweight luxury streetwear engineered in Industrial Area, Chandigarh, India.',
+      foundingLocation: {
+        '@type': 'Place',
+        name: 'Chandigarh, India',
+      },
+      sameAs: [
+        'https://www.instagram.com/beyondhumans.bh/',
+        'https://www.facebook.com/profile.php?id=61595978014150',
+      ],
+      contactPoint: [
+        {
+          '@type': 'ContactPoint',
+          telephone: '+91 98883 23223',
+          contactType: 'customer service',
+          email: 'concierge@beyondhumans.com',
+          availableLanguage: ['English', 'Hindi', 'Punjabi'],
+          hoursAvailable: 'Mo-Su 09:00-20:00',
+        },
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: siteUrl,
+      name: 'BEYOND HUMANS',
+      publisher: {
+        '@id': `${siteUrl}/#organization`,
+      },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: `${siteUrl}/collections?q={search_term_string}`,
+        'query-input': 'required name=search_term_string',
+      },
+    },
+  ],
+};
+
 import AppShell from '../components/layout/AppShell';
 
 export default function RootLayout({
@@ -66,6 +116,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-293KFEF59C"
           strategy="afterInteractive"
