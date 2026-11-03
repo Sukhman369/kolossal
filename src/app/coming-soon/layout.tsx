@@ -33,3 +33,4 @@ export default function ComingSoonLayout({
 }) {
   return <>{children}</>;
 }
+
