@@ -13,20 +13,17 @@ export async function POST(req: NextRequest) {
       productinfo = 'BEYOND HUMANS APPAREL ORDER',
     } = body;
 
-    const DEFAULT_TEST_KEY = 'bPEgOT';
-    const DEFAULT_TEST_SALT = 'jBnHyLXtMqivwGBzJ68Mc48lz2QlBmpt';
+    const key = process.env.PAYU_MERCHANT_KEY?.trim();
+    const salt = process.env.PAYU_MERCHANT_SALT?.trim();
 
-    const key = process.env.PAYU_MERCHANT_KEY?.trim() || DEFAULT_TEST_KEY;
-    const salt = process.env.PAYU_MERCHANT_SALT?.trim() || DEFAULT_TEST_SALT;
-
-    // Check if PayU credentials are set in environment or default test sandbox
+    // Check if PayU credentials are set in environment
     if (!key || !salt) {
       return NextResponse.json(
         {
           success: false,
           error: 'PAYU_NOT_CONFIGURED',
           message:
-            'PayU Merchant Key & Salt are not yet configured in environment variables. Please add PAYU_MERCHANT_KEY and PAYU_MERCHANT_SALT to your server environment.',
+            'PayU Merchant Key & Salt are not yet configured in environment variables. Please add PAYU_MERCHANT_KEY and PAYU_MERCHANT_SALT to .env.local.',
         },
         { status: 400 }
       );
