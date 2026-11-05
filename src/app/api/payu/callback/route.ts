@@ -32,7 +32,8 @@ export async function POST(req: NextRequest) {
       additionalCharges: payload.additionalCharges,
     };
 
-    const salt = process.env.PAYU_MERCHANT_SALT?.trim();
+    const DEFAULT_TEST_SALT = 'jBnHyLXtMqivwGBzJ68Mc48lz2QlBmpt';
+    const salt = process.env.PAYU_MERCHANT_SALT?.trim() || DEFAULT_TEST_SALT;
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || req.nextUrl.origin;
 
     // Verify hash authenticity
