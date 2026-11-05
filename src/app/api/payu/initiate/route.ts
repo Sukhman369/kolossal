@@ -50,8 +50,18 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // Guard: amount must be a reasonable INR value (< 1,00,000 INR).
+    // Medusa stores prices in paise; if conversion was missed upstream the value
+    // would be ~100x too large. Detect and auto-correct here as a safety net.
+    let normalizedAmount = Number(amount);
+    if (normalizedAmount > 100000) {
+      // Almost certainly paise — divide by 100 to get INR
+      console.warn(`[PayU] Received suspiciously large amount ${normalizedAmount} — auto-converting from paise to INR: ${normalizedAmount / 100}`);
+      normalizedAmount = normalizedAmount / 100;
+    }
+
     // Format amount strictly to 2 decimal places as required by PayU
-    const formattedAmount = Number(amount).toFixed(2);
+    const formattedAmount = normalizedAmount.toFixed(2);
 
     // Sanitize phone number (PayU requires a valid numeric phone number)
     const rawPhone = String(phone || '').replace(/\D/g, '');
