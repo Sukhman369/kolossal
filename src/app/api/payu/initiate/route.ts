@@ -57,17 +57,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 1. Guard against paise vs rupees discrepancy.
-    // Medusa stores prices in paise; if upstream passed paise (e.g. 549000),
-    // normalize it to INR (5490.00).
-    let normalizedAmount = Number(amount);
-    if (normalizedAmount > 100000) {
-      console.warn(`[PayU] Received amount ${normalizedAmount} — auto-normalizing from paise to INR: ${normalizedAmount / 100}`);
-      normalizedAmount = normalizedAmount / 100;
-    }
-
     // Format amount strictly to 2 decimal places as required by PayU
-    const formattedAmount = normalizedAmount.toFixed(2);
+    const formattedAmount = Number(amount).toFixed(2);
 
     // 2. PayU requires strictly alphabetic characters for firstname (max 50 chars, no spaces/symbols)
     const rawFirst = String(firstname || 'Client').trim().split(' ')[0];
@@ -131,7 +122,7 @@ export async function POST(req: NextRequest) {
           postalCode: postalCode ? String(postalCode).trim() : undefined,
           country: country ? String(country).trim() : 'India',
         },
-        amount: normalizedAmount,
+        amount: Number(amount),
         currency: 'INR',
         items: items && items.length > 0 ? items : cleanProductInfo,
         status: 'initiated',

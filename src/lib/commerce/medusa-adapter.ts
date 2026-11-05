@@ -25,19 +25,9 @@ export class MedusaCommerceAdapter implements CommerceAdapter {
     return undefined;
   }
 
-  /**
-   * Medusa stores all monetary values in the smallest currency unit (paise for INR, cents for USD).
-   * This helper converts to the major unit (INR, USD, etc.) for display and payment processing.
-   */
-  private toMajorUnit(amount: number): number {
-    return amount / 100;
-  }
-
   private mapMedusaProduct(p: any): Product {
     const firstVariant = p.variants?.[0];
-    const rawPricePaise = firstVariant?.calculated_price?.calculated_amount ?? firstVariant?.prices?.[0]?.amount ?? 549000;
-    // Convert from paise → INR (Medusa always stores in smallest unit)
-    const rawPrice = this.toMajorUnit(rawPricePaise);
+    const rawPrice = firstVariant?.calculated_price?.calculated_amount ?? firstVariant?.prices?.[0]?.amount ?? 5490;
     const currency = (firstVariant?.calculated_price?.currency_code || firstVariant?.prices?.[0]?.currency_code || 'INR').toUpperCase();
 
     // Dynamically derive sizes and colors from Medusa product options & variants
@@ -80,8 +70,7 @@ export class MedusaCommerceAdapter implements CommerceAdapter {
         title: v.title,
         availableForSale: !v.inventory_quantity || v.inventory_quantity > 0,
         price: {
-          // Convert variant price from paise → INR
-          amount: this.toMajorUnit(v.calculated_price?.calculated_amount ?? v.prices?.[0]?.amount ?? rawPricePaise),
+          amount: v.calculated_price?.calculated_amount ?? v.prices?.[0]?.amount ?? rawPrice,
           currencyCode: currency,
         },
         selectedOptions: (v.options || []).map((opt: any) => ({
@@ -97,9 +86,7 @@ export class MedusaCommerceAdapter implements CommerceAdapter {
   private mapMedusaCart(cart: any): Cart {
     const currencyCode = (cart.currency_code || 'INR').toUpperCase();
     const items: CartItem[] = (cart.items || []).map((item: any) => {
-      // Medusa stores unit_price in smallest currency unit (paise for INR) — convert to major unit
-      const unitPricePaise = item.unit_price ?? item.unit_total ?? item.price ?? 0;
-      const unitPrice = this.toMajorUnit(unitPricePaise);
+      const unitPrice = item.unit_price ?? item.unit_total ?? item.price ?? 0;
       return {
         id: item.id,
         productId: item.product_id || item.variant?.product_id || '',
@@ -117,11 +104,7 @@ export class MedusaCommerceAdapter implements CommerceAdapter {
       };
     });
 
-    // Medusa cart.subtotal is also in paise — convert to major unit
-    const rawSubtotalPaise = cart.subtotal ?? cart.item_subtotal;
-    const subtotalAmount = rawSubtotalPaise != null
-      ? this.toMajorUnit(rawSubtotalPaise)
-      : items.reduce((sum, it) => sum + it.price.amount * it.quantity, 0);
+    const subtotalAmount = cart.subtotal ?? cart.item_subtotal ?? items.reduce((sum, it) => sum + it.price.amount * it.quantity, 0);
     const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
 
     return {

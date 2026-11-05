@@ -78,17 +78,14 @@ function CheckoutContent() {
     }
   }, [searchParams, clearCart]);
 
-  // Normalize subtotal if legacy localStorage or previous session has cached paise (> 1,00,000)
-  const rawSubtotal = cart.subtotal.amount;
-  const normalizedSubtotal = rawSubtotal > 100000 ? rawSubtotal / 100 : rawSubtotal;
   const freeShippingThreshold = cart.subtotal.currencyCode === 'INR' ? 2999 : 250;
   const shippingCost =
-    normalizedSubtotal >= freeShippingThreshold
+    cart.subtotal.amount >= freeShippingThreshold
       ? 0
       : cart.subtotal.currencyCode === 'INR'
       ? 199
       : 25;
-  const totalAmount = normalizedSubtotal + shippingCost;
+  const totalAmount = cart.subtotal.amount + shippingCost;
 
   const handleProceedToPayment = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -782,7 +779,7 @@ function CheckoutContent() {
             <div className="flex justify-between">
               <span>Subtotal</span>
               <span className="text-neutral-900">
-                {formatPrice(normalizedSubtotal, cart.subtotal.currencyCode)}
+                {formatPrice(cart.subtotal.amount, cart.subtotal.currencyCode)}
               </span>
             </div>
             <div className="flex justify-between">
