@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyPayUResponseHash, PayUCallbackPayload } from '../../../../lib/payu';
+import { updatePaymentStatus } from '../../../../lib/payments/tracker';
 
 export async function POST(req: NextRequest) {
   try {
@@ -46,7 +47,17 @@ export async function POST(req: NextRequest) {
     const redirectUrl = new URL('/checkout', siteUrl);
 
     if (isAuthentic && callbackData.status.toLowerCase() === 'success') {
-      // Payment Successful & Cryptographically Verified
+      // 1. Payment Successful & Cryptographically Verified
+      try {
+        await updatePaymentStatus(callbackData.txnid, {
+          status: 'success',
+          mihpayid: callbackData.mihpayid,
+          bankRefNum: callbackData.bank_ref_num,
+        });
+      } catch (trackErr) {
+        console.warn('[PayU Callback] Error updating payment status:', trackErr);
+      }
+
       redirectUrl.searchParams.set('status', 'success');
       redirectUrl.searchParams.set('txnid', callbackData.txnid);
       redirectUrl.searchParams.set('mihpayid', callbackData.mihpayid || callbackData.txnid);
@@ -58,18 +69,39 @@ export async function POST(req: NextRequest) {
     }
 
     if (!isAuthentic && salt) {
-      // Hash mismatch / tampering detected
+      // 2. Hash mismatch / tampering detected
       console.error('PayU Callback Hash Mismatch Detected for txnid:', callbackData.txnid);
+      try {
+        await updatePaymentStatus(callbackData.txnid, {
+          status: 'failed',
+          error: 'Security verification failed (Hash Mismatch)',
+          mihpayid: callbackData.mihpayid,
+        });
+      } catch (trackErr) {
+        console.warn('[PayU Callback] Error updating payment status:', trackErr);
+      }
+
       redirectUrl.searchParams.set('status', 'failed');
       redirectUrl.searchParams.set('error', 'Security verification failed. Please contact support.');
       return NextResponse.redirect(redirectUrl, { status: 303 });
     }
 
-    // Payment Failed, Cancelled or Declined by Bank/User
+    // 3. Payment Failed, Cancelled or Declined by Bank/User
     const failureReason =
       callbackData.error_Message ||
       callbackData.error ||
       'Transaction was not completed.';
+
+    try {
+      await updatePaymentStatus(callbackData.txnid, {
+        status: callbackData.status.toLowerCase() === 'cancel' ? 'cancelled' : 'failed',
+        error: failureReason,
+        mihpayid: callbackData.mihpayid,
+        bankRefNum: callbackData.bank_ref_num,
+      });
+    } catch (trackErr) {
+      console.warn('[PayU Callback] Error updating payment status:', trackErr);
+    }
 
     redirectUrl.searchParams.set('status', 'failed');
     redirectUrl.searchParams.set('error', failureReason);
@@ -87,4 +119,3 @@ export async function GET(req: NextRequest) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || req.nextUrl.origin;
   return NextResponse.redirect(new URL('/checkout', siteUrl));
 }
-

@@ -78,14 +78,17 @@ function CheckoutContent() {
     }
   }, [searchParams, clearCart]);
 
+  // Normalize subtotal if legacy localStorage or previous session has cached paise (> 1,00,000)
+  const rawSubtotal = cart.subtotal.amount;
+  const normalizedSubtotal = rawSubtotal > 100000 ? rawSubtotal / 100 : rawSubtotal;
   const freeShippingThreshold = cart.subtotal.currencyCode === 'INR' ? 2999 : 250;
   const shippingCost =
-    cart.subtotal.amount >= freeShippingThreshold
+    normalizedSubtotal >= freeShippingThreshold
       ? 0
       : cart.subtotal.currencyCode === 'INR'
       ? 199
       : 25;
-  const totalAmount = cart.subtotal.amount + shippingCost;
+  const totalAmount = normalizedSubtotal + shippingCost;
 
   const handleProceedToPayment = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -209,8 +212,19 @@ function CheckoutContent() {
           cartId: activeCartId,
           email,
           firstname: firstName,
+          lastname: lastName,
           phone: phone || '9888898888',
-          productinfo: cart.items.map((i) => i.title).join(', ').slice(0, 100) || 'BEYOND HUMANS DROP ALLOCATION',
+          address,
+          city,
+          postalCode,
+          country,
+          items: cart.items.map((i) => ({
+            title: i.title,
+            quantity: i.quantity,
+            size: i.size,
+            price: i.price.amount,
+          })),
+          productinfo: cart.items.map((i) => i.title).join(' ').replace(/[^a-zA-Z0-9\s]/g, '').slice(0, 50) || 'BEYOND HUMANS APPAREL',
         }),
       });
 
@@ -768,7 +782,7 @@ function CheckoutContent() {
             <div className="flex justify-between">
               <span>Subtotal</span>
               <span className="text-neutral-900">
-                {formatPrice(cart.subtotal.amount, cart.subtotal.currencyCode)}
+                {formatPrice(normalizedSubtotal, cart.subtotal.currencyCode)}
               </span>
             </div>
             <div className="flex justify-between">

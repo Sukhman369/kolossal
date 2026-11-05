@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { generatePayUHash, getPayUActionUrl } from '../../../../lib/payu';
+import { recordPaymentInitiation } from '../../../../lib/payments/tracker';
 
 export async function POST(req: NextRequest) {
   try {
@@ -9,7 +10,13 @@ export async function POST(req: NextRequest) {
       cartId,
       email,
       firstname,
+      lastname,
       phone,
+      address,
+      city,
+      postalCode,
+      country = 'India',
+      items = [],
       productinfo = 'BEYOND HUMANS APPAREL ORDER',
     } = body;
 
@@ -43,46 +50,53 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (!firstname || !firstname.trim()) {
+    if (!firstname || !String(firstname).trim()) {
       return NextResponse.json(
         { success: false, error: 'Customer first name is required.' },
         { status: 400 }
       );
     }
 
-    // Guard: amount must be a reasonable INR value (< 1,00,000 INR).
-    // Medusa stores prices in paise; if conversion was missed upstream the value
-    // would be ~100x too large. Detect and auto-correct here as a safety net.
+    // 1. Guard against paise vs rupees discrepancy.
+    // Medusa stores prices in paise; if upstream passed paise (e.g. 549000),
+    // normalize it to INR (5490.00).
     let normalizedAmount = Number(amount);
     if (normalizedAmount > 100000) {
-      // Almost certainly paise — divide by 100 to get INR
-      console.warn(`[PayU] Received suspiciously large amount ${normalizedAmount} — auto-converting from paise to INR: ${normalizedAmount / 100}`);
+      console.warn(`[PayU] Received amount ${normalizedAmount} — auto-normalizing from paise to INR: ${normalizedAmount / 100}`);
       normalizedAmount = normalizedAmount / 100;
     }
 
     // Format amount strictly to 2 decimal places as required by PayU
     const formattedAmount = normalizedAmount.toFixed(2);
 
-    // Sanitize phone number (PayU requires a valid numeric phone number)
+    // 2. PayU requires strictly alphabetic characters for firstname (max 50 chars, no spaces/symbols)
+    const rawFirst = String(firstname || 'Client').trim().split(' ')[0];
+    const cleanFirstName = rawFirst.replace(/[^a-zA-Z]/g, '').slice(0, 50) || 'Client';
+
+    // 3. Sanitize phone number (PayU requires a valid 10-digit numeric phone number)
     const rawPhone = String(phone || '').replace(/\D/g, '');
     const cleanPhone = rawPhone.length >= 10 ? rawPhone.slice(-10) : '9888898888';
 
-    // Unique transaction reference
+    // 4. Unique transaction reference (alphanumeric, max 35 chars)
     const timestamp = Date.now();
     const randomHex = Math.random().toString(36).substring(2, 7).toUpperCase();
     const txnid = `BH_${timestamp}_${randomHex}`;
 
-    // Clean product info (cannot contain pipes |)
-    const cleanProductInfo = String(productinfo || 'BEYOND HUMANS DROP ALLOCATION')
-      .replace(/\|/g, ' ')
-      .slice(0, 100);
+    // 5. PayU allows only A-Z, a-z, 0-9, space, -, _, @, /, . in productinfo
+    // Commas and other symbols cause PayU hash mismatch errors!
+    const cleanProductInfo = String(productinfo || 'BEYOND HUMANS APPAREL ORDER')
+      .replace(/[^a-zA-Z0-9\s\-_@/.]/g, ' ')
+      .trim()
+      .replace(/\s+/g, ' ')
+      .slice(0, 60) || 'BEYOND HUMANS APPAREL ORDER';
 
-    // Dynamic origin or configured site URL for callbacks
+    // 6. Dynamic origin or configured site URL for callbacks
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || req.nextUrl.origin;
     const surl = `${siteUrl}/api/payu/callback`;
     const furl = `${siteUrl}/api/payu/callback`;
 
-    const udf1 = cartId || '';
+    // UDF fields
+    const udf1 = cartId ? String(cartId).slice(0, 60) : '';
     const udf2 = 'BH_DIRECT_CHECKOUT';
 
     const hash = generatePayUHash({
@@ -91,7 +105,7 @@ export async function POST(req: NextRequest) {
       txnid,
       amount: formattedAmount,
       productinfo: cleanProductInfo,
-      firstname: firstname.trim(),
+      firstname: cleanFirstName,
       email: email.trim().toLowerCase(),
       phone: cleanPhone,
       surl,
@@ -102,6 +116,31 @@ export async function POST(req: NextRequest) {
 
     const actionUrl = getPayUActionUrl();
 
+    // 7. Track the payment initiation attempt so store admins can see who started checkout
+    try {
+      await recordPaymentInitiation({
+        txnid,
+        cartId: udf1 || undefined,
+        customer: {
+          firstName: cleanFirstName,
+          lastName: lastname ? String(lastname).trim() : undefined,
+          email: email.trim().toLowerCase(),
+          phone: cleanPhone,
+          address: address ? String(address).trim() : undefined,
+          city: city ? String(city).trim() : undefined,
+          postalCode: postalCode ? String(postalCode).trim() : undefined,
+          country: country ? String(country).trim() : 'India',
+        },
+        amount: normalizedAmount,
+        currency: 'INR',
+        items: items && items.length > 0 ? items : cleanProductInfo,
+        status: 'initiated',
+        gateway: 'payu',
+      });
+    } catch (trackErr) {
+      console.warn('[PayU Initiate] Could not log payment attempt:', trackErr);
+    }
+
     return NextResponse.json({
       success: true,
       actionUrl,
@@ -110,7 +149,7 @@ export async function POST(req: NextRequest) {
         txnid,
         amount: formattedAmount,
         productinfo: cleanProductInfo,
-        firstname: firstname.trim(),
+        firstname: cleanFirstName,
         email: email.trim().toLowerCase(),
         phone: cleanPhone,
         surl,
@@ -118,7 +157,7 @@ export async function POST(req: NextRequest) {
         hash,
         udf1,
         udf2,
-        service_provider: 'payu_paisa',
+        // Removed deprecated `service_provider: 'payu_paisa'` which causes error 3032785 on modern PayU hosted checkout
       },
     });
   } catch (error) {
@@ -132,4 +171,3 @@ export async function POST(req: NextRequest) {
     );
   }
 }
-
