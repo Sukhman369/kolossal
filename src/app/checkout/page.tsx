@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { useCart } from '../../context/CartContext';
 import { formatPrice } from '../../lib/commerce';
 import { medusaSdk } from '../../lib/commerce/medusa-client';
@@ -13,7 +14,12 @@ import {
   ChevronRight,
   Loader2,
   AlertCircle,
-  FileText
+  FileText,
+  Smartphone,
+  ShieldCheck,
+  Building2,
+  ArrowRight,
+  RefreshCw,
 } from 'lucide-react';
 
 const COUNTRY_CODE_MAP: Record<string, string> = {
@@ -25,47 +31,84 @@ const COUNTRY_CODE_MAP: Record<string, string> = {
   'Australia': 'au',
 };
 
-export default function CheckoutPage() {
+function CheckoutContent() {
   const { cart, clearCart } = useCart();
+  const searchParams = useSearchParams();
+
   const [step, setStep] = useState<'details' | 'payment' | 'complete'>('details');
 
   // Form State
   const [email, setEmail] = useState('');
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
+  const [phone, setPhone] = useState('');
   const [address, setAddress] = useState('');
   const [city, setCity] = useState('');
   const [country, setCountry] = useState('India');
   const [postalCode, setPostalCode] = useState('');
   const [orderNumber, setOrderNumber] = useState('');
+  const [payuTxnId, setPayuTxnId] = useState<string | null>(null);
+  const [payuPaymentId, setPayuPaymentId] = useState<string | null>(null);
   const [medusaOrderId, setMedusaOrderId] = useState<string | null>(null);
   const [medusaCartId, setMedusaCartId] = useState<string | null>(null);
 
   // Status & Progress State
   const [isUpdatingCart, setIsUpdatingCart] = useState(false);
-  const [isCompletingOrder, setIsCompletingOrder] = useState(false);
-  const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [isRedirectingPayU, setIsRedirectingPayU] = useState(false);
+  const [isSimulatingOrder, setIsSimulatingOrder] = useState(false);
+  const [paymentError, setPaymentError] = useState<string | null>(null);
+  const [payuNotConfiguredNotice, setPayuNotConfiguredNotice] = useState(false);
+
+  // Check URL search parameters on mount (PayU returns via callback)
+  useEffect(() => {
+    const status = searchParams.get('status');
+    const txnid = searchParams.get('txnid');
+    const mihpayid = searchParams.get('mihpayid');
+    const err = searchParams.get('error');
+
+    if (status === 'success' && txnid) {
+      setPayuTxnId(txnid);
+      setPayuPaymentId(mihpayid || txnid);
+      setOrderNumber(mihpayid ? `BH-PAYU-${mihpayid}` : txnid);
+      setStep('complete');
+      clearCart();
+    } else if (status === 'failed') {
+      setPaymentError(err || 'Payment was unsuccessful or cancelled. Please try again.');
+      setStep('payment');
+    }
+  }, [searchParams, clearCart]);
 
   const freeShippingThreshold = cart.subtotal.currencyCode === 'INR' ? 2999 : 250;
-  const shippingCost = cart.subtotal.amount >= freeShippingThreshold ? 0 : (cart.subtotal.currencyCode === 'INR' ? 199 : 25);
+  const shippingCost =
+    cart.subtotal.amount >= freeShippingThreshold
+      ? 0
+      : cart.subtotal.currencyCode === 'INR'
+      ? 199
+      : 25;
   const totalAmount = cart.subtotal.amount + shippingCost;
 
   const handleProceedToPayment = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !firstName || !address) return;
 
-    setStatusMessage(null);
+    setPaymentError(null);
     setIsUpdatingCart(true);
 
     try {
       let activeCartId = medusaCartId || cart.id;
-      const isPlaceholder = !activeCartId || activeCartId.startsWith('medusa_cart_local_') || activeCartId.startsWith('cart_local') || !activeCartId.startsWith('cart_01');
+      const isPlaceholder =
+        !activeCartId ||
+        activeCartId.startsWith('medusa_cart_local_') ||
+        activeCartId.startsWith('cart_local') ||
+        !activeCartId.startsWith('cart_01');
 
       // If cart is currently a local placeholder, create and populate a real Medusa cart
       if (isPlaceholder) {
         const { regions } = await medusaSdk.store.region.list({ limit: 1 });
         const regionId = regions?.[0]?.id;
-        const { cart: newCart } = await medusaSdk.store.cart.create(regionId ? { region_id: regionId } : {});
+        const { cart: newCart } = await medusaSdk.store.cart.create(
+          regionId ? { region_id: regionId } : {}
+        );
         activeCartId = newCart.id;
 
         // Fetch products in Medusa catalog to resolve real variant IDs
@@ -76,9 +119,10 @@ export default function CheckoutPage() {
           let vId = item.variantId;
           const isValidVariant = vId && vId.startsWith('variant_01');
           if (!isValidVariant) {
-            const match = products?.find((p: any) => 
-              p.title?.toLowerCase().includes(item.title.toLowerCase()) || 
-              item.title.toLowerCase().includes(p.title?.toLowerCase())
+            const match = products?.find(
+              (p: any) =>
+                p.title?.toLowerCase().includes(item.title.toLowerCase()) ||
+                item.title.toLowerCase().includes(p.title?.toLowerCase())
             );
             vId = match?.variants?.[0]?.id || fallbackVariantId;
           }
@@ -113,6 +157,7 @@ export default function CheckoutPage() {
           city,
           postal_code: postalCode,
           country_code: countryCode,
+          phone: phone || undefined,
         },
         billing_address: {
           first_name: firstName,
@@ -121,12 +166,15 @@ export default function CheckoutPage() {
           city,
           postal_code: postalCode,
           country_code: countryCode,
+          phone: phone || undefined,
         },
       });
 
       // Attach first available shipping option
       try {
-        const { shipping_options } = await medusaSdk.store.fulfillment.listCartOptions({ cart_id: activeCartId });
+        const { shipping_options } = await medusaSdk.store.fulfillment.listCartOptions({
+          cart_id: activeCartId,
+        });
         if (shipping_options && shipping_options.length > 0) {
           await medusaSdk.store.cart.addShippingMethod(activeCartId, {
             option_id: shipping_options[0].id,
@@ -145,16 +193,72 @@ export default function CheckoutPage() {
     }
   };
 
-  const handleCompleteOrder = async () => {
-    setIsCompletingOrder(true);
-    setStatusMessage(null);
+  // ── PayU Gateway Redirection Handler ──
+  const handlePayWithPayU = async () => {
+    setIsRedirectingPayU(true);
+    setPaymentError(null);
+    setPayuNotConfiguredNotice(false);
+
+    try {
+      const activeCartId = medusaCartId || cart.id;
+      const res = await fetch('/api/payu/initiate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          amount: totalAmount,
+          cartId: activeCartId,
+          email,
+          firstname: firstName,
+          phone: phone || '9888898888',
+          productinfo: cart.items.map((i) => i.title).join(', ').slice(0, 100) || 'BEYOND HUMANS DROP ALLOCATION',
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        if (data.error === 'PAYU_NOT_CONFIGURED') {
+          setPayuNotConfiguredNotice(true);
+          setIsRedirectingPayU(false);
+          return;
+        }
+        throw new Error(data.error || 'Failed to initiate PayU payment.');
+      }
+
+      // Dynamically construct and submit the PayU POST form
+      const form = document.createElement('form');
+      form.method = 'POST';
+      form.action = data.actionUrl;
+
+      for (const [key, value] of Object.entries(data.params)) {
+        if (value !== undefined && value !== null) {
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = key;
+          input.value = String(value);
+          form.appendChild(input);
+        }
+      }
+
+      document.body.appendChild(form);
+      form.submit();
+    } catch (err: any) {
+      console.error('PayU Initiate Error:', err);
+      setPaymentError(err?.message || 'Could not connect to PayU Gateway. Please try again.');
+      setIsRedirectingPayU(false);
+    }
+  };
+
+  // ── Fallback Test Simulation Handler ──
+  const handleSimulateTestOrder = async () => {
+    setIsSimulatingOrder(true);
+    setPaymentError(null);
 
     const activeCartId = medusaCartId || cart.id;
     const isRealMedusaCart = activeCartId && activeCartId.startsWith('cart_01');
 
     if (isRealMedusaCart) {
       try {
-        // 1. Authorize payment session in Medusa v2
         try {
           await medusaSdk.store.payment.initiatePaymentSession(
             { id: activeCartId } as any,
@@ -164,7 +268,6 @@ export default function CheckoutPage() {
           console.warn('Payment session initiation notice:', payErr);
         }
 
-        // 2. Complete order in Medusa
         const result = await medusaSdk.store.cart.complete(activeCartId);
         if (result.type === 'order' && result.order) {
           const displayId = (result.order as any).display_id;
@@ -173,22 +276,20 @@ export default function CheckoutPage() {
           setMedusaOrderId(result.order.id);
           clearCart();
           setStep('complete');
-          setIsCompletingOrder(false);
+          setIsSimulatingOrder(false);
           return;
-        } else if (result.type === 'cart' && (result as { error?: unknown }).error) {
-          console.warn('Medusa complete returned error:', (result as { error?: unknown }).error);
         }
-      } catch (err: unknown) {
-        console.error('Medusa completion error:', err);
+      } catch (err) {
+        console.error('Medusa order completion notice:', err);
       }
     }
 
-    // Offline / Demo fallback
+    // Direct simulated confirmation
     const randomOrder = `BH-${Math.floor(100000 + Math.random() * 900000)}-EXP`;
     setOrderNumber(randomOrder);
     clearCart();
     setStep('complete');
-    setIsCompletingOrder(false);
+    setIsSimulatingOrder(false);
   };
 
   if (cart.items.length === 0 && step !== 'complete') {
@@ -228,14 +329,24 @@ export default function CheckoutPage() {
             Thank You, {firstName || 'Client'}
           </h1>
           <p className="text-xs sm:text-sm font-mono text-neutral-500">
-            Reference Number: <span className="text-neutral-900 font-bold">{orderNumber}</span>
+            Order Reference: <span className="text-neutral-900 font-bold">{orderNumber}</span>
           </p>
+          {payuTxnId && (
+            <p className="text-[11px] font-mono text-neutral-500">
+              PayU Transaction ID: <span className="font-semibold text-neutral-800">{payuTxnId}</span>
+              {payuPaymentId && payuPaymentId !== payuTxnId && (
+                <span> &bull; Payment ID: {payuPaymentId}</span>
+              )}
+            </p>
+          )}
         </div>
 
         <div className="p-5 sm:p-7 rounded-2xl bg-white border border-neutral-200 shadow-lg text-left space-y-4 max-w-lg mx-auto text-xs font-mono text-neutral-700">
           <div className="flex justify-between border-b border-neutral-200 pb-3">
             <span className="text-neutral-500">Destination</span>
-            <span className="text-neutral-950 font-medium">{city}, {country}</span>
+            <span className="text-neutral-950 font-medium">
+              {city || 'Chandigarh'}, {country}
+            </span>
           </div>
           <div className="flex justify-between border-b border-neutral-200 pb-3">
             <span className="text-neutral-500">Carrier</span>
@@ -243,7 +354,9 @@ export default function CheckoutPage() {
           </div>
           <div className="flex justify-between border-b border-neutral-200 pb-3">
             <span className="text-neutral-500">Confirmation Sent To</span>
-            <span className="text-neutral-950 font-medium truncate max-w-[200px]">{email}</span>
+            <span className="text-neutral-950 font-medium truncate max-w-[200px]">
+              {email || 'Patron'}
+            </span>
           </div>
           <div className="flex justify-between font-bold pt-1 text-sm text-[#580D1A]">
             <span>Total Paid</span>
@@ -291,10 +404,13 @@ export default function CheckoutPage() {
         <div className="flex items-center space-x-2 sm:space-x-3">
           <Lock className="w-4 h-4 text-[#580D1A]" />
           <span className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.2em] sm:tracking-[0.25em] text-neutral-600 font-medium">
-            Encrypted Headless Checkout
+            Encrypted Headless Checkout &bull; PayU 256-Bit SSL
           </span>
         </div>
-        <Link href="/" className="text-xs font-mono uppercase tracking-wider text-[#580D1A] hover:underline underline-offset-4 font-medium transition-colors">
+        <Link
+          href="/"
+          className="text-xs font-mono uppercase tracking-wider text-[#580D1A] hover:underline underline-offset-4 font-medium transition-colors"
+        >
           Back to Store
         </Link>
       </div>
@@ -304,12 +420,18 @@ export default function CheckoutPage() {
         <div className="lg:col-span-7 space-y-8">
           {/* Step Breadcrumbs */}
           <div className="flex items-center space-x-4 text-xs font-mono">
-            <span className={step === 'details' ? 'text-[#580D1A] font-bold' : 'text-emerald-700 font-medium'}>
+            <span
+              className={
+                step === 'details' ? 'text-[#580D1A] font-bold' : 'text-emerald-700 font-medium'
+              }
+            >
               01 // Shipping Details
             </span>
             <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
-            <span className={step === 'payment' ? 'text-[#580D1A] font-bold' : 'text-neutral-400'}>
-              02 // Payment & Allocation
+            <span
+              className={step === 'payment' ? 'text-[#580D1A] font-bold' : 'text-neutral-400'}
+            >
+              02 // PayU Payment & Allocation
             </span>
           </div>
 
@@ -323,7 +445,7 @@ export default function CheckoutPage() {
                 <input
                   type="email"
                   required
-                  placeholder="EMAIL ADDRESS"
+                  placeholder="EMAIL ADDRESS (FOR RECEIPT & TRACKING)"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full bg-neutral-50 border border-neutral-300 px-4 py-3.5 rounded-xl text-xs font-mono tracking-wider text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-[#580D1A]"
@@ -354,6 +476,21 @@ export default function CheckoutPage() {
                   />
                 </div>
 
+                {/* Recipient Phone (Mandatory for PayU and courier dispatch) */}
+                <div className="flex items-center space-x-2">
+                  <div className="bg-neutral-100 border border-neutral-300 px-3.5 py-3.5 rounded-xl text-xs font-mono font-medium text-neutral-700 select-none">
+                    +91
+                  </div>
+                  <input
+                    type="tel"
+                    required
+                    placeholder="10-DIGIT MOBILE NUMBER (FOR PAYU OTP & COURIER)"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    className="w-full bg-neutral-50 border border-neutral-300 px-4 py-3.5 rounded-xl text-xs font-mono tracking-wider text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-[#580D1A]"
+                  />
+                </div>
+
                 <input
                   type="text"
                   required
@@ -375,7 +512,7 @@ export default function CheckoutPage() {
                   <input
                     type="text"
                     required
-                    placeholder="POSTAL / ZIP CODE"
+                    placeholder="PIN / POSTAL CODE"
                     value={postalCode}
                     onChange={(e) => setPostalCode(e.target.value)}
                     className="w-full bg-neutral-50 border border-neutral-300 px-4 py-3.5 rounded-xl text-xs font-mono tracking-wider text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-[#580D1A]"
@@ -387,7 +524,7 @@ export default function CheckoutPage() {
                   onChange={(e) => setCountry(e.target.value)}
                   className="w-full bg-white border border-neutral-300 px-4 py-3.5 rounded-xl text-xs font-mono tracking-wider text-neutral-900 focus:outline-none focus:border-[#580D1A]"
                 >
-                  <option value="India">India (INR ₹)</option>
+                  <option value="India">India (INR ₹ &bull; PayU Enabled)</option>
                   <option value="United States">United States (USD)</option>
                   <option value="United Kingdom">United Kingdom (GBP)</option>
                   <option value="European Union">European Union (EUR)</option>
@@ -401,12 +538,14 @@ export default function CheckoutPage() {
                 <div className="flex items-center space-x-3">
                   <Truck className="w-4 h-4 text-[#580D1A]" />
                   <div>
-                    <span className="text-neutral-950 block font-semibold">DHL Express Tracked (DDP)</span>
-                    <span className="text-neutral-500">2-4 Business Days Worldwide Delivery</span>
+                    <span className="text-neutral-950 block font-semibold">
+                      DHL Express Tracked (DDP)
+                    </span>
+                    <span className="text-neutral-500">2-4 Business Days Express Dispatch</span>
                   </div>
                 </div>
                 <span className="text-[#580D1A] font-bold">
-                  {shippingCost === 0 ? 'FREE' : '$25.00'}
+                  {shippingCost === 0 ? 'FREE' : formatPrice(shippingCost, cart.subtotal.currencyCode)}
                 </span>
               </div>
 
@@ -428,76 +567,163 @@ export default function CheckoutPage() {
           ) : (
             /* Step 2: Payment View */
             <div className="space-y-6">
+              {/* Shipping summary pill */}
               <div className="p-4 rounded-xl border border-neutral-200 bg-white space-y-2 text-xs font-mono shadow-xs">
                 <div className="flex justify-between text-neutral-600">
                   <span>Ship To</span>
-                  <span className="text-neutral-950 font-medium">{address}, {city}</span>
+                  <span className="text-neutral-950 font-medium">
+                    {firstName} {lastName}, {address}, {city} ({phone || 'No phone'})
+                  </span>
                 </div>
                 <div className="flex justify-between text-neutral-600">
-                  <span>Method</span>
-                  <span className="text-neutral-950 font-medium">DHL Express Worldwide (DDP)</span>
+                  <span>Carrier</span>
+                  <span className="text-neutral-950 font-medium">DHL Express Tracked (DDP)</span>
                 </div>
                 <button
                   onClick={() => setStep('details')}
-                  className="text-[#580D1A] hover:underline pt-1 font-medium"
+                  className="text-[#580D1A] hover:underline pt-1 font-medium text-left"
                 >
                   Edit Information
                 </button>
               </div>
 
-              {/* Mock Payment Selector */}
-              <div className="space-y-4">
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-neutral-950">
-                  Payment Method
-                </h3>
-                
-                <div className="border border-neutral-200 rounded-2xl p-6 bg-white space-y-4 shadow-sm">
-                  <div className="flex items-center justify-between border-b border-neutral-200 pb-4">
-                    <div className="flex items-center space-x-3">
-                      <CreditCard className="w-4 h-4 text-[#580D1A]" />
-                      <span className="text-xs font-mono text-neutral-900 font-semibold">Credit Card / Global Debit</span>
-                    </div>
-                    <span className="text-[10px] font-mono text-[#580D1A] font-semibold bg-[#580D1A]/10 px-2 py-0.5 rounded">TEST MODE ACTIVE</span>
-                  </div>
-
-                  <div className="space-y-3">
-                    <input
-                      type="text"
-                      disabled
-                      value="•••• •••• •••• 4242 (Simulated Token)"
-                      className="w-full bg-neutral-100 border border-neutral-200 px-4 py-3 rounded-lg text-xs font-mono text-neutral-600"
-                    />
-                    <div className="grid grid-cols-2 gap-3">
-                      <input
-                        type="text"
-                        disabled
-                        value="12/28"
-                        className="w-full bg-neutral-100 border border-neutral-200 px-4 py-3 rounded-lg text-xs font-mono text-neutral-600"
-                      />
-                      <input
-                        type="text"
-                        disabled
-                        value="888"
-                        className="w-full bg-neutral-100 border border-neutral-200 px-4 py-3 rounded-lg text-xs font-mono text-neutral-600"
-                      />
-                    </div>
+              {/* Payment Error Banner (if returned with failure) */}
+              {paymentError && (
+                <div className="p-4 rounded-xl border border-rose-300 bg-rose-50 text-rose-800 text-xs font-mono flex items-start space-x-3 shadow-xs">
+                  <AlertCircle className="w-5 h-5 flex-shrink-0 text-rose-600 mt-0.5" />
+                  <div>
+                    <span className="font-bold block">Payment Unsuccessful</span>
+                    <span>{paymentError}</span>
                   </div>
                 </div>
+              )}
 
+              {/* PayU Not Yet Configured in .env Helper Banner */}
+              {payuNotConfiguredNotice && (
+                <div className="p-5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-xs font-mono space-y-2 shadow-xs">
+                  <div className="flex items-center space-x-2 font-bold text-amber-950">
+                    <AlertCircle className="w-4 h-4 text-amber-700" />
+                    <span>PayU Test Credentials Required</span>
+                  </div>
+                  <p className="text-[11px] leading-relaxed text-amber-800">
+                    The PayU payment integration is fully installed and active. To connect to the PayU Test Sandbox, please paste your test Key and Salt into <code className="bg-amber-100 px-1.5 py-0.5 rounded font-bold">.env.local</code>:
+                  </p>
+                  <pre className="p-2.5 rounded bg-amber-100/70 border border-amber-200 text-[10px] overflow-x-auto text-amber-950 font-semibold">
+                    PAYU_ENV=test{'\n'}
+                    PAYU_MERCHANT_KEY=your_test_key{'\n'}
+                    PAYU_MERCHANT_SALT=your_test_salt
+                  </pre>
+                  <p className="text-[11px] text-amber-700 pt-1">
+                    In the meantime, you can use the simulation button below to test the complete order workflow.
+                  </p>
+                </div>
+              )}
+
+              {/* Payment Method Selector */}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-neutral-950">
+                    Payment Method
+                  </h3>
+                  <span className="text-[10px] font-mono font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded">
+                    PayU India Active
+                  </span>
+                </div>
+
+                {/* PayU Hosted Card */}
+                <div className="border-2 border-[#580D1A] rounded-2xl p-5 sm:p-6 bg-white space-y-4 shadow-sm relative">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-neutral-200 pb-4 gap-2">
+                    <div className="flex items-center space-x-3">
+                      <div className="w-8 h-8 rounded-full bg-[#580D1A]/10 flex items-center justify-center text-[#580D1A]">
+                        <ShieldCheck className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <span className="text-xs font-mono text-neutral-900 font-bold block">
+                          PayU Secure Checkout (India)
+                        </span>
+                        <span className="text-[11px] font-mono text-neutral-500">
+                          Instant UPI, QR, Credit/Debit Cards, NetBanking
+                        </span>
+                      </div>
+                    </div>
+                    <span className="text-[10px] font-mono font-semibold text-[#580D1A] bg-[#580D1A]/10 px-2.5 py-1 rounded-full self-start sm:self-auto">
+                      TEST SANDBOX READY
+                    </span>
+                  </div>
+
+                  {/* Payment Capabilities Grid */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+                    <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200/80 text-center space-y-1">
+                      <Smartphone className="w-4 h-4 mx-auto text-[#580D1A]" />
+                      <span className="text-[10px] font-mono font-bold block text-neutral-800">UPI / QR</span>
+                      <span className="text-[9px] font-mono text-neutral-500 block">GPay, PhonePe, Paytm</span>
+                    </div>
+
+                    <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200/80 text-center space-y-1">
+                      <CreditCard className="w-4 h-4 mx-auto text-[#580D1A]" />
+                      <span className="text-[10px] font-mono font-bold block text-neutral-800">Cards</span>
+                      <span className="text-[9px] font-mono text-neutral-500 block">RuPay, Visa, Master</span>
+                    </div>
+
+                    <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200/80 text-center space-y-1">
+                      <Building2 className="w-4 h-4 mx-auto text-[#580D1A]" />
+                      <span className="text-[10px] font-mono font-bold block text-neutral-800">NetBanking</span>
+                      <span className="text-[9px] font-mono text-neutral-500 block">50+ Indian Banks</span>
+                    </div>
+
+                    <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200/80 text-center space-y-1">
+                      <Lock className="w-4 h-4 mx-auto text-[#580D1A]" />
+                      <span className="text-[10px] font-mono font-bold block text-neutral-800">256-Bit SSL</span>
+                      <span className="text-[9px] font-mono text-neutral-500 block">PCI-DSS Level 1</span>
+                    </div>
+                  </div>
+
+                  <p className="text-[11px] font-mono text-neutral-500 pt-1 leading-relaxed">
+                    Upon clicking, you will be directed securely to PayU to authorize your payment of{' '}
+                    <strong className="text-neutral-900">{formatPrice(totalAmount, cart.subtotal.currencyCode)}</strong>.
+                  </p>
+                </div>
+
+                {/* Primary PayU Action Button */}
                 <button
-                  onClick={handleCompleteOrder}
-                  disabled={isCompletingOrder}
-                  className="w-full py-4 bg-[#580D1A] text-white font-semibold text-xs uppercase tracking-[0.2em] rounded-full hover:bg-[#430913] transition-colors shadow-lg shadow-[#580D1A]/25 disabled:opacity-60 flex items-center justify-center space-x-2"
+                  onClick={handlePayWithPayU}
+                  disabled={isRedirectingPayU || isSimulatingOrder}
+                  className="w-full py-4 bg-[#580D1A] text-white font-semibold text-xs uppercase tracking-[0.2em] rounded-full hover:bg-[#430913] transition-colors shadow-lg shadow-[#580D1A]/25 disabled:opacity-60 flex items-center justify-center space-x-2 cursor-pointer active:scale-98"
                 >
-                  {isCompletingOrder ? (
+                  {isRedirectingPayU ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Reserving Allocation...</span>
+                      <span>Connecting to PayU Gateway...</span>
                     </>
                   ) : (
-                    <span>Pay {formatPrice(totalAmount, cart.subtotal.currencyCode)} & Reserve Drop</span>
+                    <>
+                      <span>Pay {formatPrice(totalAmount, cart.subtotal.currencyCode)} with PayU</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </>
                   )}
                 </button>
+
+                {/* Secondary Simulation Option (For quick developer testing) */}
+                <div className="pt-2 text-center">
+                  <button
+                    type="button"
+                    onClick={handleSimulateTestOrder}
+                    disabled={isRedirectingPayU || isSimulatingOrder}
+                    className="inline-flex items-center space-x-1.5 text-[11px] font-mono text-neutral-500 hover:text-neutral-900 underline underline-offset-4 transition-colors"
+                  >
+                    {isSimulatingOrder ? (
+                      <>
+                        <Loader2 className="w-3 h-3 animate-spin" />
+                        <span>Confirming Simulation...</span>
+                      </>
+                    ) : (
+                      <>
+                        <RefreshCw className="w-3 h-3" />
+                        <span>Simulate Instant Test Approval (Offline Mode)</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
             </div>
           )}
@@ -515,7 +741,11 @@ export default function CheckoutPage() {
                 <div className="flex items-center space-x-3">
                   <div className="w-12 h-16 rounded bg-neutral-100 border border-neutral-200 overflow-hidden flex-shrink-0">
                     {item.image && (
-                      <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="w-full h-full object-cover"
+                      />
                     )}
                   </div>
                   <div>
@@ -537,11 +767,17 @@ export default function CheckoutPage() {
           <div className="border-t border-neutral-200 pt-4 space-y-2 text-xs font-mono text-neutral-600">
             <div className="flex justify-between">
               <span>Subtotal</span>
-              <span className="text-neutral-900">{formatPrice(cart.subtotal.amount, cart.subtotal.currencyCode)}</span>
+              <span className="text-neutral-900">
+                {formatPrice(cart.subtotal.amount, cart.subtotal.currencyCode)}
+              </span>
             </div>
             <div className="flex justify-between">
               <span>Express Delivery</span>
-              <span className="text-neutral-900">{shippingCost === 0 ? 'FREE' : formatPrice(shippingCost, cart.subtotal.currencyCode)}</span>
+              <span className="text-neutral-900">
+                {shippingCost === 0
+                  ? 'FREE'
+                  : formatPrice(shippingCost, cart.subtotal.currencyCode)}
+              </span>
             </div>
             <div className="flex justify-between">
               <span>GST & Taxes</span>
@@ -549,11 +785,32 @@ export default function CheckoutPage() {
             </div>
             <div className="border-t border-neutral-200 pt-3 flex justify-between text-sm font-bold text-neutral-950">
               <span>Total Amount</span>
-              <span className="text-xl text-[#580D1A]">{formatPrice(totalAmount, cart.subtotal.currencyCode)}</span>
+              <span className="text-xl text-[#580D1A]">
+                {formatPrice(totalAmount, cart.subtotal.currencyCode)}
+              </span>
             </div>
           </div>
         </div>
       </div>
     </div>
+  );
+}
+
+function CheckoutLoading() {
+  return (
+    <div className="min-h-[70vh] flex flex-col items-center justify-center p-6 space-y-4">
+      <Loader2 className="w-8 h-8 animate-spin text-[#580D1A]" />
+      <span className="text-xs font-mono uppercase tracking-[0.2em] text-neutral-500">
+        Loading Secure Checkout...
+      </span>
+    </div>
+  );
+}
+
+export default function CheckoutPage() {
+  return (
+    <Suspense fallback={<CheckoutLoading />}>
+      <CheckoutContent />
+    </Suspense>
   );
 }
