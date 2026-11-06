@@ -1,321 +1,465 @@
 "use client"
 
 import React, { useState } from "react"
-import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import {
+  Truck,
+  Search,
+  CheckCircle2,
+  Clock,
+  MapPin,
+  Phone,
+  AlertCircle,
+  Copy,
+  Check,
+  FileText,
+  X,
+  ExternalLink,
+  ChevronRight,
+  ShieldCheck,
+} from "lucide-react"
 
-interface TrackingResult {
-  orderId: string
-  status: string
-  carrier: string
-  awb: string
-  trackingUrl: string
-  estimatedDelivery: string
-  steps: {
-    title: string
-    date: string
-    location: string
-    completed: boolean
-    current: boolean
-  }[]
+interface TirupatiEvent {
+  id: string
+  opType: string
+  date: string
+  time: string
+  description: string
+  receiver?: string
+  hasPOD: boolean
+  imageId?: string
+}
+
+interface TirupatiTrackData {
+  awbNo: string
+  bookingDate?: string
+  bookingTime?: string
+  origin: string
+  destination: string
+  consignee?: string
+  currentStatus: string
+  statusCategory: "DELIVERED" | "OUT_FOR_DELIVERY" | "IN_TRANSIT" | "RETURN" | "PENDING"
+  events: TirupatiEvent[]
+  lastLocation?: {
+    branchName: string
+    address: string
+    contactNo: string
+  }
+  podImageId?: string
 }
 
 export default function OrderTrackerForm() {
-  const [orderNumber, setOrderNumber] = useState("")
-  const [email, setEmail] = useState("")
+  const [query, setQuery] = useState("")
   const [isLoading, setIsLoading] = useState(false)
-  const [searched, setSearched] = useState(false)
-  const [result, setResult] = useState<TrackingResult | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [data, setData] = useState<TirupatiTrackData | null>(null)
+  const [copied, setCopied] = useState(false)
 
-  const handleTrack = (e: React.FormEvent) => {
+  // Proof of delivery image viewer state
+  const [podLoading, setPodLoading] = useState(false)
+  const [podImage, setPodImage] = useState<string | null>(null)
+  const [showPodModal, setShowPodModal] = useState(false)
+
+  const handleTrack = async (e: React.FormEvent) => {
     e.preventDefault()
+    const cleanQuery = query.trim()
+    if (!cleanQuery) return
+
     setIsLoading(true)
+    setError(null)
+    setData(null)
+    setPodImage(null)
 
-    // Simulate luxury order status resolution
-    setTimeout(() => {
+    try {
+      const isNumericAWB = /^\d{8,16}$/.test(cleanQuery.replace(/\D/g, ""))
+      const param = isNumericAWB ? `awb=${encodeURIComponent(cleanQuery)}` : `orderId=${encodeURIComponent(cleanQuery)}`
+
+      const res = await fetch(`/api/courier/track?${param}`)
+      const json = await res.json()
+
+      if (!res.ok || !json.success) {
+        throw new Error(json.error || "No shipment records found for this reference.")
+      }
+
+      setData(json.data)
+    } catch (err: any) {
+      setError(err.message || "Failed to reach tracking radar. Please try again.")
+    } finally {
       setIsLoading(false)
-      setSearched(true)
-      
-      const cleanOrder = orderNumber.trim().toUpperCase()
-      const isTricity = cleanOrder.includes("CHD") || cleanOrder.includes("MOH") || cleanOrder.includes("TC")
+    }
+  }
 
-      setResult({
-        orderId: cleanOrder.startsWith("#") ? cleanOrder : `#${cleanOrder}`,
-        status: isTricity ? "Out for Same-Day Hand Delivery" : "In Transit via Express Courier",
-        carrier: isTricity ? "BEYOND HUMANS Tricity Direct Courier (Chandigarh Hub)" : "Blue Dart Express Air",
-        awb: isTricity ? "TRICITY-SAME-DAY-8821" : "BD-8492019482IN",
-        trackingUrl: isTricity
-          ? "https://wa.me/919876543210?text=Hi%20BEYOND HUMANS%20Concierge,%20checking%20my%20Tricity%20order"
-          : "https://www.bluedart.com",
-        estimatedDelivery: isTricity ? "Today by 7:30 PM IST" : "September 2, 2026",
-        steps: [
-          {
-            title: "01. Order Confirmed & Paid",
-            date: "Aug 31, 2026 · 11:20 AM",
-            location: "Chandigarh Fulfillment Hub",
-            completed: true,
-            current: false,
-          },
-          {
-            title: "02. Garment Quality Inspection & Archival Boxing",
-            date: "Aug 31, 2026 · 02:45 PM",
-            location: "Chandigarh Facility",
-            completed: true,
-            current: false,
-          },
-          {
-            title: isTricity ? "03. Dispatched via Tricity Courier Van" : "03. Handed to Express Air Courier",
-            date: "Aug 31, 2026 · 04:15 PM",
-            location: "Chandigarh Dispatch Facility",
-            completed: true,
-            current: true,
-          },
-          {
-            title: "04. Hand-Delivered to Patron",
-            date: isTricity ? "Expected Today (Evening)" : "Expected in 2 business days",
-            location: "Delivery Destination",
-            completed: false,
-            current: false,
-          },
-        ],
-      })
-    }, 800)
+  const handleCopyAWB = () => {
+    if (!data?.awbNo) return
+    navigator.clipboard.writeText(data.awbNo)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+
+  const handleFetchPOD = async (imageId: string) => {
+    setPodLoading(true)
+    setShowPodModal(true)
+    try {
+      const res = await fetch(`/api/courier/track?podImageId=${encodeURIComponent(imageId)}`)
+      const json = await res.json()
+      if (json.success && json.imageData) {
+        setPodImage(`data:image/jpeg;base64,${json.imageData}`)
+      } else {
+        setPodImage(null)
+      }
+    } catch (err) {
+      console.error("POD Fetch Error:", err)
+      setPodImage(null)
+    } finally {
+      setPodLoading(false)
+    }
+  }
+
+  const getStatusBadge = (category: TirupatiTrackData["statusCategory"]) => {
+    switch (category) {
+      case "DELIVERED":
+        return (
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase bg-emerald-100 text-emerald-800 border border-emerald-300">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+            DELIVERED
+          </span>
+        )
+      case "OUT_FOR_DELIVERY":
+        return (
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase bg-blue-100 text-blue-800 border border-blue-300 animate-pulse">
+            <Truck className="w-3.5 h-3.5 text-blue-600" />
+            OUT FOR DELIVERY
+          </span>
+        )
+      case "RETURN":
+        return (
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase bg-rose-100 text-rose-800 border border-rose-300">
+            <AlertCircle className="w-3.5 h-3.5 text-rose-600" />
+            RETURN TO ORIGIN
+          </span>
+        )
+      case "IN_TRANSIT":
+      default:
+        return (
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase bg-amber-100 text-amber-900 border border-amber-300">
+            <Clock className="w-3.5 h-3.5 text-amber-700" />
+            IN TRANSIT
+          </span>
+        )
+    }
   }
 
   return (
-    <div className="space-y-12 sm:space-y-16">
-      
-      {/* ── Lookup Form Box ── */}
-      <div className="max-w-2xl mx-auto bg-snoov-sand/30 border border-snoov-border rounded-base p-6 sm:p-10 space-y-6">
-        <div className="space-y-1.5 text-center">
-          <span className="text-[10px] font-mono uppercase tracking-widest text-snoov-green font-semibold block">
-            LIVE PARCEL RADAR
-          </span>
-          <h2 className="font-serif text-2xl sm:text-3xl font-normal text-snoov-charcoal">
-            Track Your BEYOND HUMANS Parcel
+    <div className="space-y-10 sm:space-y-14 max-w-4xl mx-auto">
+      {/* ── Search Input Card ── */}
+      <div className="bg-white border border-neutral-200/90 rounded-2xl p-6 sm:p-10 shadow-lg space-y-6">
+        <div className="space-y-2 text-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#580D1A]/10 text-[#580D1A] text-[10px] font-mono uppercase tracking-[0.2em] font-semibold">
+            <ShieldCheck className="w-3.5 h-3.5" />
+            <span>SHREE TIRUPATI EXPRESS RADAR</span>
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-neutral-950">
+            Track Consignment
           </h2>
-          <p className="text-xs text-snoov-muted font-sans max-w-md mx-auto">
-            Enter your Order ID (from your confirmation email or SMS) and the email address used during checkout.
+          <p className="text-xs sm:text-sm font-mono text-neutral-500 max-w-lg mx-auto">
+            Enter your 10–12 digit Shree Tirupati AWB Number or your Beyond Humans Order Reference.
           </p>
         </div>
 
-        <form onSubmit={handleTrack} className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            
-            {/* Order Number */}
-            <div className="space-y-1.5">
-              <label className="block text-[10px] font-mono uppercase tracking-wider text-snoov-charcoal font-semibold">
-                Order ID *
-              </label>
-              <input
-                type="text"
-                required
-                placeholder="e.g. KLS-84920"
-                value={orderNumber}
-                onChange={(e) => setOrderNumber(e.target.value)}
-                className="w-full px-4 py-3 bg-snoov-canvas border border-snoov-border rounded-sm text-xs font-mono text-snoov-charcoal placeholder:text-snoov-muted/50 focus:outline-none focus:border-snoov-charcoal transition-colors"
-              />
-            </div>
-
-            {/* Email */}
-            <div className="space-y-1.5">
-              <label className="block text-[10px] font-mono uppercase tracking-wider text-snoov-charcoal font-semibold">
-                Email Address *
-              </label>
-              <input
-                type="email"
-                required
-                placeholder="name@domain.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 bg-snoov-canvas border border-snoov-border rounded-sm text-xs font-sans text-snoov-charcoal placeholder:text-snoov-muted/50 focus:outline-none focus:border-snoov-charcoal transition-colors"
-              />
-            </div>
-
+        <form onSubmit={handleTrack} className="space-y-4 max-w-xl mx-auto">
+          <div className="relative">
+            <input
+              type="text"
+              required
+              placeholder="ENTER AWB NO (e.g. 123456789012) OR ORDER REF"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              className="w-full pl-5 pr-12 py-4 bg-neutral-50 border border-neutral-300 rounded-xl text-xs sm:text-sm font-mono tracking-wider text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-[#580D1A] focus:ring-1 focus:ring-[#580D1A] transition-all shadow-xs"
+            />
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="absolute right-2 top-1/2 -translate-y-1/2 px-4 py-2.5 bg-[#580D1A] text-white rounded-lg text-xs font-mono uppercase tracking-wider font-semibold hover:bg-[#3F0712] transition-colors disabled:opacity-60 flex items-center gap-1.5 cursor-pointer"
+            >
+              {isLoading ? (
+                <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              ) : (
+                <>
+                  <Search className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Track</span>
+                </>
+              )}
+            </button>
           </div>
 
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="w-full py-3.5 bg-snoov-charcoal text-snoov-canvas text-xs font-mono uppercase tracking-widest font-semibold rounded-sm hover:bg-snoov-green transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-          >
-            {isLoading ? (
-              <span>LOCATING PARCEL IN TRANSIT...</span>
-            ) : (
-              <>
-                <span>TRACK SHIPMENT STATUS</span>
-                <span>→</span>
-              </>
-            )}
-          </button>
+          <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400 px-1">
+            <span>Official Carrier: Shree Tirupati Courier Services Pvt Ltd</span>
+            <span className="hidden sm:inline">24/7 Transit Sync</span>
+          </div>
         </form>
 
-        <div className="text-center pt-2 border-t border-snoov-border/60">
-          <p className="text-[11px] text-snoov-muted font-sans">
-            Already have an account?{" "}
-            <LocalizedClientLink href="/account" className="text-snoov-green font-medium underline hover:opacity-80">
-              Sign in to view all active orders in 1 click
-            </LocalizedClientLink>
-          </p>
-        </div>
+        {/* Error Notification */}
+        {error && (
+          <div className="p-4 rounded-xl border border-rose-300 bg-rose-50 text-rose-800 text-xs font-mono flex items-start gap-3 shadow-xs max-w-xl mx-auto">
+            <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-600 mt-0.5" />
+            <div>
+              <span className="font-bold block">Consignment Not Found</span>
+              <span>{error}</span>
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* ── Tracking Results Display ── */}
-      {searched && result && (
-        <div className="max-w-3xl mx-auto space-y-8 animate-fade-in-right">
-          
-          {/* Status Header Card */}
-          <div className="p-6 sm:p-8 bg-snoov-canvas border border-snoov-border rounded-base space-y-6 shadow-xs">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-snoov-border pb-6">
+      {/* ── Active Tracking Result Display ── */}
+      {data && (
+        <div className="space-y-8 animate-in fade-in-50 duration-500">
+          {/* Summary Header Card */}
+          <div className="p-6 sm:p-8 rounded-2xl bg-white border border-neutral-200 shadow-lg space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-neutral-200/80 pb-6">
               <div className="space-y-1">
-                <span className="text-[10px] font-mono text-snoov-green font-semibold uppercase tracking-wider block">
-                  ACTIVE SHIPMENT
-                </span>
-                <h3 className="font-serif text-2xl font-normal text-snoov-charcoal">
-                  Order {result.orderId}
-                </h3>
-              </div>
-              <div className="sm:text-right">
-                <span className="inline-block px-3 py-1 bg-snoov-charcoal text-snoov-canvas text-[11px] font-mono uppercase tracking-wider rounded-sm font-semibold">
-                  {result.status}
-                </span>
-              </div>
-            </div>
-
-            {/* Quick Meta Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono">
-              <div>
-                <span className="text-snoov-muted block text-[10px] uppercase">CARRIER NETWORK</span>
-                <span className="text-snoov-charcoal font-semibold">{result.carrier}</span>
-              </div>
-              <div>
-                <span className="text-snoov-muted block text-[10px] uppercase">WAYBILL / AWB</span>
-                <span className="text-snoov-charcoal font-semibold">{result.awb}</span>
-              </div>
-              <div>
-                <span className="text-snoov-muted block text-[10px] uppercase">ESTIMATED DELIVERY</span>
-                <span className="text-snoov-green font-semibold">{result.estimatedDelivery}</span>
-              </div>
-            </div>
-
-            {/* Live Carrier & Tax Invoice Actions */}
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-snoov-border/60 mt-4 pt-4">
-              <a
-                href={result.trackingUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-snoov-green font-semibold hover:underline"
-              >
-                <span>Open Live GPS Courier Tracking Page</span>
-                <span>↗</span>
-              </a>
-
-              <a
-                href={`/api/orders/${result.orderId.replace('#', '')}/invoice`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-snoov-sand/80 hover:bg-snoov-sand text-xs font-mono uppercase tracking-wider text-snoov-charcoal font-semibold border border-snoov-border transition-colors shadow-xs"
-              >
-                <svg className="w-3.5 h-3.5 text-[#580D1A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-                <span>Download Tax Invoice (PDF)</span>
-              </a>
-            </div>
-          </div>
-
-          {/* 4-Step Visual Timeline */}
-          <div className="p-6 sm:p-8 bg-snoov-sand/30 border border-snoov-border rounded-base space-y-6">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-snoov-green font-semibold block">
-              TRANSIT TIMELINE & MILESTONES
-            </span>
-
-            <div className="relative pl-6 sm:pl-8 space-y-8 before:content-[''] before:absolute before:left-2.5 sm:before:left-3.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-snoov-border">
-              {result.steps.map((step, idx) => (
-                <div key={idx} className="relative space-y-1">
-                  
-                  {/* Circle Indicator */}
-                  <span
-                    className={`absolute -left-6 sm:-left-8 top-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center font-mono text-[9px] ${
-                      step.current
-                        ? "bg-snoov-green border-snoov-green text-snoov-canvas animate-pulse"
-                        : step.completed
-                        ? "bg-snoov-charcoal border-snoov-charcoal text-snoov-canvas"
-                        : "bg-snoov-canvas border-snoov-border text-snoov-muted"
-                    }`}
-                  >
-                    {step.completed ? "✓" : idx + 1}
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 font-semibold">
+                    AWB NUMBER
                   </span>
-
-                  <h4 className="font-serif text-base text-snoov-charcoal font-normal">
-                    {step.title}
-                  </h4>
-                  <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-snoov-muted">
-                    <span>{step.date}</span>
-                    <span>·</span>
-                    <span>{step.location}</span>
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-base sm:text-lg font-mono font-bold text-neutral-950">
+                      {data.awbNo}
+                    </span>
+                    <button
+                      onClick={handleCopyAWB}
+                      className="p-1 text-neutral-400 hover:text-neutral-900 transition-colors"
+                      title="Copy AWB Number"
+                    >
+                      {copied ? (
+                        <Check className="w-3.5 h-3.5 text-emerald-600" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" />
+                      )}
+                    </button>
                   </div>
                 </div>
-              ))}
+                {data.consignee && (
+                  <p className="text-xs font-mono text-neutral-600">
+                    Consignee: <strong className="text-neutral-900">{data.consignee}</strong>
+                  </p>
+                )}
+              </div>
+
+              <div className="flex items-center gap-3">
+                {getStatusBadge(data.statusCategory)}
+                {data.podImageId && (
+                  <button
+                    onClick={() => handleFetchPOD(data.podImageId!)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase bg-[#580D1A] text-white hover:bg-[#3F0712] transition-colors shadow-xs"
+                  >
+                    <FileText className="w-3.5 h-3.5" />
+                    <span>View POD Proof</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Route & Latest Update Row */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs font-mono">
+              <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-200/70 space-y-1">
+                <span className="text-[10px] uppercase text-neutral-500 font-semibold block">
+                  Transit Path
+                </span>
+                <div className="flex items-center gap-2 text-neutral-900 font-bold">
+                  <span>{data.origin || "Origin Hub"}</span>
+                  <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
+                  <span>{data.destination || "Destination Hub"}</span>
+                </div>
+              </div>
+
+              <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-200/70 space-y-1 md:col-span-2">
+                <span className="text-[10px] uppercase text-neutral-500 font-semibold block">
+                  Current Milestone Status
+                </span>
+                <p className="text-neutral-900 font-semibold truncate">
+                  {data.currentStatus}
+                </p>
+              </div>
             </div>
           </div>
 
+          {/* ── Chronological Milestone Timeline ── */}
+          <div className="p-6 sm:p-8 rounded-2xl bg-white border border-neutral-200 shadow-lg space-y-6">
+            <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-neutral-950 border-b border-neutral-200/80 pb-4">
+              Chain of Custody & Movement History ({data.events.length} Events)
+            </h3>
+
+            {data.events.length > 0 ? (
+              <div className="relative pl-6 sm:pl-8 space-y-6 before:absolute before:left-2.5 sm:before:left-3.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-neutral-200">
+                {data.events.map((evt, idx) => {
+                  const isLatest = idx === 0
+                  const isDelivered = evt.opType.toUpperCase() === "DRS" || evt.description.toUpperCase().includes("DELIVERED")
+
+                  return (
+                    <div key={evt.id} className="relative group">
+                      {/* Node Bullet */}
+                      <div
+                        className={`absolute -left-6 sm:-left-8 top-1 w-5 h-5 rounded-full border-2 flex items-center justify-center bg-white ${
+                          isDelivered
+                            ? "border-emerald-600 text-emerald-600"
+                            : isLatest
+                            ? "border-[#580D1A] text-[#580D1A]"
+                            : "border-neutral-300 text-neutral-400"
+                        }`}
+                      >
+                        {isDelivered ? (
+                          <Check className="w-3 h-3 text-emerald-600" />
+                        ) : (
+                          <div
+                            className={`w-1.5 h-1.5 rounded-full ${
+                              isLatest ? "bg-[#580D1A]" : "bg-neutral-300"
+                            }`}
+                          />
+                        )}
+                      </div>
+
+                      {/* Event Card */}
+                      <div className="p-4 rounded-xl bg-neutral-50/70 border border-neutral-200/80 space-y-1.5 hover:border-neutral-300 transition-colors">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] font-mono">
+                          <span
+                            className={`font-bold uppercase tracking-wider ${
+                              isDelivered
+                                ? "text-emerald-700"
+                                : isLatest
+                                ? "text-[#580D1A]"
+                                : "text-neutral-800"
+                            }`}
+                          >
+                            {evt.opType} &bull; {evt.description}
+                          </span>
+                          <span className="text-neutral-500 whitespace-nowrap">
+                            {evt.date} &bull; {evt.time}
+                          </span>
+                        </div>
+
+                        {evt.receiver && (
+                          <p className="text-[11px] font-mono text-neutral-600">
+                            Receiver: <strong className="text-neutral-900">{evt.receiver}</strong>
+                          </p>
+                        )}
+
+                        {evt.hasPOD && evt.imageId && (
+                          <button
+                            onClick={() => handleFetchPOD(evt.imageId!)}
+                            className="inline-flex items-center gap-1 text-[10px] font-mono text-[#580D1A] hover:underline font-semibold pt-1 cursor-pointer"
+                          >
+                            <FileText className="w-3 h-3" />
+                            <span>View Scanned Proof of Delivery</span>
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            ) : (
+              <p className="text-xs font-mono text-neutral-500 py-4 text-center">
+                Consignment booked. Awaiting first transit hub in-scan.
+              </p>
+            )}
+          </div>
+
+          {/* ── Serving Branch Contact Card ── */}
+          {data.lastLocation && (
+            <div className="p-6 sm:p-8 rounded-2xl bg-white border border-neutral-200 shadow-lg space-y-4">
+              <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-neutral-950 border-b border-neutral-200/80 pb-4">
+                Destination Delivery Hub
+              </h3>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs font-mono">
+                <div className="flex items-start gap-3">
+                  <MapPin className="w-4 h-4 text-[#580D1A] flex-shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <span className="font-bold text-neutral-900 block">
+                      {data.lastLocation.branchName}
+                    </span>
+                    <p className="text-neutral-600 leading-relaxed">
+                      {data.lastLocation.address}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <Phone className="w-4 h-4 text-[#580D1A] flex-shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <span className="font-bold text-neutral-900 block">
+                      Branch Contact Numbers
+                    </span>
+                    <div className="flex flex-wrap gap-2 pt-0.5">
+                      {data.lastLocation.contactNo
+                        .split(",")
+                        .map((num) => num.trim())
+                        .filter((num) => num.length > 5)
+                        .map((phone, i) => (
+                          <a
+                            key={i}
+                            href={`tel:${phone}`}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-semibold transition-colors"
+                          >
+                            <span>{phone}</span>
+                            <ExternalLink className="w-3 h-3 text-neutral-400" />
+                          </a>
+                        ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       )}
 
-      {/* ── Direct Carrier Assistance Links ── */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 max-w-3xl mx-auto">
-        <div className="p-5 bg-snoov-sand/20 border border-snoov-border rounded-base space-y-1.5 text-xs">
-          <strong className="font-mono text-snoov-charcoal block uppercase">
-            TRICITY SAME-DAY DESK
-          </strong>
-          <p className="text-snoov-muted text-[11px] font-sans">
-            Need to adjust your Chandigarh, Mohali, or Panchkula hand-delivery slot?
-          </p>
-          <a
-            href="https://wa.me/919876543210?text=Hi%20BEYOND HUMANS,%20I'd%20like%20to%20adjust%20my%20Tricity%20delivery"
-            target="_blank"
-            rel="noreferrer"
-            className="text-snoov-green font-mono uppercase text-[11px] font-semibold hover:underline block pt-1"
-          >
-            WhatsApp Tricity Courier ↗
-          </a>
-        </div>
+      {/* ── POD Signature Image Modal ── */}
+      {showPodModal && (
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative">
+            <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
+              <span className="text-xs font-mono uppercase tracking-wider font-bold text-neutral-950 flex items-center gap-2">
+                <FileText className="w-4 h-4 text-[#580D1A]" />
+                <span>Proof of Delivery Receipt</span>
+              </span>
+              <button
+                onClick={() => setShowPodModal(false)}
+                className="p-1 rounded-md text-neutral-400 hover:text-neutral-900 transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
 
-        <div className="p-5 bg-snoov-sand/20 border border-snoov-border rounded-base space-y-1.5 text-xs">
-          <strong className="font-mono text-snoov-charcoal block uppercase">
-            DOMESTIC INDIA (BLUE DART)
-          </strong>
-          <p className="text-snoov-muted text-[11px] font-sans">
-            Track via Blue Dart Airway bill across major Indian metropolitan cities.
-          </p>
-          <a
-            href="https://www.bluedart.com"
-            target="_blank"
-            rel="noreferrer"
-            className="text-snoov-green font-mono uppercase text-[11px] font-semibold hover:underline block pt-1"
-          >
-            Blue Dart Portal ↗
-          </a>
-        </div>
+            <div className="min-h-64 flex items-center justify-center bg-neutral-100 rounded-xl overflow-hidden border border-neutral-200">
+              {podLoading ? (
+                <div className="flex flex-col items-center gap-2 text-xs font-mono text-neutral-500">
+                  <div className="w-6 h-6 border-2 border-[#580D1A] border-t-transparent rounded-full animate-spin" />
+                  <span>Fetching digital delivery proof...</span>
+                </div>
+              ) : podImage ? (
+                <img
+                  src={podImage}
+                  alt="Delivery Proof"
+                  className="max-h-96 w-auto object-contain mx-auto"
+                />
+              ) : (
+                <p className="text-xs font-mono text-neutral-500 text-center p-4">
+                  POD scan image is currently being processed by the destination hub.
+                </p>
+              )}
+            </div>
 
-        <div className="p-5 bg-snoov-sand/20 border border-snoov-border rounded-base space-y-1.5 text-xs">
-          <strong className="font-mono text-snoov-charcoal block uppercase">
-            WORLDWIDE (DHL EXPRESS)
-          </strong>
-          <p className="text-snoov-muted text-[11px] font-sans">
-            Global DDP courier tracking with customs clearance updates.
-          </p>
-          <a
-            href="https://www.dhl.com"
-            target="_blank"
-            rel="noreferrer"
-            className="text-snoov-green font-mono uppercase text-[11px] font-semibold hover:underline block pt-1"
-          >
-            DHL Global Tracking ↗
-          </a>
+            <div className="flex justify-end pt-1">
+              <button
+                onClick={() => setShowPodModal(false)}
+                className="px-6 py-2.5 bg-neutral-900 text-white rounded-xl text-xs font-mono uppercase tracking-wider font-semibold hover:bg-neutral-800 transition-colors"
+              >
+                Close
+              </button>
+            </div>
+          </div>
         </div>
-      </div>
-
+      )}
     </div>
   )
 }
