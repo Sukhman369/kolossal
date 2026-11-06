@@ -1,4 +1,4 @@
-import HeroBannerPlaceholder from '../components/hero/HeroBannerPlaceholder';
+import HeroBrandBanner from '../components/hero/HeroBrandBanner';
 import FeaturedDrop from '../components/products/FeaturedDrop';
 import BrandManifesto from '../components/editorial/BrandManifesto';
 import { commerce } from '../lib/commerce';
@@ -7,9 +7,9 @@ export default async function HomePage() {
   const products = await commerce.getProducts({ limit: 12 });
 
   return (
-    <div className="w-full">
-      {/* Hero Banner Slider — Awaiting final artwork from graphic designer */}
-      <HeroBannerPlaceholder />
+    <div className="w-full bg-white">
+      {/* Editorial Brand Hero Banner */}
+      <HeroBrandBanner />
 
       {/* Curated Drop Catalog Grid */}
       <FeaturedDrop products={products} />

@@ -8,6 +8,7 @@ import { useCart } from '../../context/CartContext';
 
 export default function Navbar() {
   const pathname = usePathname();
+  const isHome = pathname === '/';
   const { cart, openCart } = useCart();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
@@ -66,12 +67,14 @@ export default function Navbar() {
           isHeaderVisible ? 'translate-y-0' : '-translate-y-full'
         }`}
       >
-        {/* Top Announcement Bar */}
-        <div className="w-full h-8 sm:h-9 bg-[#580D1A] text-[#FAF9F7] flex items-center justify-center px-4 shadow-sm select-none">
-          <p className="text-[9px] sm:text-[10px] md:text-[11px] font-mono tracking-[0.18em] sm:tracking-[0.25em] uppercase font-medium truncate sm:whitespace-normal">
-            COMPLIMENTARY WORLDWIDE EXPRESS OVER $250 &bull; DROP 001 ARCHIVES LIVE
-          </p>
-        </div>
+        {/* Top Announcement Bar (Subpages only; on homepage it acts as a transition banner beneath the hero) */}
+        {!isHome && (
+          <div className="w-full h-8 sm:h-9 bg-[#580D1A] text-[#FAF9F7] flex items-center justify-center px-4 shadow-sm select-none">
+            <p className="text-[9px] sm:text-[10px] md:text-[11px] font-mono tracking-[0.18em] sm:tracking-[0.25em] uppercase font-medium truncate sm:whitespace-normal">
+              COMPLIMENTARY WORLDWIDE EXPRESS OVER $250 &bull; DROP 001 ARCHIVES LIVE
+            </p>
+          </div>
+        )}
 
         {/* Main Navigation Header */}
         <header

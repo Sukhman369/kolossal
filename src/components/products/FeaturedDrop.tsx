@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Product } from '../../lib/commerce/types';
 import ProductCard from './ProductCard';
 
-const CATEGORIES = ['ALL', 'Tshirt', 'Shirts', 'Hoodies', 'Sweatshirts'];
+const CATEGORIES = ['ALL', 'TSHIRT', 'SHIRTS', 'HOODIES', 'SWEATSHIRTS'];
 
 function matchCategory(product: Product, targetCategory: string): boolean {
   if (targetCategory === 'ALL') return true;
@@ -68,17 +68,17 @@ export default function FeaturedDrop({ products }: { products: Product[] }) {
   );
 
   return (
-    <section id="featured-drop" className="pt-8 sm:pt-10 md:pt-12 pb-16 sm:pb-24 md:pb-28 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto bg-[#FAF9F7]">
-      {/* Category Filters */}
-      <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-8 sm:mb-10 pb-4 border-b border-neutral-200/60">
+    <section id="featured-drop" className="pt-6 sm:pt-8 md:pt-10 pb-16 sm:pb-24 md:pb-28 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto bg-white">
+      {/* Category Filter Pills (Minimalist style matching mockup) */}
+      <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-2.5 mb-8 sm:mb-10 pb-3">
         {CATEGORIES.map((cat) => (
           <button
             key={cat}
             onClick={() => setActiveCategory(cat)}
-            className={`px-4 py-2.5 rounded-full text-[11px] font-mono uppercase tracking-[0.2em] transition-all duration-300 ${
+            className={`px-4 sm:px-5 py-2 sm:py-2 rounded-full text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.18em] transition-all duration-200 ${
               activeCategory === cat
-                ? 'bg-[#580D1A] text-white font-semibold shadow-md shadow-[#580D1A]/20'
-                : 'bg-white border border-neutral-200 text-neutral-600 hover:border-[#580D1A] hover:text-[#580D1A]'
+                ? 'bg-[#580D1A] text-white font-semibold shadow-xs'
+                : 'bg-white border border-neutral-200/90 text-neutral-600 hover:border-[#580D1A] hover:text-[#580D1A]'
             }`}
           >
             {cat}
@@ -86,9 +86,9 @@ export default function FeaturedDrop({ products }: { products: Product[] }) {
         ))}
       </div>
 
-      {/* Product Grid */}
+      {/* Product Grid (3 Columns) */}
       {filteredProducts.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-8">
           {filteredProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

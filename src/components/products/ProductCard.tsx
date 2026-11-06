@@ -33,33 +33,33 @@ export default function ProductCard({ product }: { product: Product }) {
   };
 
   return (
-    <div className="group relative flex flex-col space-y-4 select-none">
-      {/* Product Image Frame */}
+    <div className="group relative flex flex-col space-y-3 select-none">
+      {/* Product Image Frame (Clean studio card matching mockup) */}
       <Link
         href={`/products/${product.handle}`}
-        className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-neutral-100 border border-neutral-200/80 transition-all duration-500 group-hover:border-[#580D1A]/40 group-hover:shadow-[0_12px_35px_rgba(88,13,26,0.08)] block"
+        className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#FAF9F7] border border-neutral-200/90 transition-all duration-300 group-hover:border-[#580D1A]/40 group-hover:shadow-[0_12px_30px_rgba(88,13,26,0.06)] flex items-center justify-center p-6 sm:p-8 block"
       >
         {/* Badge */}
         {product.badge && (
-          <div className="absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-full bg-[#580D1A] text-white text-[9px] font-mono uppercase tracking-[0.2em] font-semibold shadow-md">
+          <div className="absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-full bg-[#580D1A] text-white text-[9px] font-mono uppercase tracking-[0.2em] font-semibold shadow-xs">
             {product.badge}
           </div>
         )}
 
-        {/* Image with subtle zoom */}
+        {/* Clean Studio Garment Image */}
         <img
           src={product.images[0]?.url}
           alt={product.images[0]?.altText || product.title}
-          className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+          className="h-full w-full object-contain object-center transition-transform duration-500 ease-out group-hover:scale-105"
           loading="lazy"
         />
 
         {/* Hover Quick Add Overlay */}
-        <div className="absolute inset-x-3.5 bottom-3.5 z-10 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+        <div className="absolute inset-x-3.5 bottom-3.5 z-10 opacity-0 group-hover:opacity-100 transition-all duration-200 translate-y-2 group-hover:translate-y-0">
           <button
             onClick={handleQuickAdd}
             disabled={isAdding}
-            className="w-full py-3.5 px-4 bg-[#580D1A] hover:bg-[#3F0712] text-white text-xs font-semibold uppercase tracking-[0.18em] rounded-xl shadow-xl flex items-center justify-center space-x-2 transition-transform active:scale-95"
+            className="w-full py-3 px-4 bg-[#580D1A] hover:bg-[#3F0712] text-white text-[11px] font-semibold uppercase tracking-[0.18em] rounded-xl shadow-lg flex items-center justify-center space-x-2 transition-transform active:scale-95"
           >
             {added ? (
               <>
@@ -76,15 +76,15 @@ export default function ProductCard({ product }: { product: Product }) {
         </div>
       </Link>
 
-      {/* Product Details */}
-      <div className="flex flex-col space-y-1.5 px-1">
-        <div className="flex justify-between items-baseline">
-          <Link href={`/products/${product.handle}`}>
-            <h3 className="text-xs uppercase tracking-[0.18em] font-semibold text-neutral-900 group-hover:text-[#580D1A] transition-colors">
+      {/* Product Details (Title on Left, Price on Right) */}
+      <div className="flex flex-col space-y-1 px-1">
+        <div className="flex justify-between items-baseline gap-2">
+          <Link href={`/products/${product.handle}`} className="truncate">
+            <h3 className="text-xs uppercase tracking-[0.16em] font-semibold text-neutral-900 group-hover:text-[#580D1A] transition-colors truncate">
               {product.title}
             </h3>
           </Link>
-          <span className="text-xs font-mono font-bold text-[#580D1A]">
+          <span className="text-xs font-mono font-medium text-neutral-900 flex-shrink-0">
             {formatPrice(product.price.amount, product.price.currencyCode)}
           </span>
         </div>
