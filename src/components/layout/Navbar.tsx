@@ -1,92 +1,17 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import dynamic from 'next/dynamic';
 import { ShoppingBag, Menu, X } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 
-const NavBrand3DIntro = dynamic(() => import('./NavBrand3DIntro'), { ssr: false });
-
-const REST_LETTERS = ['E', 'Y', 'O', 'N', 'D', ' ', 'H', 'U', 'M', 'A', 'N', 'S'] as const;
-
 export default function Navbar() {
   const pathname = usePathname();
-  const isHome = pathname === '/';
   const { cart, openCart } = useCart();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  // 3D B Letter Intro Animation States
-  const [isPlaying3DIntro, setIsPlaying3DIntro] = useState(false);
-  const [isDocked, setIsDocked] = useState(!isHome);
-  const [isJustDocked, setIsJustDocked] = useState(false);
-  const [isRestRevealed, setIsRestRevealed] = useState(!isHome);
-  const [isFullySettled, setIsFullySettled] = useState(!isHome);
-  const introTimersRef = useRef<NodeJS.Timeout[]>([]);
-
-  const clearIntroTimers = () => {
-    introTimersRef.current.forEach((t) => clearTimeout(t));
-    introTimersRef.current = [];
-  };
-
-  // Trigger 3D intro when visiting or refreshing the homepage
-  useEffect(() => {
-    clearIntroTimers();
-    if (pathname === '/') {
-      setIsPlaying3DIntro(true);
-      setIsDocked(false);
-      setIsRestRevealed(false);
-      setIsFullySettled(false);
-    } else {
-      setIsPlaying3DIntro(false);
-      setIsDocked(true);
-      setIsRestRevealed(true);
-      setIsFullySettled(true);
-    }
-    return () => clearIntroTimers();
-  }, [pathname]);
-
-  const handleIntroComplete = () => {
-    clearIntroTimers();
-    setIsPlaying3DIntro(false);
-    setIsDocked(true);
-    setIsJustDocked(true);
-
-    // Trigger smooth slide reveal of 'EYOND HUMANS' right as B arrives and docks
-    const t1 = setTimeout(() => {
-      setIsRestRevealed(true);
-    }, 40);
-
-    // Settle full wordmark into place; clear transition delays so hover effects respond instantly
-    const t2 = setTimeout(() => {
-      setIsFullySettled(true);
-    }, 850);
-
-    // Glow pulse on B settles back
-    const t3 = setTimeout(() => {
-      setIsJustDocked(false);
-    }, 900);
-
-    introTimersRef.current.push(t1, t2, t3);
-  };
-
-  const handleLogoClick = (e: React.MouseEvent) => {
-    if (pathname === '/') {
-      e.preventDefault();
-      clearIntroTimers();
-      // Re-trigger 3D animation on demand
-      setIsPlaying3DIntro(false);
-      setIsDocked(false);
-      setIsJustDocked(false);
-      setIsRestRevealed(false);
-      setIsFullySettled(false);
-      const t = setTimeout(() => setIsPlaying3DIntro(true), 50);
-      introTimersRef.current.push(t);
-    }
-  };
 
   // Scroll detection - header hides on scroll and reappears when reaching the top
   useEffect(() => {
@@ -215,45 +140,11 @@ export default function Navbar() {
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center text-center pointer-events-auto select-none">
             <Link
               href="/"
-              onClick={handleLogoClick}
               className="group flex flex-col items-center py-1 focus:outline-none"
               title="BEYOND HUMANS"
             >
               <span className="text-base sm:text-xl md:text-[22px] font-black uppercase tracking-[0.16em] sm:tracking-[0.20em] text-neutral-950 transition-all duration-300 group-hover:text-[#580D1A] group-hover:tracking-[0.24em] pl-[0.16em] sm:pl-[0.20em] inline-flex items-baseline whitespace-nowrap">
-                <span
-                  id="nav-brand-b"
-                  className={`inline-block transition-all duration-300 ${
-                    !isDocked
-                      ? 'opacity-0 pointer-events-none select-none'
-                      : 'opacity-100'
-                  } ${
-                    isJustDocked
-                      ? 'text-[#580D1A] scale-110 drop-shadow-[0_0_12px_rgba(88,13,26,0.6)]'
-                      : 'scale-100'
-                  }`}
-                >
-                  B
-                </span>
-                <span
-                  className="inline-flex overflow-hidden align-baseline"
-                  aria-hidden="true"
-                >
-                  {REST_LETTERS.map((char, idx) => (
-                    <span
-                      key={idx}
-                      className="inline-block transition-all duration-600 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                      style={{
-                        opacity: isRestRevealed ? 1 : 0,
-                        transform: isRestRevealed ? 'translateX(0)' : 'translateX(-18px)',
-                        filter: isRestRevealed ? 'blur(0px)' : 'blur(4px)',
-                        transitionDelay: !isFullySettled && isRestRevealed ? `${idx * 30}ms` : '0ms',
-                      }}
-                    >
-                      {char === ' ' ? '\u00A0' : char}
-                    </span>
-                  ))}
-                </span>
-                <span className="sr-only">EYOND HUMANS</span>
+                BEYOND HUMANS
               </span>
             </Link>
           </div>
@@ -436,8 +327,6 @@ export default function Navbar() {
         </div>
       )}
 
-      {/* 3D Animated 'B' Intro Canvas Sequence */}
-      {isPlaying3DIntro && <NavBrand3DIntro onComplete={handleIntroComplete} />}
     </>
   );
 }
