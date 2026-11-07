@@ -65,15 +65,15 @@ interface TokenCache {
   expiresAt: number;
 }
 
-// In-memory cache for API access token (valid for 3 hours; we cache for 2.5 hours)
+// In-memory cache for API access token (valid for 3 hours; cached for 2.5 hours)
 let cachedToken: TokenCache | null = null;
 
 /**
- * Obtains a valid Tirupati API session token, refreshing when expired
+ * Obtains a valid Tirupati API session token, refreshing when expired or forced
  */
-export async function getTirupatiToken(): Promise<string> {
+export async function getTirupatiToken(forceRefresh: boolean = false): Promise<string> {
   const now = Date.now();
-  if (cachedToken && cachedToken.expiresAt > now) {
+  if (!forceRefresh && cachedToken && cachedToken.expiresAt > now) {
     return cachedToken.token;
   }
 
@@ -121,11 +121,11 @@ export async function trackTirupatiAWB(awbNo: string): Promise<TirupatiTrackingR
     throw new Error('A valid numeric AWB number is required');
   }
 
-  const token = await getTirupatiToken();
+  let token = await getTirupatiToken();
   const baseUrl = process.env.TIRUPATI_API_BASE_URL?.trim() || 'https://shreetirupaticourier.net';
-  const url = `${baseUrl}/STCS_Tracking.aspx?Token=${encodeURIComponent(token)}&AWBNo=${encodeURIComponent(cleanAWB)}`;
+  let url = `${baseUrl}/STCS_Tracking.aspx?Token=${encodeURIComponent(token)}&AWBNo=${encodeURIComponent(cleanAWB)}`;
 
-  const response = await fetch(url, {
+  let response = await fetch(url, {
     method: 'GET',
     headers: { 'Accept': 'application/json' },
     cache: 'no-store',
@@ -135,7 +135,20 @@ export async function trackTirupatiAWB(awbNo: string): Promise<TirupatiTrackingR
     throw new Error(`Tirupati tracking request failed with HTTP status ${response.status}`);
   }
 
-  const data: TirupatiTrackingResponse = await response.json();
+  let data: TirupatiTrackingResponse = await response.json();
+
+  // Auto-retry if token expired on server
+  if (data.OpStatus && data.OpStatus.toUpperCase().includes('TOKEN EXPIRED')) {
+    token = await getTirupatiToken(true);
+    url = `${baseUrl}/STCS_Tracking.aspx?Token=${encodeURIComponent(token)}&AWBNo=${encodeURIComponent(cleanAWB)}`;
+    response = await fetch(url, {
+      method: 'GET',
+      headers: { 'Accept': 'application/json' },
+      cache: 'no-store',
+    });
+    data = await response.json();
+  }
+
   return data;
 }
 
@@ -147,11 +160,11 @@ export async function getTirupatiPOD(imageId: string): Promise<TirupatiPODRespon
     throw new Error('ImageID is required to fetch proof of delivery');
   }
 
-  const token = await getTirupatiToken();
+  let token = await getTirupatiToken();
   const baseUrl = process.env.TIRUPATI_API_BASE_URL?.trim() || 'https://shreetirupaticourier.net';
-  const url = `${baseUrl}/STCS_Image.aspx?Token=${encodeURIComponent(token)}&ID=${encodeURIComponent(imageId.trim())}`;
+  let url = `${baseUrl}/STCS_Image.aspx?Token=${encodeURIComponent(token)}&ID=${encodeURIComponent(imageId.trim())}`;
 
-  const response = await fetch(url, {
+  let response = await fetch(url, {
     method: 'GET',
     headers: { 'Accept': 'application/json' },
     cache: 'no-store',
@@ -161,7 +174,20 @@ export async function getTirupatiPOD(imageId: string): Promise<TirupatiPODRespon
     throw new Error(`Tirupati POD request failed with HTTP status ${response.status}`);
   }
 
-  const data: TirupatiPODResponse = await response.json();
+  let data: TirupatiPODResponse = await response.json();
+
+  // Auto-retry if token expired on server
+  if (data.OpStatus && data.OpStatus.toUpperCase().includes('TOKEN EXPIRED')) {
+    token = await getTirupatiToken(true);
+    url = `${baseUrl}/STCS_Image.aspx?Token=${encodeURIComponent(token)}&ID=${encodeURIComponent(imageId.trim())}`;
+    response = await fetch(url, {
+      method: 'GET',
+      headers: { 'Accept': 'application/json' },
+      cache: 'no-store',
+    });
+    data = await response.json();
+  }
+
   return data;
 }
 
@@ -174,20 +200,33 @@ export async function checkTirupatiPincode(pincode: string): Promise<TirupatiPin
     throw new Error('A valid 6-digit PIN code is required');
   }
 
-  const token = await getTirupatiToken();
+  let token = await getTirupatiToken();
   const baseUrl = process.env.TIRUPATI_API_BASE_URL?.trim() || 'https://shreetirupaticourier.net';
-  const url = `${baseUrl}/STCS_PinCode.aspx?Token=${encodeURIComponent(token)}&PinCode=${encodeURIComponent(cleanPincode)}`;
+  let url = `${baseUrl}/STCS_PinCode.aspx?Token=${encodeURIComponent(token)}&PinCode=${encodeURIComponent(cleanPincode)}`;
 
-  const response = await fetch(url, {
+  let response = await fetch(url, {
     method: 'GET',
     headers: { 'Accept': 'application/json' },
-    next: { revalidate: 86400 }, // Cache pincode results for 24h
+    cache: 'no-store',
   });
 
   if (!response.ok) {
     throw new Error(`Tirupati Pincode request failed with HTTP status ${response.status}`);
   }
 
-  const data: TirupatiPincodeResponse = await response.json();
+  let data: TirupatiPincodeResponse = await response.json();
+
+  // Auto-retry if token expired on server
+  if (data.OpStatus && data.OpStatus.toUpperCase().includes('TOKEN EXPIRED')) {
+    token = await getTirupatiToken(true);
+    url = `${baseUrl}/STCS_PinCode.aspx?Token=${encodeURIComponent(token)}&PinCode=${encodeURIComponent(cleanPincode)}`;
+    response = await fetch(url, {
+      method: 'GET',
+      headers: { 'Accept': 'application/json' },
+      cache: 'no-store',
+    });
+    data = await response.json();
+  }
+
   return data;
 }

@@ -52,6 +52,19 @@ function CheckoutContent() {
   const [medusaOrderId, setMedusaOrderId] = useState<string | null>(null);
   const [medusaCartId, setMedusaCartId] = useState<string | null>(null);
 
+  // Shree Tirupati Courier Pincode Serviceability & Delivery Time Estimation State
+  const [pincodeLoading, setPincodeLoading] = useState(false);
+  const [pincodeInfo, setPincodeInfo] = useState<{
+    serviceable: boolean;
+    pincode: string;
+    city?: string;
+    state?: string;
+    branchName?: string;
+    phoneNos?: string;
+    estimatedDelivery?: string;
+    message?: string;
+  } | null>(null);
+
   // Status & Progress State
   const [isUpdatingCart, setIsUpdatingCart] = useState(false);
   const [isRedirectingPayU, setIsRedirectingPayU] = useState(false);
@@ -77,6 +90,65 @@ function CheckoutContent() {
       setStep('payment');
     }
   }, [searchParams, clearCart]);
+
+  // Live Pincode Serviceability Check (Shree Tirupati Courier Network)
+  useEffect(() => {
+    if (country !== 'India') {
+      setPincodeInfo(null);
+      setPincodeLoading(false);
+      return;
+    }
+
+    const cleanPin = postalCode.replace(/\D/g, '').slice(0, 6);
+    if (cleanPin.length !== 6) {
+      setPincodeInfo(null);
+      setPincodeLoading(false);
+      return;
+    }
+
+    let isMounted = true;
+    setPincodeLoading(true);
+
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/courier/pincode?pincode=${cleanPin}`);
+        const data = await res.json();
+        if (!isMounted) return;
+
+        if (data.success) {
+          setPincodeInfo(data);
+          // Auto-populate city if field is currently blank
+          if (data.city && (!city || city.trim() === '')) {
+            setCity(data.city);
+          }
+        } else {
+          setPincodeInfo({
+            serviceable: false,
+            pincode: cleanPin,
+            message: data.error || 'Courier coverage lookup failed.',
+            estimatedDelivery: '4–7 Business Days (Regional Dispatch)',
+          });
+        }
+      } catch (err) {
+        if (!isMounted) return;
+        setPincodeInfo({
+          serviceable: false,
+          pincode: cleanPin,
+          message: 'Unable to check real-time courier serviceability.',
+          estimatedDelivery: '3–6 Business Days',
+        });
+      } finally {
+        if (isMounted) {
+          setPincodeLoading(false);
+        }
+      }
+    }, 350);
+
+    return () => {
+      isMounted = false;
+      clearTimeout(timer);
+    };
+  }, [postalCode, country]);
 
   const freeShippingThreshold = cart.subtotal.currencyCode === 'INR' ? 2999 : 250;
   const shippingCost =
@@ -361,7 +433,13 @@ function CheckoutContent() {
           </div>
           <div className="flex justify-between border-b border-neutral-200 pb-3">
             <span className="text-neutral-500">Carrier</span>
-            <span className="text-neutral-950 font-medium">DHL Express (DDP Tracked)</span>
+            <span className="text-neutral-950 font-medium">
+              {country === 'India'
+                ? pincodeInfo?.serviceable === false
+                  ? 'India Post / Regional Surface'
+                  : 'Shree Tirupati Express Tracked'
+                : 'DHL Express (DDP Tracked)'}
+            </span>
           </div>
           <div className="flex justify-between border-b border-neutral-200 pb-3">
             <span className="text-neutral-500">Confirmation Sent To</span>
@@ -520,15 +598,81 @@ function CheckoutContent() {
                     onChange={(e) => setCity(e.target.value)}
                     className="w-full bg-neutral-50 border border-neutral-300 px-4 py-3.5 rounded-xl text-xs font-mono tracking-wider text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-[#580D1A]"
                   />
-                  <input
-                    type="text"
-                    required
-                    placeholder="PIN / POSTAL CODE"
-                    value={postalCode}
-                    onChange={(e) => setPostalCode(e.target.value)}
-                    className="w-full bg-neutral-50 border border-neutral-300 px-4 py-3.5 rounded-xl text-xs font-mono tracking-wider text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-[#580D1A]"
-                  />
+                  <div className="relative">
+                    <input
+                      type="text"
+                      required
+                      maxLength={country === 'India' ? 6 : 10}
+                      placeholder="PIN / POSTAL CODE"
+                      value={postalCode}
+                      onChange={(e) => setPostalCode(e.target.value)}
+                      className="w-full bg-neutral-50 border border-neutral-300 px-4 py-3.5 pr-10 rounded-xl text-xs font-mono tracking-wider text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-[#580D1A]"
+                    />
+                    {pincodeLoading && (
+                      <div className="absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-400">
+                        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#580D1A]" />
+                      </div>
+                    )}
+                    {!pincodeLoading && pincodeInfo && pincodeInfo.serviceable && (
+                      <div className="absolute right-3.5 top-1/2 -translate-y-1/2 text-emerald-600" title="Direct Courier Serviceable">
+                        <CheckCircle2 className="w-4 h-4" />
+                      </div>
+                    )}
+                    {!pincodeLoading && pincodeInfo && !pincodeInfo.serviceable && (
+                      <div className="absolute right-3.5 top-1/2 -translate-y-1/2 text-amber-500" title="Regional Dispatch">
+                        <AlertCircle className="w-4 h-4" />
+                      </div>
+                    )}
+                  </div>
                 </div>
+
+                {/* Live Pincode Serviceability & Delivery Time Feedback */}
+                {country === 'India' && postalCode.replace(/\D/g, '').length === 6 && (
+                  <div className="transition-all animate-in fade-in duration-200">
+                    {pincodeLoading ? (
+                      <div className="px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl flex items-center space-x-2 text-[11px] font-mono text-neutral-500">
+                        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#580D1A]" />
+                        <span>Verifying Shree Tirupati Courier coverage for PIN {postalCode}...</span>
+                      </div>
+                    ) : pincodeInfo?.serviceable ? (
+                      <div className="px-3.5 py-3 bg-emerald-50/80 border border-emerald-200 rounded-xl text-[11px] font-mono text-emerald-950 space-y-1.5 shadow-xs">
+                        <div className="flex items-center justify-between font-semibold">
+                          <span className="flex items-center space-x-1.5 text-emerald-800">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                            <span>Express Delivery Available &bull; Shree Tirupati Courier</span>
+                          </span>
+                          <span className="text-[9px] uppercase tracking-wider px-2 py-0.5 bg-emerald-200/80 text-emerald-900 rounded font-bold">
+                            Direct Network
+                          </span>
+                        </div>
+                        <div className="text-[10px] text-emerald-800 pl-5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                          <span>
+                            Serving Branch: <strong className="font-semibold text-emerald-950">{pincodeInfo.branchName}</strong> ({pincodeInfo.city}, {pincodeInfo.state})
+                          </span>
+                          {pincodeInfo.phoneNos && (
+                            <span className="text-emerald-700">
+                              Helpline: {pincodeInfo.phoneNos}
+                            </span>
+                          )}
+                        </div>
+                        <div className="text-[10px] font-medium text-emerald-700 pl-5 pt-0.5 flex items-center space-x-1.5">
+                          <Truck className="w-3 h-3 text-emerald-600" />
+                          <span>Estimated Transit: <strong>2–4 Business Days</strong></span>
+                        </div>
+                      </div>
+                    ) : pincodeInfo && !pincodeInfo.serviceable ? (
+                      <div className="px-3.5 py-3 bg-amber-50/80 border border-amber-200 rounded-xl text-[11px] font-mono text-amber-950 space-y-1.5 shadow-xs">
+                        <div className="flex items-center space-x-1.5 font-semibold text-amber-900">
+                          <AlertCircle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                          <span>Regional Surface Dispatch Zone</span>
+                        </div>
+                        <p className="text-[10px] text-amber-800 pl-5">
+                          PIN {postalCode} is outside standard direct Tirupati air network. Order will be dispatched safely via India Post Speed Post / Regional Partner (4–7 business days).
+                        </p>
+                      </div>
+                    ) : null}
+                  </div>
+                )}
 
                 <select
                   value={country}
@@ -550,9 +694,17 @@ function CheckoutContent() {
                   <Truck className="w-4 h-4 text-[#580D1A]" />
                   <div>
                     <span className="text-neutral-950 block font-semibold">
-                      DHL Express Tracked (DDP)
+                      {country === 'India'
+                        ? pincodeInfo?.serviceable === false
+                          ? 'India Post / Regional Surface Tracked'
+                          : 'Shree Tirupati Express Tracked (Direct Door)'
+                        : 'DHL Express Tracked (DDP)'}
                     </span>
-                    <span className="text-neutral-500">2-4 Business Days Express Dispatch</span>
+                    <span className="text-neutral-500">
+                      {country === 'India' && pincodeInfo?.estimatedDelivery
+                        ? pincodeInfo.estimatedDelivery
+                        : '2-4 Business Days Express Dispatch'}
+                    </span>
                   </div>
                 </div>
                 <span className="text-[#580D1A] font-bold">
@@ -588,7 +740,13 @@ function CheckoutContent() {
                 </div>
                 <div className="flex justify-between text-neutral-600">
                   <span>Carrier</span>
-                  <span className="text-neutral-950 font-medium">DHL Express Tracked (DDP)</span>
+                  <span className="text-neutral-950 font-medium">
+                    {country === 'India'
+                      ? pincodeInfo?.serviceable === false
+                        ? 'India Post / Regional Surface'
+                        : 'Shree Tirupati Express Tracked (Direct Door)'
+                      : 'DHL Express Tracked (DDP)'}
+                  </span>
                 </div>
                 <button
                   onClick={() => setStep('details')}
