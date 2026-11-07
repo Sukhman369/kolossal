@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Product, formatPrice } from '../../lib/commerce';
 import { useCart } from '../../context/CartContext';
 import ProductCard from './ProductCard';
+import PincodeDeliveryChecker from './PincodeDeliveryChecker';
 import {
   ChevronRight,
   Plus,
@@ -255,6 +256,11 @@ export default function ProductDetailView({
                 <span>30-Day Returns</span>
               </div>
             </div>
+
+            {/* Real-Time Tirupati Courier Delivery Pincode Checker */}
+            <div className="pt-2">
+              <PincodeDeliveryChecker />
+            </div>
           </div>
 
           {/* Detailed Accordions */}
@@ -318,7 +324,8 @@ export default function ProductDetailView({
               </button>
               {openSection === 'shipping' && (
                 <div className="pb-5 space-y-2 text-xs text-neutral-600 leading-relaxed font-light">
-                  <p>• Dispatched via DHL Express within 24 hours of drop allocation.</p>
+                  <p>• Domestic India orders dispatched via Shree Tirupati Courier Express direct network (2–4 business days) with end-to-end milestone tracking.</p>
+                  <p>• International shipments dispatched via DHL Express (DDP) within 24 hours of drop allocation.</p>
                   <p>• Duties Delivered Paid (DDP) — no unexpected import fees at customs.</p>
                   <p>• Recyclable matte archival garment packaging.</p>
                 </div>
