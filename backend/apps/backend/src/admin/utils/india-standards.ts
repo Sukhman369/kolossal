@@ -145,6 +145,13 @@ export interface CourierPartner {
 
 export const INDIAN_COURIERS: CourierPartner[] = [
   {
+    id: "tirupati",
+    name: "Shree Tirupati Courier (Primary)",
+    serviceType: "Air Express Direct Logistics",
+    avgTransitDays: "2-4 Days",
+    trackingUrl: (awb: string) => `https://shreetirupaticourier.net/STCS_Tracking.aspx?AWBNo=${awb}`,
+  },
+  {
     id: "delhivery",
     name: "Delhivery Surface & Express",
     serviceType: "Domestic Surface & Air Express",
