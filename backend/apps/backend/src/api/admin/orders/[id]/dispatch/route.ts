@@ -120,3 +120,4 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
     return res.status(500).json({ message: err.message || "Failed to update consignment dispatch." });
   }
 }
+
