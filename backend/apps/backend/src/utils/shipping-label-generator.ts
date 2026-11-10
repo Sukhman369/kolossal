@@ -264,3 +264,4 @@ export async function generateShippingLabelPdfBuffer(data: ShippingLabelData): P
     doc.end();
   });
 }
+
