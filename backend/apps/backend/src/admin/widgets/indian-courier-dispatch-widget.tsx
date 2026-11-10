@@ -8,6 +8,7 @@ import {
   PencilSquare,
   ArrowPath,
   SquareTwoStack,
+  DocumentText,
 } from "@medusajs/icons"
 import {
   INDIAN_COURIERS,
@@ -129,6 +130,16 @@ const IndianCourierDispatchWidget = ({ data }: { data: OrderData }) => {
     })
   }
 
+  // Print 4x6 Thermal Shipping Label
+  const handlePrintShippingLabel = () => {
+    window.open(`/admin/orders/${data.id}/label`, "_blank")
+  }
+
+  // Print Sample Test Label (for Helett H30C printer calibration)
+  const handlePrintSampleLabel = () => {
+    window.open(`/admin/orders/sample/label`, "_blank")
+  }
+
   return (
     <Container className="p-4 bg-ui-bg-base border border-ui-border-base rounded-xl shadow-xs">
       {/* Header */}
@@ -207,6 +218,18 @@ const IndianCourierDispatchWidget = ({ data }: { data: OrderData }) => {
               </div>
             )}
           </div>
+
+          {/* Print 4x6 Label Primary Button */}
+          <Button
+            size="small"
+            variant="primary"
+            className="w-full flex items-center justify-center gap-1.5 bg-[#580D1A] hover:bg-[#430913] text-white"
+            onClick={handlePrintShippingLabel}
+            title="Print 4x6 Thermal Shipping Label on Helett H30C"
+          >
+            <DocumentText className="w-4 h-4" />
+            <span>Print 4×6 Shipping Label</span>
+          </Button>
 
           {/* Action Row */}
           <div className="grid grid-cols-2 gap-2">
@@ -327,8 +350,33 @@ const IndianCourierDispatchWidget = ({ data }: { data: OrderData }) => {
               </Button>
             )}
           </div>
+
+          {/* Print Label Option Before Dispatch */}
+          <Button
+            size="small"
+            variant="secondary"
+            className="w-full flex items-center justify-center gap-1.5 text-xs text-ui-fg-subtle hover:text-ui-fg-base"
+            onClick={handlePrintShippingLabel}
+            title="Print 4x6 Label with customer address before dispatching"
+          >
+            <DocumentText className="w-3.5 h-3.5" />
+            <span>Print 4×6 Shipping Label</span>
+          </Button>
         </div>
       )}
+
+      {/* Sample Print Trigger for Helett H30C Calibration */}
+      <div className="pt-2.5 mt-3 border-t border-ui-border-base/70 flex items-center justify-between text-[10px] text-ui-fg-muted font-mono">
+        <span>Thermal 4×6 H30C</span>
+        <button
+          type="button"
+          onClick={handlePrintSampleLabel}
+          className="text-[#580D1A] hover:underline font-semibold"
+          title="Print a generic sample test label to calibrate the Helett H30C printer"
+        >
+          Print Sample Test Label →
+        </button>
+      </div>
     </Container>
   )
 }
