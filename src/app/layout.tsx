@@ -16,9 +16,15 @@ const geistMono = Geist_Mono({
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://beyondhumansshop.com';
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-YKDYX77NHD';
 const gtmId = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-NVJ72WTB';
+const googleVerificationId =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+  '7LmgJT9ssnAMlCAmsoFthpNI72OCt3W3AZSlYS_w0mM';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  verification: {
+    google: googleVerificationId,
+  },
   title: {
     default: 'BEYOND HUMANS | Architectural Heavyweight Streetwear',
     template: '%s | BEYOND HUMANS',
