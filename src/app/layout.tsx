@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import Script from 'next/script';
 import './globals.css';
 import { CartProvider } from '../context/CartContext';
 
@@ -14,6 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://beyondhumansshop.com';
+const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-YKDYX77NHD';
+const gtmId = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-NVJ72WTB';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -130,8 +133,42 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
+        {/* Google Tag Manager & Google Analytics 4 */}
+        {gtmId && (
+          <Script
+            id="google-tag-manager"
+            src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
+            strategy="afterInteractive"
+          />
+        )}
+        {gaMeasurementId && (
+          <Script
+            id="google-analytics-script"
+            src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+            strategy="afterInteractive"
+          />
+        )}
+        <Script id="google-analytics-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            ${gaMeasurementId ? `gtag('config', '${gaMeasurementId}', { page_path: window.location.pathname });` : ''}
+          `}
+        </Script>
       </head>
       <body className="min-h-screen flex flex-col bg-[#FAF9F7] text-[#111111] selection:bg-[#580D1A] selection:text-white">
+        {/* Google Tag Manager (noscript fallback) */}
+        {gtmId && (
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+              height="0"
+              width="0"
+              style={{ display: 'none', visibility: 'hidden' }}
+            />
+          </noscript>
+        )}
         <CartProvider>
           <AppShell>{children}</AppShell>
         </CartProvider>
