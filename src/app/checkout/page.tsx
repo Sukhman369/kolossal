@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { useCart } from '../../context/CartContext';
 import { formatPrice } from '../../lib/commerce';
 import { medusaSdk } from '../../lib/commerce/medusa-client';
+import { trackInitiateCheckout, trackPurchase } from '../../lib/analytics/meta-pixel';
 import {
   CheckCircle2,
   Lock,
@@ -72,6 +73,18 @@ function CheckoutContent() {
   const [paymentError, setPaymentError] = useState<string | null>(null);
   const [payuNotConfiguredNotice, setPayuNotConfiguredNotice] = useState(false);
 
+  // Track InitiateCheckout on checkout mount
+  useEffect(() => {
+    if (cart.itemCount > 0) {
+      trackInitiateCheckout({
+        numItems: cart.itemCount,
+        value: cart.subtotal.amount,
+        currency: cart.subtotal.currencyCode || 'INR',
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Check URL search parameters on mount (PayU returns via callback)
   useEffect(() => {
     const status = searchParams.get('status');
@@ -80,10 +93,17 @@ function CheckoutContent() {
     const err = searchParams.get('error');
 
     if (status === 'success' && txnid) {
+      const generatedOrderNumber = mihpayid ? `BH-PAYU-${mihpayid}` : txnid;
       setPayuTxnId(txnid);
       setPayuPaymentId(mihpayid || txnid);
-      setOrderNumber(mihpayid ? `BH-PAYU-${mihpayid}` : txnid);
+      setOrderNumber(generatedOrderNumber);
       setStep('complete');
+      trackPurchase({
+        orderId: generatedOrderNumber,
+        value: cart.subtotal.amount,
+        currency: cart.subtotal.currencyCode || 'INR',
+        numItems: cart.itemCount,
+      });
       clearCart();
     } else if (status === 'failed') {
       setPaymentError(err || 'Payment was unsuccessful or cancelled. Please try again.');
@@ -357,6 +377,12 @@ function CheckoutContent() {
           const confirmedId = displayId ? `BH-MEDUSA-${displayId}` : result.order.id;
           setOrderNumber(confirmedId);
           setMedusaOrderId(result.order.id);
+          trackPurchase({
+            orderId: confirmedId,
+            value: cart.subtotal.amount,
+            currency: cart.subtotal.currencyCode || 'INR',
+            numItems: cart.itemCount,
+          });
           clearCart();
           setStep('complete');
           setIsSimulatingOrder(false);
@@ -370,6 +396,12 @@ function CheckoutContent() {
     // Direct simulated confirmation
     const randomOrder = `BH-${Math.floor(100000 + Math.random() * 900000)}-EXP`;
     setOrderNumber(randomOrder);
+    trackPurchase({
+      orderId: randomOrder,
+      value: cart.subtotal.amount,
+      currency: cart.subtotal.currencyCode || 'INR',
+      numItems: cart.itemCount,
+    });
     clearCart();
     setStep('complete');
     setIsSimulatingOrder(false);

@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { Cart, CartItem } from '../lib/commerce/types';
 import { commerce } from '../lib/commerce';
+import { trackAddToCart } from '../lib/analytics/meta-pixel';
 
 interface CartContextType {
   cart: Cart;
@@ -70,6 +71,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const updated = await commerce.addToCart(cart.id, item);
       saveCart(updated);
       setIsOpen(true);
+      trackAddToCart({
+        id: item.variantId || item.title,
+        title: item.title,
+        price: item.price.amount,
+        currency: item.price.currencyCode || 'INR',
+      });
     } finally {
       setIsAdding(false);
     }

@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import Navbar from './Navbar';
 import CartDrawer from '../cart/CartDrawer';
 import Footer from './Footer';
+import { pageview } from '../../lib/analytics/meta-pixel';
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -14,6 +15,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     if (typeof document !== 'undefined') {
       setIsPreviewUnlocked(document.cookie.includes('bh_store_preview='));
     }
+  }, [pathname]);
+
+  // Track Meta Pixel SPA route transitions
+  useEffect(() => {
+    pageview();
   }, [pathname]);
 
   const isComingSoonMode = process.env.NEXT_PUBLIC_COMING_SOON_MODE === 'true';
