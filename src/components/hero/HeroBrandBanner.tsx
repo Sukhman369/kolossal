@@ -28,8 +28,8 @@ export default function HeroBrandBanner() {
       <div className="w-full max-w-6xl px-4 sm:px-6 lg:px-12 mx-auto flex items-center justify-center">
         <div
           className={`relative w-full max-w-4xl aspect-[1024/341] transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] ${mounted
-              ? 'opacity-100 scale-100 translate-y-0'
-              : 'opacity-0 scale-[1.3] translate-y-2'
+            ? 'opacity-100 scale-100 translate-y-0'
+            : 'opacity-0 scale-[1.3] translate-y-2'
             }`}
         >
           <Image
