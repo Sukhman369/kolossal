@@ -5,6 +5,7 @@ import HomeComparison from '../components/home/HomeComparison';
 import HomeUGC from '../components/home/HomeUGC';
 import HomeReviews from '../components/home/HomeReviews';
 import HomeFAQ from '../components/home/HomeFAQ';
+import HomeStory from '../components/home/HomeStory';
 import { commerce } from '../lib/commerce';
 
 export default async function HomePage() {
@@ -32,6 +33,9 @@ export default async function HomePage() {
 
       {/* Curated Editorial FAQs */}
       <HomeFAQ />
+
+      {/* Our Story & Workshop Origins Finale */}
+      <HomeStory />
     </div>
   );
 }
