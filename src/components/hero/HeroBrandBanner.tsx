@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 
 const TICKER_ITEMS = [
@@ -15,8 +15,6 @@ const TICKER_ITEMS = [
 
 export default function HeroBrandBanner() {
   const [mounted, setMounted] = useState(false);
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // Trigger smooth editorial entrance on mount
@@ -24,41 +22,15 @@ export default function HeroBrandBanner() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Subtle 3D Gyro/Mouse Tilt Parallax (Desktop only)
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    // Micro tilt: max ~3.5deg
-    const rotateY = (x / (rect.width / 2)) * 4.5;
-    const rotateX = -(y / (rect.height / 2)) * 4.5;
-    setTilt({ x: rotateX, y: rotateY });
-  };
-
-  const handleMouseLeave = () => {
-    setTilt({ x: 0, y: 0 });
-  };
-
   return (
     <section className="w-full bg-white pt-24 sm:pt-28 md:pt-32 pb-4 sm:pb-6 flex flex-col items-center justify-center overflow-hidden">
-      {/* Brand Hero Graphic Display with 3D Tilt & Entrance Settle */}
-      <div
-        ref={containerRef}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        className="w-full max-w-6xl px-4 sm:px-6 lg:px-12 mx-auto flex items-center justify-center perspective-[1200px]"
-      >
+      {/* Brand Hero Graphic Display — Seamlessly Merged into Canvas with Cinematic Entrance */}
+      <div className="w-full max-w-6xl px-4 sm:px-6 lg:px-12 mx-auto flex items-center justify-center">
         <div
-          style={{
-            transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-            transition: tilt.x === 0 && tilt.y === 0 ? 'transform 0.7s cubic-bezier(0.16, 1, 0.3, 1)' : 'transform 0.15s ease-out',
-            willChange: 'transform',
-          }}
           className={`relative w-full max-w-4xl aspect-[1024/341] transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             mounted
               ? 'opacity-100 scale-100 translate-y-0'
-              : 'opacity-0 scale-[1.04] translate-y-2'
+              : 'opacity-0 scale-[1.03] translate-y-2'
           }`}
         >
           <Image
@@ -66,7 +38,7 @@ export default function HeroBrandBanner() {
             alt="BEYOND HUMANS — Beyond Ordinary, Beyond Limits"
             fill
             priority
-            className="object-contain object-center select-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.04)]"
+            className="object-contain object-center select-none mix-blend-multiply"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1024px"
           />
         </div>
