@@ -1,6 +1,7 @@
 import HeroBrandBanner from '../components/hero/HeroBrandBanner';
 import FeaturedDrop from '../components/products/FeaturedDrop';
 import BrandManifesto from '../components/editorial/BrandManifesto';
+import HomeFAQ from '../components/home/HomeFAQ';
 import { commerce } from '../lib/commerce';
 
 export default async function HomePage() {
@@ -16,6 +17,9 @@ export default async function HomePage() {
 
       {/* Brand Manifesto Editorial */}
       <BrandManifesto />
+
+      {/* Curated Editorial FAQs */}
+      <HomeFAQ />
     </div>
   );
 }
