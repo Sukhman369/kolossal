@@ -207,6 +207,8 @@ export default function RootLayout({
           </noscript>
         )}
         <CartProvider>
+          {/* Tactile Raw Cotton Grain Overlay (Architectural Textile Feel) */}
+          <div className="ambient-grain pointer-events-none fixed inset-0 z-40 opacity-70" aria-hidden="true" />
           <AppShell>{children}</AppShell>
         </CartProvider>
       </body>

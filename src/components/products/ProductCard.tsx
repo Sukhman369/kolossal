@@ -37,7 +37,7 @@ export default function ProductCard({ product }: { product: Product }) {
       {/* Product Image Frame (Clean studio card matching mockup) */}
       <Link
         href={`/products/${product.handle}`}
-        className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#FAF9F7] border border-neutral-200/90 transition-all duration-300 group-hover:border-[#580D1A]/40 group-hover:shadow-[0_12px_30px_rgba(88,13,26,0.06)] flex items-center justify-center p-6 sm:p-8 block"
+        className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#FAF9F7] border border-neutral-200/90 transition-all duration-500 ease-out group-hover:border-[#580D1A]/50 group-hover:shadow-[0_16px_36px_rgba(88,13,26,0.08)] group-hover:-translate-y-1.5 flex items-center justify-center p-6 sm:p-8 block"
       >
         {/* Badge */}
         {product.badge && (
@@ -46,20 +46,32 @@ export default function ProductCard({ product }: { product: Product }) {
           </div>
         )}
 
-        {/* Clean Studio Garment Image */}
+        {/* Primary Garment Image */}
         <img
           src={product.images[0]?.url}
           alt={product.images[0]?.altText || product.title}
-          className="h-full w-full object-contain object-center transition-transform duration-500 ease-out group-hover:scale-105"
+          className={`h-full w-full object-contain object-center transition-all duration-700 ease-out group-hover:scale-105 ${
+            product.images[1] ? 'group-hover:opacity-0' : ''
+          }`}
           loading="lazy"
         />
 
+        {/* Secondary Angle / Back Graphic Reveal on Hover */}
+        {product.images[1] && (
+          <img
+            src={product.images[1]?.url}
+            alt={product.images[1]?.altText || `${product.title} back view`}
+            className="absolute inset-0 h-full w-full object-contain object-center opacity-0 transition-all duration-700 ease-out group-hover:opacity-100 group-hover:scale-105 p-6 sm:p-8"
+            loading="lazy"
+          />
+        )}
+
         {/* Hover Quick Add Overlay */}
-        <div className="absolute inset-x-3.5 bottom-3.5 z-10 opacity-0 group-hover:opacity-100 transition-all duration-200 translate-y-2 group-hover:translate-y-0">
+        <div className="absolute inset-x-3.5 bottom-3.5 z-10 opacity-0 group-hover:opacity-100 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] translate-y-3 group-hover:translate-y-0">
           <button
             onClick={handleQuickAdd}
             disabled={isAdding}
-            className="w-full py-3 px-4 bg-[#580D1A] hover:bg-[#3F0712] text-white text-[11px] font-semibold uppercase tracking-[0.18em] rounded-xl shadow-lg flex items-center justify-center space-x-2 transition-transform active:scale-95"
+            className="w-full py-3 px-4 bg-[#580D1A] hover:bg-[#3F0712] text-white text-[11px] font-semibold uppercase tracking-[0.18em] rounded-xl shadow-lg flex items-center justify-center space-x-2 transition-transform active:scale-95 cursor-pointer"
           >
             {added ? (
               <>
