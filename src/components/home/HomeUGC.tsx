@@ -16,35 +16,19 @@ function InstagramIcon({ className = 'w-4 h-4' }: { className?: string }) {
 
 export interface UGCItem {
   id: string;
-  creator: string;
-  garment: string;
+  creator?: string;
+  garment?: string;
   aspectRatio?: string;
   videoSrc?: string;
   posterSrc?: string;
 }
 
-// Configurable UGC reels list (Ready for your real MP4 or Reel embeds)
+// Clean skeleton reels list (Ready for real video embeds)
 const PLACEHOLDER_REELS: UGCItem[] = [
-  {
-    id: 'ugc-01',
-    creator: '@beyondhumans.bh',
-    garment: '500 GSM Heavyweight Hoodie // Black',
-  },
-  {
-    id: 'ugc-02',
-    creator: '@patron.archive',
-    garment: 'Architectural Boxy Tee // White',
-  },
-  {
-    id: 'ugc-03',
-    creator: '@brutalist.fit',
-    garment: '500 GSM French Terry Drop Silhouette',
-  },
-  {
-    id: 'ugc-04',
-    creator: '@raw.streetwear',
-    garment: 'Drop 001 Small-Batch Edition',
-  },
+  { id: 'ugc-01' },
+  { id: 'ugc-02' },
+  { id: 'ugc-03' },
+  { id: 'ugc-04' },
 ];
 
 export default function HomeUGC({ reels = PLACEHOLDER_REELS }: { reels?: UGCItem[] }) {
@@ -135,41 +119,14 @@ export default function HomeUGC({ reels = PLACEHOLDER_REELS }: { reels?: UGCItem
                   className="w-full h-full object-cover"
                 />
               ) : (
-                /* Architectural Placeholder Canvas */
-                <div className="absolute inset-0 flex flex-col justify-between p-4 sm:p-5 bg-gradient-to-b from-neutral-900/90 via-neutral-950 to-black select-none">
-                  {/* Top Bar: Brand Handle & Badge */}
-                  <div className="flex items-center justify-between z-10">
-                    <span className="text-[9px] sm:text-[10px] font-mono tracking-wider uppercase text-neutral-400 bg-white/10 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10">
-                      REEL #{String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <span className="text-[10px] text-[#FAF9F7]/70 font-mono">
-                      9:16 HD
-                    </span>
+                /* Pure Minimalist Video Skeleton Frame */
+                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-neutral-900 to-neutral-950 select-none">
+                  {/* Subtle Centered Play Glyph */}
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/30 group-hover:scale-110 group-hover:text-white group-hover:bg-[#580D1A] group-hover:border-[#580D1A] transition-all duration-300 shadow-sm">
+                    <Play className="w-4 h-4 sm:w-5 sm:h-5 ml-0.5 fill-current" />
                   </div>
-
-                  {/* Center: Play Trigger Placeholder with Ripple */}
-                  <div className="flex flex-col items-center justify-center space-y-3 z-10">
-                    <div className="relative flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white group-hover:scale-110 group-hover:bg-[#580D1A] group-hover:border-[#580D1A] transition-all duration-300">
-                      <Play className="w-5 h-5 ml-0.5 fill-white text-white" />
-                      <span className="absolute inset-0 rounded-full border border-white/20 animate-ping opacity-30" />
-                    </div>
-                    <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400 group-hover:text-white transition-colors">
-                      Video Slot Ready
-                    </span>
-                  </div>
-
-                  {/* Bottom: Creator & Garment Info */}
-                  <div className="space-y-1.5 z-10 pt-4 border-t border-white/10">
-                    <p className="text-[10px] sm:text-xs font-mono font-semibold text-white truncate">
-                      {item.creator}
-                    </p>
-                    <p className="text-[9px] sm:text-[10px] text-neutral-400 font-light truncate">
-                      {item.garment}
-                    </p>
-                  </div>
-
-                  {/* Subtle Background Glow Accent on Hover */}
-                  <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-[#580D1A]/30 rounded-full blur-2xl group-hover:bg-[#580D1A]/50 transition-all duration-500 pointer-events-none" />
+                  {/* Subtle ambient light gradient */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-white/[0.02] pointer-events-none" />
                 </div>
               )}
             </div>
