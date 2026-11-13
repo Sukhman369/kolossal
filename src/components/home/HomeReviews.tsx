@@ -7,7 +7,6 @@ export default function HomeReviews() {
   const [inView, setInView] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const widgetContainerRef = useRef<HTMLDivElement>(null);
-  const [hasWidgetMounted, setHasWidgetMounted] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -23,19 +22,6 @@ export default function HomeReviews() {
       observer.observe(sectionRef.current);
     }
 
-    return () => observer.disconnect();
-  }, []);
-
-  // Monitor if a 3rd-party widget has dynamically injected elements
-  useEffect(() => {
-    if (!widgetContainerRef.current) return;
-    const observer = new MutationObserver(() => {
-      if (widgetContainerRef.current && widgetContainerRef.current.children.length > 0) {
-        setHasWidgetMounted(true);
-      }
-    });
-
-    observer.observe(widgetContainerRef.current, { childList: true, subtree: true });
     return () => observer.disconnect();
   }, []);
 
@@ -99,36 +85,12 @@ export default function HomeReviews() {
           </div>
         </div>
 
-        {/* Third-Party Google Reviews Mount Target */}
+        {/* Third-Party Google Reviews Mount Target (Widget scripts mount here) */}
         <div
           ref={widgetContainerRef}
           id="google-reviews-container"
-          className="w-full min-h-[140px]"
-        >
-          {/* Dynamic 3rd-party widget mounts here via script or API */}
-        </div>
-
-        {/* Elegant architectural placeholder (Visible until third-party API / widget renders content) */}
-        {!hasWidgetMounted && (
-          <div
-            className={`p-8 sm:p-12 rounded-3xl bg-[#FAF9F7] border border-dashed border-neutral-300 text-center space-y-4 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-              inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-            }`}
-          >
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white border border-neutral-200 shadow-xs text-neutral-400">
-              <Star className="w-5 h-5 text-amber-400 fill-amber-400/30" />
-            </div>
-
-            <div className="max-w-md mx-auto space-y-1.5">
-              <h3 className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] font-semibold text-neutral-900">
-                Google Reviews Integration Ready
-              </h3>
-              <p className="text-xs text-neutral-500 font-light leading-relaxed">
-                Connect your Google Places API Key or third-party widget ID to display verified live patron testimonials directly from Google Maps.
-              </p>
-            </div>
-          </div>
-        )}
+          className="w-full min-h-[40px]"
+        />
       </div>
     </section>
   );
