@@ -1,5 +1,6 @@
 import HeroBrandBanner from '../components/hero/HeroBrandBanner';
 import FeaturedDrop from '../components/products/FeaturedDrop';
+import HomeDropStatus from '../components/home/HomeDropStatus';
 import BrandManifesto from '../components/editorial/BrandManifesto';
 import HomeComparison from '../components/home/HomeComparison';
 import HomeUGC from '../components/home/HomeUGC';
@@ -18,6 +19,9 @@ export default async function HomePage() {
 
       {/* Curated Drop Catalog Grid */}
       <FeaturedDrop products={products} />
+
+      {/* Drop 001 Capsule Allocation Telemetry */}
+      <HomeDropStatus dropName="DROP 001 ARCHIVES" totalUnits={300} claimedPercent={74} />
 
       {/* Brand Manifesto Editorial */}
       <BrandManifesto />
