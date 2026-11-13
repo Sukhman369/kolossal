@@ -1,6 +1,7 @@
 import HeroBrandBanner from '../components/hero/HeroBrandBanner';
 import FeaturedDrop from '../components/products/FeaturedDrop';
 import BrandManifesto from '../components/editorial/BrandManifesto';
+import HomeComparison from '../components/home/HomeComparison';
 import HomeUGC from '../components/home/HomeUGC';
 import HomeReviews from '../components/home/HomeReviews';
 import HomeFAQ from '../components/home/HomeFAQ';
@@ -19,6 +20,9 @@ export default async function HomePage() {
 
       {/* Brand Manifesto Editorial */}
       <BrandManifesto />
+
+      {/* Technical Material & Fabric Comparison Benchmark */}
+      <HomeComparison />
 
       {/* Community UGC Reels (9:16 Video Showcase) */}
       <HomeUGC />
