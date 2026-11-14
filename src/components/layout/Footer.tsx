@@ -113,8 +113,13 @@ export default function Footer() {
                   </a>
                 </li>
                 <li>
-                  <a href="https://youtube.com" target="_blank" rel="noreferrer" className="hover:text-snoov-green transition-colors flex items-center gap-1.5">
-                    <span>Runway Archive</span>
+                  <a
+                    href="https://youtube.com/@beyondhumansplanet?si=AEJ8fRZv9g3OptGk"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-snoov-green transition-colors flex items-center gap-1.5"
+                  >
+                    <span>YouTube (@beyondhumansplanet)</span>
                     <span className="text-[10px]">↗</span>
                   </a>
                 </li>

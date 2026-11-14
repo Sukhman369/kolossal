@@ -96,6 +96,7 @@ const organizationSchema = {
       sameAs: [
         'https://www.instagram.com/beyondhumans.bh/',
         'https://www.facebook.com/profile.php?id=61595978014150',
+        'https://youtube.com/@beyondhumansplanet?si=AEJ8fRZv9g3OptGk',
       ],
       contactPoint: [
         {
