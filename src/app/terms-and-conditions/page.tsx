@@ -299,13 +299,13 @@ export default async function TermsAndConditionsPage() {
                 ARTICLE 06 / EXCHANGES & REPLACEMENTS
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif text-snoov-charcoal font-normal">
-                6. Damaged Item Exchange Policy & Quality Assurance
+                6. 7-Day Size Exchanges & Flawed Goods Quality Guarantee
               </h2>
               <p>
-                To honor our conscious, limited-batch production model and ensure that every customer receives an untouched, freshly crafted garment with zero deadstock waste, BEYOND HUMANS operates on an exchange policy dedicated specifically to <strong>transit-damaged or defective goods</strong>. We do not process general returns, cancellations after dispatch, or refunds for subjective change of mind or personal preference.
+                To honor our conscious, limited-batch production model and ensure that every customer receives an untouched garment with zero deadstock waste, BEYOND HUMANS does not process cash refunds or order cancellations post-dispatch. However, we proudly provide <strong>100% complimentary doorstep size exchanges within 7 days of delivery</strong> across India so you can achieve your ideal fit.
               </p>
               <p>
-                However, receiving a flawless piece is our uncompromising promise. In the rare event that an item is delivered with <strong>transit damage, packaging compromise, or a craftsmanship defect</strong>, the Client is entitled to an immediate, 100% complimentary exchange for a pristine replacement.
+                Furthermore, receiving a flawless piece is our uncompromising promise. In the rare event that an item is delivered with <strong>transit damage, packaging compromise, or a craftsmanship defect</strong>, the Client is entitled to an immediate, 100% complimentary exchange for a pristine replacement.
               </p>
               <div className="p-4 bg-snoov-sand/30 border border-snoov-border rounded-base text-xs space-y-2">
                 <strong className="text-snoov-charcoal block uppercase font-mono tracking-wide">

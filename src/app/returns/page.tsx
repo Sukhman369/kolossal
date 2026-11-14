@@ -2,9 +2,9 @@ import { Metadata } from "next"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 export const metadata: Metadata = {
-  title: "Exchange & Replacement Policy | BEYOND HUMANS",
+  title: "Size Exchange & Replacement Policy | BEYOND HUMANS",
   description:
-    "Discover BEYOND HUMANS's conscious craftsmanship approach and our damaged goods exchange guarantee. Complimentary courier replacement for transit-damaged or flawed pieces.",
+    "BEYOND HUMANS 7-Day Complimentary Size Exchange Policy. Swap sizes hassle-free with free doorstep pickup across India, or exchange transit-damaged garments.",
   alternates: {
     canonical: "https://beyondhumans.com/returns",
   },
@@ -26,7 +26,7 @@ export default async function ReturnsAndExchangesPage() {
       {
         "@type": "ListItem",
         position: 2,
-        name: "Exchange & Replacement Policy",
+        name: "Size Exchange & Replacement Policy",
         item: "https://beyondhumans.com/returns",
       },
     ],
@@ -38,18 +38,18 @@ export default async function ReturnsAndExchangesPage() {
     mainEntity: [
       {
         "@type": "Question",
-        name: "What is Beyond Humans's return and exchange policy?",
+        name: "What is Beyond Humans's return and size exchange policy?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "At Beyond Humans, we pay close attention to every detail, with every stitch crafted to meet our standards of quality and perfection. We do not offer returns. However, if you have received a damaged or defective product, we will arrange an exchange.",
+          text: "We offer 100% complimentary size exchanges within 7 days of delivery across India. Because our pieces are engineered in limited small-batch runs, we do not offer cash refunds, but we guarantee a seamless doorstep size exchange so your silhouette fits perfectly.",
         },
       },
       {
         "@type": "Question",
-        name: "How do I request an exchange for a damaged product?",
+        name: "How do I request a size exchange or report a damaged item?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Please contact us at the email address or phone number provided on our contact page. Ensure all tags remain attached and the product is kept in the same condition as received. The product must be handed over to the delivery personnel at the time of exchange.",
+          text: "Contact our support team via WhatsApp or email at concierge@beyondhumans.com within 7 days of delivery with your Order ID and requested replacement size. Ensure all brand tags remain attached and the garment is unworn. We will arrange a free courier pickup.",
         },
       },
     ],
@@ -84,25 +84,25 @@ export default async function ReturnsAndExchangesPage() {
               Client Care &amp; Policy
             </span>
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif text-snoov-charcoal font-normal tracking-tight">
-              Returns &amp; Exchange Policy
+              Size Exchange &amp; Replacement Policy
             </h1>
             <p className="text-sm sm:text-base text-snoov-muted leading-relaxed max-w-2xl font-sans">
-              At Beyond Humans, we pay close attention to every detail, with every stitch crafted to meet our standards of quality and perfection. If you have received a damaged or defective product, we sincerely apologize for the inconvenience — please contact us to discuss and initiate an exchange.
+              At Beyond Humans, we want you to experience our architectural silhouettes with complete confidence. We offer <strong>100% complimentary doorstep size exchanges within 7 days of delivery</strong> across India. If the fit is not what you expected, or if your piece arrived flawed, our team arranges a seamless courier pickup and replacement.
             </p>
 
             {/* Quick Info Bar */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-8 pt-6 border-t border-snoov-border/60 text-xs font-mono">
               <div>
                 <span className="text-snoov-muted block text-[10px] uppercase">POLICY TYPE</span>
-                <span className="text-snoov-charcoal font-semibold">Exchange Only</span>
+                <span className="text-snoov-charcoal font-semibold">Free Size Exchanges (7 Days)</span>
               </div>
               <div>
                 <span className="text-snoov-muted block text-[10px] uppercase">ELIGIBLE FOR</span>
-                <span className="text-snoov-charcoal font-semibold">Damaged / Defective</span>
+                <span className="text-snoov-charcoal font-semibold">Size Swaps &amp; Flawed Pieces</span>
               </div>
               <div>
-                <span className="text-snoov-muted block text-[10px] uppercase">CONTACT</span>
-                <span className="text-snoov-green font-semibold">Email or Phone</span>
+                <span className="text-snoov-muted block text-[10px] uppercase">DOORSTEP PICKUP</span>
+                <span className="text-snoov-green font-semibold">100% Complimentary</span>
               </div>
             </div>
           </div>
@@ -195,18 +195,18 @@ export default async function ReturnsAndExchangesPage() {
                 02 / POLICY
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif text-snoov-charcoal font-normal">
-                Exchange Policy
+                Complimentary 7-Day Size Exchanges
               </h2>
               <p>
-                If you have received a damaged or defective product, we sincerely apologize for the inconvenience. Please contact us at the email address or phone number provided below to discuss the issue and initiate an exchange.
+                We want you to love how your Beyond Humans piece drapes. If the size you ordered doesn’t align with your desired fit, or in the rare event an item arrives with transit damage or a manufacturing defect, you are entitled to a <strong>100% complimentary doorstep size exchange within 7 days of delivery</strong> across India.
               </p>
 
               <div className="p-5 border border-snoov-border bg-snoov-sand/10 rounded-base space-y-3">
                 <span className="text-xs font-mono text-snoov-charcoal uppercase font-semibold block">
-                  ⓘ Exchange Note
+                  ⓘ Size Exchange Guidelines
                 </span>
                 <p className="text-xs text-snoov-muted leading-relaxed">
-                  Please ensure that all tags remain attached and the product is kept in the same condition as received. The product must be handed over to the delivery personnel at the time of exchange.
+                  Garments must be unworn, unwashed, and retained with all original brand tags, labels, and dust packaging intact. Hand the return item to our courier at the time of doorstep exchange.
                 </p>
               </div>
             </div>

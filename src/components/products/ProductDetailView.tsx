@@ -201,6 +201,21 @@ export default function ProductDetailView({
                   </button>
                 ))}
               </div>
+
+              {/* Model Fit Specification & Measurements Callout */}
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] font-mono text-neutral-600 bg-neutral-100/70 p-2.5 rounded-xl border border-neutral-200/70">
+                <span className="flex items-center gap-1.5 font-medium">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#580D1A]" />
+                  <span>Model is 5&apos;10&quot; (178 cm), 72 kg — wears size M</span>
+                </span>
+                <Link
+                  href="/size-guide"
+                  className="text-[#580D1A] font-semibold hover:underline flex items-center gap-1 shrink-0"
+                >
+                  <Ruler className="w-3 h-3" />
+                  <span>Garment Measurements</span>
+                </Link>
+              </div>
             </div>
           )}
 
@@ -246,14 +261,14 @@ export default function ProductDetailView({
             </div>
 
             {/* Micro Guarantees */}
-            <div className="grid grid-cols-2 gap-3 pt-2 text-[11px] font-mono text-neutral-500">
+            <div className="grid grid-cols-2 gap-3 pt-2 text-[11px] font-mono text-neutral-600">
               <div className="flex items-center space-x-2">
                 <Truck className="w-3.5 h-3.5 text-[#580D1A]" />
                 <span>Complimentary Delivery</span>
               </div>
               <div className="flex items-center space-x-2">
                 <RotateCcw className="w-3.5 h-3.5 text-[#580D1A]" />
-                <span>30-Day Returns</span>
+                <span className="font-semibold text-neutral-900">7-Day Free Size Exchanges</span>
               </div>
             </div>
 
@@ -293,7 +308,7 @@ export default function ProductDetailView({
                 onClick={() => toggleSection('fit')}
                 className="w-full py-4 flex items-center justify-between text-left text-xs uppercase font-mono tracking-wider text-neutral-950 font-semibold"
               >
-                <span>Pattern & Oversized Fit</span>
+                <span>Pattern, Fit & Size Exchanges</span>
                 <ChevronDown
                   className={`w-4 h-4 text-neutral-500 transition-transform duration-300 ${
                     openSection === 'fit' ? 'rotate-180 text-[#580D1A]' : ''
@@ -302,9 +317,10 @@ export default function ProductDetailView({
               </button>
               {openSection === 'fit' && (
                 <div className="pb-5 space-y-2 text-xs text-neutral-600 leading-relaxed font-light">
-                  <p>• Engineered with a deliberate wide boxy cut and dropped shoulder seams.</p>
-                  <p>• Model is 6&apos;1&quot; (185cm), 78kg wearing size Large for an oversized drape.</p>
-                  <p>• For a closer silhouette, size down one measurement.</p>
+                  <p>• <strong>Model Reference:</strong> Model is 5&apos;10&quot; (178 cm), 72 kg, wearing size M.</p>
+                  <p>• <strong>Silhouette:</strong> Engineered with an intentional architectural cut and structured drape.</p>
+                  <p>• <strong>Size Confidence Guarantee:</strong> Not sure about the fit? We offer 100% free doorstep size exchanges within 7 days of delivery across India.</p>
+                  <p>• For a closer silhouette, size down one measurement; for true relaxed drape, order your regular size.</p>
                 </div>
               )}
             </div>

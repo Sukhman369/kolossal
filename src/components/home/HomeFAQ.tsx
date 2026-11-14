@@ -43,9 +43,9 @@ const HOME_FAQS: FAQ[] = [
   {
     id: 'exchange-guarantee',
     num: '05',
-    question: 'What is your exchange and damaged goods guarantee?',
+    question: 'What is your size exchange and damaged goods policy?',
     answer:
-      'Because every piece is crafted in small limited editions to ensure you receive an untouched garment, all sales are final. However, if your piece arrives damaged or defective in transit, notify us within 48 hours with photos and we will coordinate an immediate complimentary courier pickup and dispatch a pristine replacement.',
+      'We offer 100% complimentary size exchanges within 7 days of delivery across India. If your garment doesn’t fit exactly how you prefer, or if it arrives damaged in transit, notify our support team within 7 days and we will arrange a free courier pickup and dispatch your replacement size.',
   },
   {
     id: 'garment-care',

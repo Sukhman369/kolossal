@@ -77,9 +77,9 @@ const FAQ_DATA: FAQItem[] = [
   {
     id: "return-window",
     category: "returns",
-    question: "What is your return and exchange policy?",
+    question: "What is your size exchange and returns policy?",
     answer:
-      "To preserve our conscious limited-capsule production and zero-deadstock philosophy, BEYOND HUMANS garments are final sale and we do not accept standard returns or refunds. However, if your piece arrives damaged or defective in transit, we guarantee an immediate, complimentary exchange.",
+      "We want you to wear your Beyond Humans silhouette with total confidence. We offer 100% complimentary doorstep size exchanges within 7 days of delivery across India. Because our pieces are engineered in limited-batch capsules, we do not offer cash refunds, but we guarantee a seamless free exchange if you need another size or if an item arrives flawed.",
   },
   {
     id: "damaged-reporting",
