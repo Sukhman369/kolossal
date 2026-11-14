@@ -30,8 +30,8 @@ export const metadata: Metadata = {
     default: 'BEYOND HUMANS | Architectural Heavyweight Streetwear',
     template: '%s | BEYOND HUMANS',
   },
-  description: 'Limited edition architectural heavyweight organic cotton garments engineered in Industrial Area, Chandigarh, India. Brutalist silhouettes, oversized cuts, zero compromise on material integrity.',
-  keywords: ['Beyond Humans', 'Heavyweight Streetwear', 'Architectural Hoodie', 'Luxury Streetwear India', 'Architectural Apparel', 'Chandigarh Streetwear', 'Organic Cotton Streetwear'],
+  description: 'Limited edition architectural heavyweight organic cotton garments handcrafted in our in-house workshop to meet the quality standards of our vision. Brutalist silhouettes, oversized cuts, zero compromise on material integrity.',
+  keywords: ['Beyond Humans', 'Heavyweight Streetwear', 'Architectural Hoodie', 'Luxury Streetwear India', 'Architectural Apparel', 'In-House Crafted Streetwear', 'Organic Cotton Streetwear'],
   authors: [{ name: 'BEYOND HUMANS', url: siteUrl }],
   creator: 'BEYOND HUMANS',
   publisher: 'BEYOND HUMANS',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'BEYOND HUMANS | Architectural Heavyweight Streetwear',
-    description: 'Limited edition architectural heavyweight organic cotton garments engineered in Industrial Area, Chandigarh, India.',
+    description: 'Limited edition architectural heavyweight organic cotton garments handcrafted in our in-house workshop to meet the quality standards of our vision.',
     url: siteUrl,
     siteName: 'BEYOND HUMANS',
     type: 'website',
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'BEYOND HUMANS | Architectural Heavyweight Streetwear',
-    description: 'Limited edition architectural heavyweight garments engineered in Chandigarh, India.',
+    description: 'Limited edition architectural heavyweight garments handcrafted in our in-house workshop.',
     site: '@beyondhumans',
     creator: '@beyondhumans',
   },
@@ -88,7 +88,7 @@ const organizationSchema = {
       url: siteUrl,
       logo: `${siteUrl}/logo.png`,
       description:
-        'Architectural heavyweight luxury streetwear engineered in Industrial Area, Chandigarh, India.',
+        'Architectural heavyweight luxury streetwear handcrafted in our in-house workshop to meet the quality standards of our vision.',
       foundingLocation: {
         '@type': 'Place',
         name: 'Chandigarh, India',

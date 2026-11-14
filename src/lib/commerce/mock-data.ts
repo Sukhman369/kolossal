@@ -177,7 +177,7 @@ export const MOCK_PRODUCTS: Product[] = [
     handle: 'beyond-humans-sterling-chain',
     title: 'Brutalist Monogram Signet Chain',
     subtitle: 'Solid 925 Sterling Silver // Oxidized Finish',
-    description: 'Custom industrial curb links interlocked with a heavy sculptural Beyond Humans lock mechanism. Hand-finished in Industrial Area, Chandigarh, India with micro-hallmarking.',
+    description: 'Custom industrial curb links interlocked with a heavy sculptural Beyond Humans lock mechanism. Hand-finished in our in-house workshop with micro-hallmarking.',
     price: { amount: 7990, currencyCode: 'INR' },
     badge: 'HANDCRAFTED',
     category: 'Accessories',

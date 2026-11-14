@@ -17,14 +17,14 @@ const HOME_FAQS: FAQ[] = [
     num: '01',
     question: 'How do limited capsule drops work?',
     answer:
-      'To eliminate overproduction and deadstock waste, BEYOND HUMANS operates exclusively on disciplined small-batch capsule drops. Each garment is numbered and milled in limited runs at our Chandigarh workshop. Once an archive edition sells out, it is rarely restocked.',
+      'To eliminate overproduction and deadstock waste, BEYOND HUMANS operates exclusively on disciplined small-batch capsule drops. Each garment is numbered and milled in limited runs at our in-house workshop. Once an archive edition sells out, it is rarely restocked.',
   },
   {
     id: 'shipping-dispatch',
     num: '02',
     question: 'What are the shipping timelines and express coverage?',
     answer:
-      'We offer complimentary domestic express delivery across India on all orders of ₹7,000 and above (standard carrier charges apply for orders below ₹7,000). Orders are dispatched from our Chandigarh facility within 24 hours via express courier networks. Delivery to metro cities arrives within 2 to 3 business days; regional pin codes arrive in 3 to 5 business days with live radar tracking.',
+      'We offer complimentary domestic express delivery across India on all orders of ₹7,000 and above (standard carrier charges apply for orders below ₹7,000). Orders are dispatched from our in-house fulfillment hub within 24 hours via express courier networks. Delivery to metro cities arrives within 2 to 3 business days; regional pin codes arrive in 3 to 5 business days with live radar tracking.',
   },
   {
     id: 'garment-fit',
@@ -204,7 +204,7 @@ export default function HomeFAQ() {
               Need personal styling or sizing guidance?
             </h4>
             <p className="text-xs text-neutral-500 font-light">
-              Our Chandigarh workshop team is available Monday through Sunday for real-time sizing consultations.
+              Our in-house styling team is available Monday through Sunday for real-time sizing consultations.
             </p>
           </div>
 

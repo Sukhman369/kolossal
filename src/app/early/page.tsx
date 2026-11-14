@@ -373,7 +373,7 @@ export default function EarlyAccessPage() {
 
       {/* ── Minimal Bottom Provenance ── */}
       <footer className="relative z-10 w-full flex items-center justify-center max-w-5xl py-2 flex-shrink-0 text-[10px] sm:text-[11px] font-mono tracking-widest text-neutral-500 uppercase">
-        <span>CHANDIGARH, INDIA · BEYOND HUMANS APPAREL</span>
+        <span>IN-HOUSE WORKSHOP · BEYOND HUMANS APPAREL</span>
       </footer>
 
       {/* CSS keyframe for slide-up text animation */}

@@ -339,7 +339,7 @@ export default async function SustainabilityPage() {
                       TIER 1 · CUT, SEW & GARMENT FINISHING
                     </span>
                     <strong className="text-snoov-charcoal block text-xs">Production Workshops</strong>
-                    <span className="text-snoov-muted text-[11px]">Chandigarh Hub — Punjab / Tricity (India)</span>
+                    <span className="text-snoov-muted text-[11px]">In-House Independent Workshop (India)</span>
                   </div>
                   <div className="sm:text-right font-mono text-[11px] text-snoov-charcoal">
                     Fair Wage & Artisan Certified

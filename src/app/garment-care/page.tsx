@@ -357,7 +357,7 @@ export default async function GarmentCarePage() {
                 5. Complimentary Repair Service
               </h2>
               <p>
-                We stand behind the engineering of every BEYOND HUMANS silhouette. If a seam loosens, a button falls off, or hardware fails through normal wear, send it to our Chandigarh workshop for a complimentary repair.
+                We stand behind the engineering of every BEYOND HUMANS silhouette. If a seam loosens, a button falls off, or hardware fails through normal wear, send it to our in-house workshop for a complimentary repair.
               </p>
               
               <div className="p-6 bg-snoov-sand/30 border border-snoov-border rounded-base space-y-2 font-mono text-xs text-snoov-charcoal">

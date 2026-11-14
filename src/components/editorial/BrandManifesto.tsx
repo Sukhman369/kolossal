@@ -104,7 +104,7 @@ export default function BrandManifesto() {
             <span className="text-xs font-mono text-[#580D1A] font-bold">03 // PROVENANCE</span>
             <h3 className="text-lg font-bold uppercase tracking-wider text-neutral-950">Ethical Craftsmanship</h3>
             <p className="text-xs text-neutral-600 leading-relaxed font-light">
-              Crafted at our workshop in Industrial Area, Chandigarh, India with complete trace-to-farm supply chain verification.
+              Handcrafted in our in-house workshop to meet the quality standards of our vision, with complete trace-to-farm supply chain verification.
             </p>
           </div>
         </div>

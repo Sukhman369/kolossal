@@ -52,7 +52,7 @@ export default function HomeStory() {
                 <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#580D1A]/10 border border-[#580D1A]/20">
                   <Compass className="w-3.5 h-3.5 text-[#580D1A]" />
                   <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.25em] text-[#580D1A] uppercase font-bold">
-                    ORIGINS &bull; CHANDIGARH WORKSHOP
+                    ORIGINS &bull; IN-HOUSE WORKSHOP
                   </span>
                 </div>
 
@@ -65,7 +65,7 @@ export default function HomeStory() {
 
               <div className="space-y-4 text-xs sm:text-sm md:text-base text-neutral-600 font-light leading-relaxed max-w-2xl">
                 <p>
-                  Beyond Humans was founded on an architectural refusal: to reject the planned obsolescence of ephemeral fast fashion. Operating out of our independent workshop in Industrial Area, Chandigarh, India, we construct garments as habitable structures.
+                  Beyond Humans was founded on an architectural refusal: to reject the planned obsolescence of ephemeral fast fashion. Operating out of our independent in-house workshop, we construct garments as habitable structures, handcrafted to meet the exacting quality standards of our vision.
                 </p>
                 <p>
                   Every piece begins with custom-twisted heavyweight organic cotton looped at maximum gauge for a structured, non-collapsing drape that shields against the elements and ages gracefully over decades.
@@ -115,13 +115,13 @@ export default function HomeStory() {
               {/* Metric 03 */}
               <div className="p-5 sm:p-6 rounded-2xl bg-white border border-neutral-200/80 hover:border-[#580D1A]/40 transition-colors shadow-xs">
                 <span className="text-2xl sm:text-3xl font-black font-mono text-[#580D1A] block mb-1">
-                  CHANDIGARH
+                  MADE TO LAST
                 </span>
                 <h3 className="text-xs uppercase tracking-wider font-bold text-neutral-950 mb-1">
-                  Artisanal Provenance
+                  In-House Workshop
                 </h3>
                 <p className="text-[11px] text-neutral-500 font-light leading-relaxed">
-                  Engineered with complete trace-to-farm supply chain transparency and ethical craftsmanship.
+                  Handcrafted in our own workshop to meet the quality standards for our architectural vision.
                 </p>
               </div>
             </div>

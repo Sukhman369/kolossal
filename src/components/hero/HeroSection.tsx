@@ -40,7 +40,7 @@ export default function HeroSection() {
               FORM.
             </h1>
             <p className="text-neutral-600 text-xs sm:text-sm md:text-base max-w-md font-light tracking-wide pt-1 sm:pt-2 leading-relaxed">
-              Architectural proportions, custom-milled heavyweight organic cotton, and precision-engineered oversized cuts engineered in Industrial Area, Chandigarh, India.
+              Architectural proportions, custom-milled heavyweight organic cotton, and precision-engineered oversized cuts handcrafted in our in-house workshop to meet the quality standards of our vision.
             </p>
           </div>
 
@@ -73,8 +73,8 @@ export default function HeroSection() {
               <div className="text-sm sm:text-base font-semibold text-neutral-900 font-mono">100 Pcs</div>
             </div>
             <div>
-              <div className="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-neutral-500">Origin</div>
-              <div className="text-sm sm:text-base font-semibold text-neutral-900 font-mono truncate">Chandigarh</div>
+              <div className="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-neutral-500">Craft</div>
+              <div className="text-sm sm:text-base font-semibold text-neutral-900 font-mono truncate">In-House</div>
             </div>
           </div>
         </div>

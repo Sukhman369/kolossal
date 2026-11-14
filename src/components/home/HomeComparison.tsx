@@ -80,8 +80,8 @@ const COMPARISON_DATA: ComparisonRow[] = [
     dimension: 'PROVENANCE & CRAFT',
     metric: 'Supply Chain',
     beyondHumans: {
-      title: 'Chandigarh In-House Workshop',
-      detail: 'Handcrafted in Industrial Area, Chandigarh. Complete trace-to-farm supply chain and ethical living wages.',
+      title: 'In-House Workshop',
+      detail: 'Handcrafted in our own in-house workshop to meet the quality standards of our vision. Complete trace-to-farm supply chain and ethical living wages.',
       superior: true,
     },
     market: {

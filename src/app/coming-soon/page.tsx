@@ -115,7 +115,7 @@ export default function ComingSoonPage() {
               isDark ? 'text-neutral-400' : 'text-neutral-600'
             }`}
           >
-            Custom-milled heavyweight organic cotton in architectural proportions. Engineered in Chandigarh, India.
+            Custom-milled heavyweight organic cotton in architectural proportions. Handcrafted in our in-house workshop to meet the quality standards of our vision.
           </p>
         </div>
 
@@ -147,7 +147,7 @@ export default function ComingSoonPage() {
           isDark ? 'text-neutral-500' : 'text-neutral-500'
         }`}
       >
-        <span>CHANDIGARH, INDIA · BEYOND HUMANS APPAREL</span>
+        <span>IN-HOUSE WORKSHOP · BEYOND HUMANS APPAREL</span>
       </footer>
 
     </div>

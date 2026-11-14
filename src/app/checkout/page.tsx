@@ -460,7 +460,7 @@ function CheckoutContent() {
           <div className="flex justify-between border-b border-neutral-200 pb-3">
             <span className="text-neutral-500">Destination</span>
             <span className="text-neutral-950 font-medium">
-              {city || 'Chandigarh'}, {country}
+              {city || 'Mumbai'}, {country}
             </span>
           </div>
           <div className="flex justify-between border-b border-neutral-200 pb-3">
