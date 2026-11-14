@@ -318,8 +318,6 @@ export default function ProductDetailView({
               {openSection === 'fit' && (
                 <div className="pb-5 space-y-2 text-xs text-neutral-600 leading-relaxed font-light">
                   <p>• <strong>Model Reference:</strong> Model is 5&apos;10&quot; (178 cm), 72 kg, wearing size M.</p>
-                  <p>• <strong>Silhouette:</strong> Engineered with an intentional architectural cut and structured drape.</p>
-                  <p>• <strong>Size Confidence Guarantee:</strong> Not sure about the fit? We offer 100% free doorstep size exchanges within 7 days of delivery across India.</p>
                   <p>• For a closer silhouette, size down one measurement; for true relaxed drape, order your regular size.</p>
                 </div>
               )}
