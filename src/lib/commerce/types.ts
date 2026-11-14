@@ -36,7 +36,7 @@ export interface Product {
   images: ProductImage[];
   variants: ProductVariant[];
   model3dUrl?: string; // Optional 3D asset URL (.glb)
-  badge?: string; // e.g., "DROP 001", "450 GSM", "LIMITED"
+  badge?: string; // e.g., "DROP 001", "HEAVYWEIGHT", "LIMITED"
   colors?: string[];
   sizes?: string[];
 }

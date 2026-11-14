@@ -280,7 +280,7 @@ export default function ProductDetailView({
               </button>
               {openSection === 'fabric' && (
                 <div className="pb-5 space-y-2 text-xs text-neutral-600 leading-relaxed font-light">
-                  <p>• Custom 500 GSM double-faced combed organic cotton French Terry.</p>
+                  <p>• Custom heavyweight double-faced combed organic cotton French Terry.</p>
                   <p>• Pre-shrunk via Japanese low-tension washing to preserve drape for life.</p>
                   <p>• Finished with reinforced tonal bar-tacks and blind hem stitching.</p>
                 </div>

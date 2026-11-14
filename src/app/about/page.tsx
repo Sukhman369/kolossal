@@ -4,7 +4,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 export const metadata: Metadata = {
   title: "Our Story — Architectural Craft & GenZ Collective | BEYOND HUMANS",
   description:
-    "Discover the origins of BEYOND HUMANS. Architectural silhouettes, custom 500 GSM organic cotton, and a conscious luxury streetwear community for the next generation.",
+    "Discover the origins of BEYOND HUMANS. Architectural silhouettes, custom heavyweight organic cotton, and a conscious luxury streetwear community for the next generation.",
   alternates: {
     canonical: "https://beyondhumans.com/about",
   },
@@ -194,7 +194,7 @@ export default async function AboutStoryPage() {
             {/* Craft Placeholder */}
             <div className="p-6 bg-snoov-sand/20 border-2 border-dashed border-snoov-border rounded-base space-y-2">
               <span className="text-[10px] font-mono uppercase text-snoov-green font-semibold block tracking-wider">
-                [ CRAFTSMANSHIP & GSM TEXTILE TEXT SPACE ]
+                [ CRAFTSMANSHIP & TEXTILE TEXT SPACE ]
               </span>
               <p className="text-xs text-snoov-muted italic">
                 *Reserved for craft details: Fabric weights, sustainable European & Indian organic mills, and tactile silhouette draping.*

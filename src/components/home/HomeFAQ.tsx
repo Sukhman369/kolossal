@@ -36,9 +36,9 @@ const HOME_FAQS: FAQ[] = [
   {
     id: 'material-integrity',
     num: '04',
-    question: 'What makes 500 GSM French Terry different?',
+    question: 'What makes your heavyweight organic fabric different?',
     answer:
-      'Standard fast-fashion hoodies weigh 260–320 GSM. Our custom-twisted 500 GSM organic cotton is knit at maximum density on heavy-gauge circular looms. It provides substantial tactile weight, structured architectural lines that never sag, and natural thermal insulation without synthetic polyester blends.',
+      'Standard commercial hoodies use thin, flimsy fleece that shrinks and loses its silhouette after a few washes. Our custom-twisted organic cotton is knit at maximum density on heavy-gauge circular looms. It provides substantial tactile weight, structured architectural drape that never sags, and natural thermal insulation with zero synthetic polyester blends.',
   },
   {
     id: 'exchange-guarantee',

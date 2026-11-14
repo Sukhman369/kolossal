@@ -188,7 +188,7 @@ export default async function GarmentCarePage() {
                     <span className="text-xs font-mono font-bold text-snoov-charcoal uppercase">
                       HEAVYWEIGHT JERSEY & FLEECE
                     </span>
-                    <span className="text-[10px] font-mono text-snoov-green font-semibold">380–550 GSM</span>
+                    <span className="text-[10px] font-mono text-snoov-green font-semibold">CUSTOM MILLED</span>
                   </div>
                   <h3 className="font-serif text-base font-normal text-snoov-charcoal">
                     T-Shirts, Hoodies & Sweatpants

@@ -24,12 +24,12 @@ const COMPARISON_DATA: ComparisonRow[] = [
     dimension: 'FABRIC WEIGHT & KNIT',
     metric: 'Density & Thickness',
     beyondHumans: {
-      title: '500 GSM Custom French Terry',
-      detail: 'Ultra-dense circular loom knit that holds a structured, non-collapsing architectural silhouette.',
+      title: 'Custom Heavyweight French Terry',
+      detail: 'Dense circular loom knit that holds a structured, non-collapsing architectural silhouette.',
       superior: true,
     },
     market: {
-      title: '240 – 320 GSM Fleece Blanks',
+      title: 'Flimsy Lightweight Fleece Blanks',
       detail: 'Thin promotional fleece that collapses, sags, and loses silhouette after few washes.',
       superior: false,
     },
@@ -164,7 +164,7 @@ export default function HomeComparison() {
           </div>
 
           <p className="text-xs sm:text-sm text-neutral-500 font-light max-w-md leading-relaxed">
-            We engineer garments as long-term architectural structures. See how our 500 GSM craftsmanship compares to standard commercial streetwear.
+            We engineer garments as long-term architectural structures. See how our heavyweight craftsmanship compares to standard commercial streetwear.
           </p>
         </div>
 
@@ -194,7 +194,7 @@ export default function HomeComparison() {
               <div className="p-3.5 rounded-xl bg-white border border-[#580D1A]/25 shadow-xs space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-mono text-[#580D1A] font-bold tracking-widest uppercase">
-                    BEYOND HUMANS (500 GSM)
+                    BEYOND HUMANS (HEAVYWEIGHT)
                   </span>
                   <div className="w-4 h-4 rounded-full bg-[#580D1A]/10 text-[#580D1A] flex items-center justify-center">
                     <Check className="w-3 h-3 stroke-[2.5]" />
@@ -212,7 +212,7 @@ export default function HomeComparison() {
               <div className="p-3.5 rounded-xl bg-neutral-100/70 border border-neutral-200/60 space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-mono text-neutral-500 font-medium tracking-wider uppercase">
-                    STANDARD MARKET (~280 GSM)
+                    STANDARD FAST FASHION
                   </span>
                   <div className="w-4 h-4 rounded-full bg-neutral-200 text-neutral-500 flex items-center justify-center">
                     <X className="w-3 h-3 stroke-[2.5]" />
@@ -248,7 +248,7 @@ export default function HomeComparison() {
                 </span>
               </div>
               <span className="px-2 py-0.5 rounded-full bg-white/20 text-[9px] font-bold tracking-widest text-white uppercase select-none">
-                500 GSM
+                HEAVYWEIGHT
               </span>
             </div>
 
@@ -262,8 +262,8 @@ export default function HomeComparison() {
                   Standard Market
                 </span>
               </div>
-              <span className="text-[9px] text-neutral-400 font-mono">
-                ~280 GSM
+              <span className="text-[9px] text-neutral-400 font-mono uppercase tracking-wider">
+                LIGHTWEIGHT
               </span>
             </div>
           </div>

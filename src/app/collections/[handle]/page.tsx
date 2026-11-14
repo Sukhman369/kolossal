@@ -22,7 +22,7 @@ const COLLECTION_INFO: Record<string, { title: string; subtitle: string; descrip
   },
   hoodies: {
     title: 'Heavyweight Hoodies',
-    subtitle: '500 GSM French Terry Architecture',
+    subtitle: 'Heavyweight French Terry Architecture',
     description: 'Custom milled double-faced organic cotton with structural non-collapsing boxy drape and drop shoulders.',
   },
   pants: {
@@ -32,7 +32,7 @@ const COLLECTION_INFO: Record<string, { title: string; subtitle: string; descrip
   },
   tees: {
     title: 'Sculpted Tees',
-    subtitle: '300 GSM Combed Ring-Spun Cotton',
+    subtitle: 'Heavyweight Combed Ring-Spun Cotton',
     description: 'High-density ribbed collars and reinforced boxy drape that maintains architectural form.',
   },
   accessories: {

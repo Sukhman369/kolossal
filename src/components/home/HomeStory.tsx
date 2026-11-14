@@ -68,7 +68,7 @@ export default function HomeStory() {
                   Beyond Humans was founded on an architectural refusal: to reject the planned obsolescence of ephemeral fast fashion. Operating out of our independent workshop in Industrial Area, Chandigarh, India, we construct garments as habitable structures.
                 </p>
                 <p>
-                  Every piece begins with custom-twisted 500 GSM organic cotton looped at maximum gauge for a structured, non-collapsing drape that shields against the elements and ages gracefully over decades.
+                  Every piece begins with custom-twisted heavyweight organic cotton looped at maximum gauge for a structured, non-collapsing drape that shields against the elements and ages gracefully over decades.
                 </p>
               </div>
 
@@ -89,7 +89,7 @@ export default function HomeStory() {
               {/* Metric 01 */}
               <div className="p-5 sm:p-6 rounded-2xl bg-white border border-neutral-200/80 hover:border-[#580D1A]/40 transition-colors shadow-xs">
                 <span className="text-2xl sm:text-3xl font-black font-mono text-[#580D1A] block mb-1">
-                  500 GSM
+                  HEAVYWEIGHT
                 </span>
                 <h3 className="text-xs uppercase tracking-wider font-bold text-neutral-950 mb-1">
                   Organic French Terry

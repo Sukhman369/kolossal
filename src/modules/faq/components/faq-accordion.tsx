@@ -95,7 +95,7 @@ const FAQ_DATA: FAQItem[] = [
     category: "sustainability",
     question: "What fabrics and certifications does BEYOND HUMANS use?",
     answer:
-      "We use 100% GOTS certified organic rain-fed cotton (380–550 GSM), European Flax® certified natural linen, and non-toxic Oeko-Tex Standard 100 botanical dyes with zero harmful chemical runoff.",
+      "We use 100% GOTS certified organic rain-fed cotton in custom heavyweight knits, European Flax® certified natural linen, and non-toxic Oeko-Tex Standard 100 botanical dyes with zero harmful chemical runoff.",
   },
   {
     id: "fabric-care",

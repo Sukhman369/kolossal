@@ -216,7 +216,7 @@ export default function CreatorsPage() {
             Complimentary Allocations
           </h3>
           <p className="text-xs text-neutral-600 font-light leading-relaxed">
-            Approved creators receive hero garments (500 GSM hoodies, outerwear) dispatched directly to your delivery address.
+            Approved creators receive hero garments (heavyweight architectural hoodies, outerwear) dispatched directly to your delivery address.
           </p>
         </div>
 

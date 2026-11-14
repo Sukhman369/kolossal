@@ -2,36 +2,6 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 
-function GsmCounter({ inView }: { inView: boolean }) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!inView) return;
-    let frameId: number;
-    const end = 500;
-    const duration = 1100;
-    const startTime = performance.now();
-
-    const update = (now: number) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      // Fast start, smooth architectural deceleration (easeOutExpo)
-      const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-      const current = Math.floor(eased * end);
-      setCount(current);
-
-      if (progress < 1) {
-        frameId = requestAnimationFrame(update);
-      }
-    };
-
-    frameId = requestAnimationFrame(update);
-    return () => cancelAnimationFrame(frameId);
-  }, [inView]);
-
-  return <span>{count.toString().padStart(3, '0')}</span>;
-}
-
 export default function BrandManifesto() {
   const [inView, setInView] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
@@ -98,9 +68,8 @@ export default function BrandManifesto() {
             }`}
           >
             <span className="text-xs font-mono text-[#580D1A] font-bold">01 // MATERIAL WEIGHT</span>
-            <h3 className="text-lg font-bold uppercase tracking-wider text-neutral-950 flex items-center space-x-1.5">
-              <span className="font-mono text-[#580D1A]"><GsmCounter inView={inView} /></span>
-              <span>GSM French Terry</span>
+            <h3 className="text-lg font-bold uppercase tracking-wider text-neutral-950">
+              Heavyweight French Terry
             </h3>
             <p className="text-xs text-neutral-600 leading-relaxed font-light">
               Custom-twisted organic cotton fibres looped at maximum gauge for a structured, non-collapsing drape that shields against the elements.

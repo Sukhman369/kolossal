@@ -40,7 +40,7 @@ export default function HeroSection() {
               FORM.
             </h1>
             <p className="text-neutral-600 text-xs sm:text-sm md:text-base max-w-md font-light tracking-wide pt-1 sm:pt-2 leading-relaxed">
-              Architectural proportions, custom-milled 500 GSM organic cotton, and precision-engineered oversized cuts engineered in Industrial Area, Chandigarh, India.
+              Architectural proportions, custom-milled heavyweight organic cotton, and precision-engineered oversized cuts engineered in Industrial Area, Chandigarh, India.
             </p>
           </div>
 
@@ -65,8 +65,8 @@ export default function HeroSection() {
           {/* Quick specs metadata */}
           <div className="grid grid-cols-3 gap-3 sm:gap-6 pt-5 sm:pt-6 border-t border-neutral-200/80 max-w-md">
             <div>
-              <div className="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-neutral-500">Weight</div>
-              <div className="text-sm sm:text-base font-semibold text-[#580D1A] font-mono">500 GSM</div>
+              <div className="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-neutral-500">Drape</div>
+              <div className="text-sm sm:text-base font-semibold text-[#580D1A] font-mono">Heavyweight</div>
             </div>
             <div>
               <div className="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-neutral-500">Edition</div>

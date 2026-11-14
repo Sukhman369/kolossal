@@ -115,7 +115,7 @@ export default function ComingSoonPage() {
               isDark ? 'text-neutral-400' : 'text-neutral-600'
             }`}
           >
-            Custom-milled 500 GSM organic cotton in architectural proportions. Engineered in Chandigarh, India.
+            Custom-milled heavyweight organic cotton in architectural proportions. Engineered in Chandigarh, India.
           </p>
         </div>
 

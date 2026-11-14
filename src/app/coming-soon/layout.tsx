@@ -5,14 +5,14 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://beyondhumansshop.co
 export const metadata: Metadata = {
   title: 'Pre-Order Allocation & Drop 01 | BEYOND HUMANS',
   description:
-    'Custom-milled 500 GSM organic cotton in architectural proportions. Strictly 150 individually numbered garments engineered in Chandigarh, India. Reserve priority allocation.',
+    'Custom-milled heavyweight organic cotton in architectural proportions. Strictly 150 individually numbered garments engineered in Chandigarh, India. Reserve priority allocation.',
   alternates: {
     canonical: `${siteUrl}/coming-soon`,
   },
   openGraph: {
     title: 'Pre-Order Allocation & Drop 01 | BEYOND HUMANS',
     description:
-      'Custom-milled 500 GSM organic cotton in architectural proportions. Strictly 150 individually numbered garments engineered in Chandigarh, India.',
+      'Custom-milled heavyweight organic cotton in architectural proportions. Strictly 150 individually numbered garments engineered in Chandigarh, India.',
     url: `${siteUrl}/coming-soon`,
     siteName: 'BEYOND HUMANS',
     locale: 'en_IN',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Pre-Order Allocation & Drop 01 | BEYOND HUMANS',
     description:
-      'Custom-milled 500 GSM organic cotton in architectural proportions. Strictly 150 individually numbered garments.',
+      'Custom-milled heavyweight organic cotton in architectural proportions. Strictly 150 individually numbered garments.',
   },
 };
 

@@ -38,7 +38,7 @@ const CURATED_STORIES = [
   {
     handle: 'hoodies',
     title: 'Heavyweight Hoodies',
-    subtitle: '500 GSM French Terry Architecture',
+    subtitle: 'Heavyweight French Terry Architecture',
     description: 'Custom milled double-faced organic cotton with structural non-collapsing boxy drape and drop shoulders.',
     image: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=1200&auto=format&fit=crop',
     itemCount: '3 Styles',
@@ -54,7 +54,7 @@ const CURATED_STORIES = [
   {
     handle: 'tees',
     title: 'Sculpted Tees',
-    subtitle: '300 GSM Ring-Spun Cotton',
+    subtitle: 'Heavyweight Ring-Spun Cotton',
     description: 'High-density ribbed collars and reinforced boxy drape that maintains architectural form.',
     image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=1200&auto=format&fit=crop',
     itemCount: '3 Styles',

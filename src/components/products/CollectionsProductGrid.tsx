@@ -142,7 +142,7 @@ export default function CollectionsProductGrid({ initialProducts }: CollectionsP
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search archive... (e.g. Hoodie, 500 GSM, Down, Obsidian)"
+                placeholder="Search archive... (e.g. Hoodie, Heavyweight, Down, Obsidian)"
                 className="w-full bg-transparent text-neutral-950 placeholder-neutral-400 text-xs sm:text-sm font-mono tracking-wide focus:outline-none focus:ring-0 selection:bg-[#580D1A] selection:text-white"
               />
 

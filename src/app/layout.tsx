@@ -30,8 +30,8 @@ export const metadata: Metadata = {
     default: 'BEYOND HUMANS | Architectural Heavyweight Streetwear',
     template: '%s | BEYOND HUMANS',
   },
-  description: 'Limited edition 500 GSM organic cotton garments engineered in Industrial Area, Chandigarh, India. Brutalist silhouettes, oversized cuts, zero compromise on material integrity.',
-  keywords: ['Beyond Humans', 'Heavyweight Streetwear', '500 GSM Hoodie', 'Luxury Streetwear India', 'Architectural Apparel', 'Chandigarh Streetwear', 'Organic Cotton Hoodie'],
+  description: 'Limited edition architectural heavyweight organic cotton garments engineered in Industrial Area, Chandigarh, India. Brutalist silhouettes, oversized cuts, zero compromise on material integrity.',
+  keywords: ['Beyond Humans', 'Heavyweight Streetwear', 'Architectural Hoodie', 'Luxury Streetwear India', 'Architectural Apparel', 'Chandigarh Streetwear', 'Organic Cotton Streetwear'],
   authors: [{ name: 'BEYOND HUMANS', url: siteUrl }],
   creator: 'BEYOND HUMANS',
   publisher: 'BEYOND HUMANS',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'BEYOND HUMANS | Architectural Heavyweight Streetwear',
-    description: 'Limited edition 500 GSM organic cotton garments engineered in Industrial Area, Chandigarh, India.',
+    description: 'Limited edition architectural heavyweight organic cotton garments engineered in Industrial Area, Chandigarh, India.',
     url: siteUrl,
     siteName: 'BEYOND HUMANS',
     type: 'website',
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'BEYOND HUMANS | Architectural Heavyweight Streetwear',
-    description: 'Limited edition 500 GSM organic cotton garments engineered in Chandigarh, India.',
+    description: 'Limited edition architectural heavyweight garments engineered in Chandigarh, India.',
     site: '@beyondhumans',
     creator: '@beyondhumans',
   },

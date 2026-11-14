@@ -30,7 +30,7 @@ const CATEGORIES: CategoryData[] = [
     id: "tshirt",
     name: "T-Shirts",
     silhouette: "Architectural Boxy Cut with Drop Shoulders",
-    fabricSpec: "280–380 GSM Heavyweight Organic Cotton Jersey",
+    fabricSpec: "Heavyweight Combed Organic Cotton Jersey",
     measurements: [
       { size: "S", intlUS: "36", intlUK: "36", intlEU: "46", intlJP: "1", chest: { cm: 112, in: 44.1 }, shoulder: { cm: 54, in: 21.3 }, length: { cm: 70, in: 27.6 }, sleeve: { cm: 23, in: 9.1 } },
       { size: "M", intlUS: "38", intlUK: "38", intlEU: "48", intlJP: "2", chest: { cm: 118, in: 46.5 }, shoulder: { cm: 56, in: 22.0 }, length: { cm: 73, in: 28.7 }, sleeve: { cm: 24, in: 9.4 } },
@@ -56,7 +56,7 @@ const CATEGORIES: CategoryData[] = [
     id: "hoodies",
     name: "Hoodies",
     silhouette: "Sculptural Heavyweight Fleece with Ribbed Hem",
-    fabricSpec: "480–520 GSM Organic French Terry",
+    fabricSpec: "Dense Double-Faced Organic French Terry",
     measurements: [
       { size: "S", intlUS: "36", intlUK: "36", intlEU: "46", intlJP: "1", chest: { cm: 118, in: 46.5 }, shoulder: { cm: 58, in: 22.8 }, length: { cm: 68, in: 26.8 }, sleeve: { cm: 61, in: 24.0 } },
       { size: "M", intlUS: "38", intlUK: "38", intlEU: "48", intlJP: "2", chest: { cm: 124, in: 48.8 }, shoulder: { cm: 60, in: 23.6 }, length: { cm: 71, in: 28.0 }, sleeve: { cm: 63, in: 24.8 } },
@@ -69,7 +69,7 @@ const CATEGORIES: CategoryData[] = [
     id: "sweatshirts",
     name: "Sweatshirts",
     silhouette: "Classic Brutalist Crewneck with Drop Shoulders",
-    fabricSpec: "450–500 GSM Heavy Brushed Organic Fleece",
+    fabricSpec: "Heavy Brushed Organic Fleece",
     measurements: [
       { size: "S", intlUS: "36", intlUK: "36", intlEU: "46", intlJP: "1", chest: { cm: 116, in: 45.7 }, shoulder: { cm: 56, in: 22.0 }, length: { cm: 67, in: 26.4 }, sleeve: { cm: 60, in: 23.6 } },
       { size: "M", intlUS: "38", intlUK: "38", intlEU: "48", intlJP: "2", chest: { cm: 122, in: 48.0 }, shoulder: { cm: 58, in: 22.8 }, length: { cm: 70, in: 27.6 }, sleeve: { cm: 62, in: 24.4 } },
