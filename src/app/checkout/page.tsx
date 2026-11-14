@@ -170,7 +170,7 @@ function CheckoutContent() {
     };
   }, [postalCode, country]);
 
-  const freeShippingThreshold = cart.subtotal.currencyCode === 'INR' ? 2999 : 250;
+  const freeShippingThreshold = cart.subtotal.currencyCode === 'INR' ? 7000 : 250;
   const shippingCost =
     cart.subtotal.amount >= freeShippingThreshold
       ? 0

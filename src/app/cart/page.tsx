@@ -21,7 +21,7 @@ export default function CartPage() {
   const [promoCode, setPromoCode] = useState('');
   const [discountApplied, setDiscountApplied] = useState(false);
 
-  const freeShippingThreshold = cart.subtotal.currencyCode === 'INR' ? 2999 : 250;
+  const freeShippingThreshold = cart.subtotal.currencyCode === 'INR' ? 7000 : 250;
   const progressPercent = Math.min(
     100,
     Math.round((cart.subtotal.amount / freeShippingThreshold) * 100)
