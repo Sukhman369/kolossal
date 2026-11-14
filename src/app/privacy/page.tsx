@@ -133,12 +133,12 @@ export default async function PrivacyPolicyPage() {
                     07. Cookies & Tracking
                   </a>
                   <a href="#contact" className="block hover:text-snoov-green transition-colors">
-                    08. Contact the Concierge DPO
+                    08. Contact Privacy & DPO Desk
                   </a>
                 </nav>
               </div>
 
-              {/* Concierge Data Box */}
+              {/* Privacy Data Box */}
               <div className="p-6 bg-snoov-charcoal text-snoov-canvas rounded-base border border-snoov-charcoal space-y-3">
                 <span className="text-[10px] font-mono tracking-widest uppercase text-snoov-sand/70 block">
                   CLIENT PRIVACY DESK
@@ -304,7 +304,7 @@ export default async function PrivacyPolicyPage() {
                     Transactional Mail & SMS
                   </span>
                   <p className="text-[11px] text-snoov-muted mt-1">
-                    Dispatching automated tracking codes and client concierge replies.
+                    Dispatching automated tracking codes and client support replies.
                   </p>
                 </div>
               </div>
@@ -385,16 +385,16 @@ export default async function PrivacyPolicyPage() {
               </p>
             </div>
 
-            {/* 08. Contact Concierge */}
+            {/* 08. Contact Support */}
             <div id="contact" className="scroll-mt-28 space-y-4">
               <span className="text-[11px] font-mono uppercase tracking-widest text-snoov-green font-semibold block">
                 08 / INQUIRIES
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif text-snoov-charcoal font-normal">
-                8. Contact the Concierge DPO
+                8. Contact Privacy & DPO Desk
               </h2>
               <p>
-                If you have questions, complaints, or wish to exercise your data protection rights, our dedicated Data Protection Officer and Client Concierge are available:
+                If you have questions, complaints, or wish to exercise your data protection rights, our dedicated Data Protection Officer and Support Team are available:
               </p>
               
               <div className="p-6 bg-snoov-sand/30 border border-snoov-border rounded-base space-y-3 font-mono text-xs text-snoov-charcoal">

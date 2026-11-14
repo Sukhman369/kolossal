@@ -31,7 +31,7 @@ const HOME_FAQS: FAQ[] = [
     num: '03',
     question: 'How do BEYOND HUMANS garments fit?',
     answer:
-      'We engineer distinct silhouettes across our collections—offering regular, boxy, relaxed, and oversized cuts designed for different styling interests and body types. Each product page specifies its exact silhouette profile and detailed measurements, so you can choose the drape that matches your personal aesthetic. You can also consult our Size Guide or styling concierge for guidance.',
+      'We engineer distinct silhouettes across our collections—offering regular, boxy, relaxed, and oversized cuts designed for different styling interests and body types. Each product page specifies its exact silhouette profile and detailed measurements, so you can choose the drape that matches your personal aesthetic. You can also consult our Size Guide or styling team for guidance.',
   },
   {
     id: 'material-integrity',
@@ -193,7 +193,7 @@ export default function HomeFAQ() {
           })}
         </div>
 
-        {/* Direct Concierge Prompt */}
+        {/* Direct Support Prompt */}
         <div
           className={`p-6 sm:p-8 rounded-2xl bg-white border border-neutral-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
@@ -212,7 +212,7 @@ export default function HomeFAQ() {
             href="/contact"
             className="inline-flex items-center justify-center px-5 py-2.5 bg-[#580D1A] hover:bg-[#3a0811] text-white text-[11px] font-mono uppercase tracking-[0.18em] rounded-xl transition-all self-start sm:self-auto flex-shrink-0 shadow-xs"
           >
-            <span>Contact Concierge</span>
+            <span>Contact Support</span>
           </Link>
         </div>
       </div>

@@ -125,7 +125,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link href="/contact" className="hover:text-snoov-green transition-colors font-medium">
-                    Client Concierge Desk
+                    Customer Support & Help Desk
                   </Link>
                 </li>
                 <li className="pt-2 text-[11px] font-mono text-snoov-charcoal">

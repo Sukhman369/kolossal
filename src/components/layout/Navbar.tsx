@@ -285,7 +285,7 @@ export default function Navbar() {
                   onClick={() => setMobileMenuOpen(false)}
                   className={`hover:text-[#580D1A] transition-colors ${isActive('/contact') ? 'text-[#580D1A]' : ''}`}
                 >
-                  Client Concierge
+                  Customer Support
                 </Link>
               </div>
             </div>

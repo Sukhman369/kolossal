@@ -4,7 +4,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 export const metadata: Metadata = {
   title: "Accessibility Statement & Inclusivity | BEYOND HUMANS",
   description:
-    "Learn about BEYOND HUMANS's commitment to digital accessibility, WCAG 2.1 Level AA compliance, screen reader support, and assistive concierge services.",
+    "Learn about BEYOND HUMANS's commitment to digital accessibility, WCAG 2.1 Level AA compliance, screen reader support, and assistive customer support services.",
   alternates: {
     canonical: "https://beyondhumans.com/accessibility",
   },
@@ -98,7 +98,7 @@ export default async function AccessibilityPage() {
               </div>
               <div>
                 <span className="text-snoov-muted block text-[10px] uppercase">ASSISTIVE SUPPORT</span>
-                <span className="text-snoov-green font-semibold">Concierge Assisted</span>
+                <span className="text-snoov-green font-semibold">Direct Support</span>
               </div>
             </div>
           </div>
@@ -129,16 +129,16 @@ export default async function AccessibilityPage() {
                   <a href="#assistive-tech" className="block hover:text-snoov-green transition-colors">
                     04. Assistive Technology Compatibility
                   </a>
-                  <a href="#concierge-support" className="block hover:text-snoov-green transition-colors">
+                  <a href="#accessibility-support" className="block hover:text-snoov-green transition-colors">
                     05. Assisted Ordering & Feedback
                   </a>
                 </nav>
               </div>
 
-              {/* Assistive Concierge Card */}
+              {/* Assistive Support Card */}
               <div className="p-6 bg-snoov-charcoal text-snoov-canvas rounded-base border border-snoov-charcoal space-y-3">
                 <span className="text-[10px] font-mono tracking-widest uppercase text-snoov-sand/70 block">
-                  ASSISTIVE CONCIERGE
+                  ASSISTIVE SUPPORT
                 </span>
                 <h4 className="font-serif text-lg font-normal text-snoov-canvas">
                   Personal Order Assistance
@@ -306,20 +306,20 @@ export default async function AccessibilityPage() {
             </div>
 
             {/* 05. Assisted Ordering & Feedback */}
-            <div id="concierge-support" className="scroll-mt-28 space-y-4">
+            <div id="accessibility-support" className="scroll-mt-28 space-y-4">
               <span className="text-[11px] font-mono uppercase tracking-widest text-snoov-green font-semibold block">
-                05 / CONCIERGE ASSISTANCE
+                05 / ACCESSIBILITY ASSISTANCE
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif text-snoov-charcoal font-normal">
                 5. Assisted Ordering & Feedback
               </h2>
               <p>
-                We welcome feedback from patrons and accessibility advocates. If you experience an accessibility barrier on any part of beyondhumans.com, or if you would like personalized assistance placing an order, please contact our concierge team:
+                We welcome feedback from patrons and accessibility advocates. If you experience an accessibility barrier on any part of beyondhumans.com, or if you would like personalized assistance placing an order, please contact our support team:
               </p>
 
               <div className="p-6 bg-snoov-sand/30 border border-snoov-border rounded-base space-y-3 font-mono text-xs text-snoov-charcoal">
                 <div>
-                  <span className="text-snoov-muted block text-[10px] uppercase">DIRECT CONCIERGE EMAIL</span>
+                  <span className="text-snoov-muted block text-[10px] uppercase">DIRECT SUPPORT EMAIL</span>
                   <a href={`mailto:${contactEmail}?subject=Accessibility%20Assistance`} className="text-snoov-green font-semibold hover:underline">
                     {contactEmail}
                   </a>

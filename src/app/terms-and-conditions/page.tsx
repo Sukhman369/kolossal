@@ -144,22 +144,22 @@ export default async function TermsAndConditionsPage() {
                 </nav>
               </div>
 
-              {/* Concierge Help Card */}
+              {/* Support Help Card */}
               <div className="p-6 bg-snoov-charcoal text-snoov-canvas rounded-base border border-snoov-charcoal space-y-3">
                 <span className="text-[10px] font-mono tracking-widest uppercase text-snoov-sand/70 block">
-                  LEGAL & CONCIERGE DESK
+                  LEGAL & SUPPORT DESK
                 </span>
                 <h4 className="font-serif text-lg font-normal text-snoov-canvas">
                   Need Clarification?
                 </h4>
                 <p className="text-xs text-snoov-sand/80 leading-relaxed font-sans">
-                  Our Concierge team is available to assist with inquiries regarding order agreements or international terms.
+                  Our support team is available to assist with inquiries regarding order agreements or international terms.
                 </p>
                 <LocalizedClientLink
                   href="/contact"
                   className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-snoov-charcoal underline decoration-snoov-muted/40 hover:decoration-snoov-charcoal transition-colors pt-2"
                 >
-                  <span>Contact Concierge</span>
+                  <span>Contact Support</span>
                   <span>↗</span>
                 </LocalizedClientLink>
               </div>
@@ -312,14 +312,14 @@ export default async function TermsAndConditionsPage() {
                   Exchange Assistance Guidelines:
                 </strong>
                 <ul className="list-disc pl-4 space-y-1 text-snoov-muted">
-                  <li>Transit damage or packaging compromise should be reported to our Concierge within <strong>48 hours</strong> of delivery so our team can prompt courier transit insurance claims and reserve a replacement piece.</li>
+                  <li>Transit damage or packaging compromise should be reported to our support team within <strong>48 hours</strong> of delivery so our team can prompt courier transit insurance claims and reserve a replacement piece.</li>
                   <li>Notice should include clear photographs or video documentation of the flaw alongside the original courier shipping label and packaging.</li>
                   <li>Garments must remain unworn, unwashed, and retain all original brand tags, labels, and dust bags.</li>
                   <li>Upon approval, BEYOND HUMANS arranges complimentary courier pickup and dispatches a replacement with priority shipping. If the edition is archived or sold out, a store credit will be provided.</li>
                 </ul>
               </div>
               <p className="text-xs">
-                For complete step-by-step reporting protocols and concierge contact, consult our dedicated{" "}
+                For complete step-by-step reporting protocols and support contact, consult our dedicated{" "}
                 <LocalizedClientLink href="/returns" className="text-snoov-green font-medium underline underline-offset-4 hover:opacity-80">
                   Exchange & Replacement Policy
                 </LocalizedClientLink>.

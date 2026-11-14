@@ -3,7 +3,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import ContactView from "@modules/contact/components/contact-view"
 
 export const metadata: Metadata = {
-  title: "Client Concierge, VIP Lines & Direct Inquiries | BEYOND HUMANS",
+  title: "Customer Support & Direct Inquiries | BEYOND HUMANS",
   description:
     "Direct contact with the BEYOND HUMANS team. Instant VIP WhatsApp hotline, Tricity same-day support, press loans, and creator collaboration requests.",
   alternates: {
@@ -25,7 +25,7 @@ export default async function ContactPage() {
       {
         "@type": "ListItem",
         position: 2,
-        name: "Client Concierge",
+        name: "Customer Support",
         item: "https://beyondhumans.com/contact",
       },
     ],
@@ -70,13 +70,13 @@ export default async function ContactPage() {
               Home
             </LocalizedClientLink>
             <span>/</span>
-            <span className="text-snoov-charcoal font-semibold">Concierge & Contact</span>
+            <span className="text-snoov-charcoal font-semibold">Support & Contact</span>
           </nav>
 
           <div className="max-w-4xl space-y-6">
             <div className="flex items-center gap-3">
               <span className="px-2.5 py-1 text-[10px] font-mono tracking-widest uppercase bg-snoov-charcoal text-snoov-canvas rounded-sm font-semibold">
-                CLIENT CONCIERGE DESK
+                CUSTOMER SUPPORT DESK
               </span>
               <span className="text-[11px] font-mono text-snoov-green font-semibold uppercase tracking-wider">
                 REAL HUMANS · ZERO CHATBOTS

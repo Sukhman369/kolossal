@@ -67,7 +67,7 @@ export default function ContactView() {
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-mono font-bold text-snoov-charcoal uppercase">
-                    WHATSAPP VIP CONCIERGE
+                    WHATSAPP DIRECT SUPPORT
                   </span>
                   <span className="text-[9px] font-mono bg-snoov-green text-snoov-canvas px-1.5 py-0.2 rounded-xs">
                     FASTEST
@@ -155,7 +155,7 @@ export default function ContactView() {
           <div className="p-6 bg-snoov-sand/20 border border-snoov-border rounded-base space-y-4 font-mono text-xs text-snoov-charcoal">
             <div className="space-y-1">
               <span className="text-[10px] uppercase text-snoov-green font-semibold block">
-                CONCIERGE WORKING HOURS
+                SUPPORT WORKING HOURS
               </span>
               <strong className="block text-sm font-bold text-snoov-charcoal">
                 9:00 AM – 8:00 PM IST
@@ -323,7 +323,7 @@ export default function ContactView() {
                   <span>TRANSMITTING MESSAGE...</span>
                 ) : (
                   <>
-                    <span>SEND TRANSMISSION TO CONCIERGE</span>
+                    <span>SEND MESSAGE TO SUPPORT TEAM</span>
                     <span>→</span>
                   </>
                 )}

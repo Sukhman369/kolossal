@@ -24,7 +24,7 @@ const FAQ_DATA: FAQItem[] = [
     category: "orders",
     question: "Can I modify or cancel my order after placement?",
     answer:
-      "Because our fulfillment team begins processing orders promptly, please reach out via our WhatsApp VIP concierge or mail us within 60 minutes of placing your order if you require an address or sizing modification.",
+      "Because our fulfillment team begins processing orders promptly, please reach out via our WhatsApp support line or mail us within 60 minutes of placing your order if you require an address or sizing modification.",
   },
   {
     id: "payment-methods",
@@ -86,7 +86,7 @@ const FAQ_DATA: FAQItem[] = [
     category: "returns",
     question: "What should I do if my order arrives damaged or defective?",
     answer:
-      "Please inspect your package upon delivery and notify our Concierge within 48 hours at concierge@beyondhumans.com or via WhatsApp with your Order ID and photos of the damaged garment and packaging. Our team will arrange a complimentary courier pickup and dispatch a pristine replacement.",
+      "Please inspect your package upon delivery and notify our support team within 48 hours at concierge@beyondhumans.com or via WhatsApp with your Order ID and photos of the damaged garment and packaging. Our team will arrange a complimentary courier pickup and dispatch a pristine replacement.",
   },
 
   // 05. Sustainability & Fabric Care
@@ -195,13 +195,13 @@ export default function FAQAccordion() {
           <div className="p-12 text-center border border-dashed border-snoov-border rounded-base bg-snoov-sand/20 space-y-3">
             <p className="font-serif text-xl text-snoov-charcoal">No questions found matching &quot;{searchQuery}&quot;</p>
             <p className="text-xs text-snoov-muted font-sans max-w-md mx-auto">
-              Our in-house concierge is available to answer any custom inquiries directly.
+              Our in-house team is available to answer any custom inquiries directly.
             </p>
             <LocalizedClientLink
               href="/contact"
               className="inline-block mt-2 px-5 py-2.5 bg-snoov-charcoal text-snoov-canvas text-xs font-mono uppercase tracking-wider rounded-sm hover:bg-snoov-green transition-colors"
             >
-              Ask Concierge →
+              Ask Support →
             </LocalizedClientLink>
           </div>
         ) : (
@@ -269,7 +269,7 @@ export default function FAQAccordion() {
           href="/contact"
           className="inline-flex items-center gap-2 px-6 py-3.5 bg-snoov-charcoal text-snoov-canvas text-xs font-mono uppercase tracking-wider font-semibold rounded-sm hover:bg-snoov-green transition-colors shrink-0"
         >
-          <span>Open Concierge Desk</span>
+          <span>Contact Support Team</span>
           <span>→</span>
         </LocalizedClientLink>
       </div>

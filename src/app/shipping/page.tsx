@@ -57,7 +57,7 @@ export default async function ShippingAndDutiesPage() {
         name: "Do you ship internationally / worldwide?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Worldwide delivery is currently being finalized and will launch very soon. Follow our updates or contact our concierge team for early international delivery access.",
+          text: "Worldwide delivery is currently being finalized and will launch very soon. Follow our updates or contact our support team for early international delivery access.",
         },
       },
     ],
@@ -143,7 +143,7 @@ export default async function ShippingAndDutiesPage() {
                   Same-Day VIP Hand-Delivery
                 </h4>
                 <p className="text-xs text-snoov-muted leading-relaxed font-sans">
-                  Orders placed before <strong>2:00 PM IST</strong> in <strong>Chandigarh, Mohali, or Panchkula</strong> are delivered directly to your doorstep the same evening via dedicated concierge courier.
+                  Orders placed before <strong>2:00 PM IST</strong> in <strong>Chandigarh, Mohali, or Panchkula</strong> are delivered directly to your doorstep the same evening via dedicated express courier.
                 </p>
                 <div className="pt-1 text-[11px] font-mono text-snoov-charcoal">
                   ✓ Signature handover included
@@ -199,7 +199,7 @@ export default async function ShippingAndDutiesPage() {
                     href={`mailto:${contactEmail}?subject=Shipping%20Inquiry`}
                     className="block text-center text-[11px] font-mono text-snoov-sand/60 hover:text-snoov-canvas transition-colors mt-3"
                   >
-                    Contact Logistics Concierge ↗
+                    Contact Logistics Support ↗
                   </a>
                 </div>
               </div>
