@@ -64,7 +64,7 @@ export default async function FAQPage() {
         name: "How do BEYOND HUMANS garments fit?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Our streetwear is designed with intentional drop-shoulder geometry, wide chest spans, and structured heavyweight drape. We recommend choosing your normal size for our signature relaxed fit.",
+          text: "We engineer distinct silhouettes across our collections—including regular, boxy, relaxed, and oversized cuts tailored for different styling preferences and body types. Each product page features exact measurements and cut specifications.",
         },
       },
       {

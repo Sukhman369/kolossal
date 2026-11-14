@@ -31,7 +31,7 @@ const HOME_FAQS: FAQ[] = [
     num: '03',
     question: 'How do BEYOND HUMANS garments fit?',
     answer:
-      'Our garments are engineered with architectural drop-shoulder geometry, wide chest spans, and cropped hems for an oversized, non-collapsing silhouette. Order your true size for our signature relaxed fit, or size down if you prefer a standard tailored profile.',
+      'We engineer distinct silhouettes across our collections—offering regular, boxy, relaxed, and oversized cuts designed for different styling interests and body types. Each product page specifies its exact silhouette profile and detailed measurements, so you can choose the drape that matches your personal aesthetic. You can also consult our Size Guide or styling concierge for guidance.',
   },
   {
     id: 'material-integrity',
