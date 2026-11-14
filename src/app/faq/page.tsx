@@ -69,10 +69,10 @@ export default async function FAQPage() {
       },
       {
         "@type": "Question",
-        name: "What is your size exchange and returns policy?",
+        name: "What is your return and exchange policy?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "We offer 100% complimentary doorstep size exchanges within 7 days of delivery across India. Because we craft in small, limited-batch capsules, we do not provide cash refunds, but we guarantee a free size exchange so your garment fits you exactly as desired.",
+          text: "Because BEYOND HUMANS crafts in small, limited-batch capsules to ensure every patron receives an untouched, brand-new garment, we do not operate on a conventional return model. Instead, we offer a dedicated damaged-goods exchange guarantee: if your parcel arrives damaged or defective in courier transit, we will promptly coordinate a complimentary pickup and dispatch a pristine replacement.",
         },
       },
       {
@@ -126,7 +126,7 @@ export default async function FAQPage() {
             </h1>
 
             <p className="text-sm sm:text-base text-snoov-muted leading-relaxed max-w-2xl font-sans">
-              Immediate clarity on ordering protocols, Tricity same-day dispatch, international customs handling, organic fabric longevity, and complimentary size exchanges.
+              Immediate clarity on ordering protocols, Tricity same-day dispatch, international customs handling, organic fabric longevity, and transit replacement assistance.
             </p>
           </div>
         </div>
