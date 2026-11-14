@@ -46,7 +46,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link href="/returns" className="hover:text-snoov-green transition-colors">
-                    Return & Exchange Policies
+                    Return & Exchange Policy
                   </Link>
                 </li>
                 <li>
