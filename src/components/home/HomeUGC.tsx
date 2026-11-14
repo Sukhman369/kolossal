@@ -70,7 +70,7 @@ export default function HomeUGC({ reels = PLACEHOLDER_REELS }: { reels?: UGCItem
             <div className="flex items-center space-x-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#580D1A] animate-pulse" />
               <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.25em] sm:tracking-[0.3em] text-[#580D1A] uppercase font-semibold block">
-                COMMUNITY IN MOTION // UGC REELS
+                COMMUNITY
               </span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight uppercase leading-[0.98] text-neutral-950">
