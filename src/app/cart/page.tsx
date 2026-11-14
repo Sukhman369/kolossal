@@ -21,14 +21,7 @@ export default function CartPage() {
   const [promoCode, setPromoCode] = useState('');
   const [discountApplied, setDiscountApplied] = useState(false);
 
-  const freeShippingThreshold = cart.subtotal.currencyCode === 'INR' ? 7000 : 250;
-  const progressPercent = Math.min(
-    100,
-    Math.round((cart.subtotal.amount / freeShippingThreshold) * 100)
-  );
-  const remainingForFreeShipping = Math.max(0, freeShippingThreshold - cart.subtotal.amount);
-  const shippingFee = remainingForFreeShipping === 0 ? 0 : (cart.subtotal.currencyCode === 'INR' ? 199 : 25);
-
+  const shippingFee = 0; // Complimentary express delivery on all orders
   const discountAmount = discountApplied ? Math.round(cart.subtotal.amount * 0.1) : 0;
   const finalTotal = Math.max(0, cart.subtotal.amount - discountAmount);
 
@@ -88,21 +81,19 @@ export default function CartPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Items Table / List (7 cols) */}
           <div className="lg:col-span-7 space-y-6">
-            {/* Free Shipping Meter Banner */}
-            <div className="p-5 rounded-2xl border border-neutral-200 bg-white shadow-xs space-y-2.5">
-              <div className="flex justify-between items-center text-xs font-mono">
-                <span className="text-neutral-700">
-                  {remainingForFreeShipping > 0
-                    ? `Add ${formatPrice(remainingForFreeShipping, cart.subtotal.currencyCode)} more for complimentary express delivery`
-                    : '✓ Complimentary Express Delivery Unlocked'}
+            {/* Complimentary Shipping & Discount Privileges Banner */}
+            <div className="p-5 rounded-2xl border border-[#580D1A]/20 bg-[#580D1A]/5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono">
+              <div className="space-y-1">
+                <span className="text-xs text-[#580D1A] font-bold flex items-center gap-1.5">
+                  <span>✓</span> COMPLIMENTARY EXPRESS DELIVERY UNLOCKED
                 </span>
-                <span className="text-[#580D1A] font-bold">{progressPercent}%</span>
+                <p className="text-[11px] text-neutral-600 font-light">
+                  Free shipping on every garment across India. Direct in-house dispatch with tracking.
+                </p>
               </div>
-              <div className="w-full h-1.5 bg-neutral-200 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-[#580D1A] transition-all duration-500 ease-out"
-                  style={{ width: `${progressPercent}%` }}
-                />
+              <div className="bg-white/90 border border-[#580D1A]/30 px-3.5 py-2 rounded-xl text-left sm:text-right shrink-0">
+                <span className="text-[10px] text-neutral-500 uppercase block font-semibold">SPECIAL PROMO</span>
+                <span className="text-xs text-[#580D1A] font-bold tracking-wider">ARCHIVE10 (10% OFF)</span>
               </div>
             </div>
 
@@ -242,9 +233,7 @@ export default function CartPage() {
               )}
               <div className="flex justify-between">
                 <span>Shipping</span>
-                <span className="text-neutral-900">
-                  {remainingForFreeShipping === 0 ? 'COMPLIMENTARY' : formatPrice(shippingFee, cart.subtotal.currencyCode)}
-                </span>
+                <span className="text-[#580D1A] font-semibold">COMPLIMENTARY</span>
               </div>
               <div className="flex justify-between">
                 <span>GST / Taxes</span>

@@ -5,7 +5,7 @@ import FAQAccordion from "@modules/faq/components/faq-accordion"
 export const metadata: Metadata = {
   title: "Frequently Asked Questions (FAQ) | BEYOND HUMANS",
   description:
-    "Find instant answers to frequently asked questions about BEYOND HUMANS capsule drops, free delivery on orders above ₹7,000, Tricity same-day delivery, sizing, and damaged goods exchange guarantee.",
+    "Find instant answers to frequently asked questions about BEYOND HUMANS capsule drops, complimentary delivery on all orders, Tricity same-day delivery, sizing, and damaged goods exchange guarantee.",
   alternates: {
     canonical: "https://beyondhumans.com/faq",
   },
@@ -45,10 +45,10 @@ export default async function FAQPage() {
       },
       {
         "@type": "Question",
-        name: "What are your shipping charges and free delivery threshold?",
+        name: "What are your shipping charges and delivery policy?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "We offer complimentary delivery across India on orders of ₹7,000 and above. For orders under ₹7,000, standard carrier shipping charges apply at checkout. Worldwide shipping is currently being finalized and will launch soon.",
+          text: "We offer 100% complimentary express delivery across India on every garment with zero minimum spend requirement. Worldwide shipping is currently being finalized and will launch soon.",
         },
       },
       {

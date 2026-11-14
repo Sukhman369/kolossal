@@ -268,18 +268,18 @@ export default async function TermsAndConditionsPage() {
                 ARTICLE 05 / LOGISTICS & SHIPPING
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif text-snoov-charcoal font-normal">
-                5. Delivery, Free Shipping Threshold & Worldwide Expansion
+                5. Delivery, Free Shipping & Worldwide Expansion
               </h2>
               <p>
-                Garments are dispatched from our fulfillment hub in Chandigarh (Tricity), India. BEYOND HUMANS provides <strong>complimentary delivery across India on all orders valued at ₹7,000 or above</strong>. For orders below ₹7,000, standard carrier shipping rates apply and are calculated transparently at checkout prior to payment.
+                Garments are dispatched from our fulfillment hub in Chandigarh (Tricity), India. BEYOND HUMANS provides <strong>complimentary delivery across India on all orders</strong> with zero minimum cart threshold.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div className="p-4 border border-snoov-border rounded-base">
                   <span className="text-[10px] font-mono uppercase text-snoov-green font-semibold block mb-1">
-                    DOMESTIC DELIVERY & FREE SHIPPING THRESHOLD
+                    DOMESTIC DELIVERY & 100% FREE SHIPPING
                   </span>
                   <p className="text-xs text-snoov-muted">
-                    Complimentary doorstep delivery on orders of ₹7,000+. For orders under ₹7,000, nominal shipping fees are calculated at checkout based on standard courier rates.
+                    Complimentary doorstep delivery on all orders across India with zero minimum spend.
                   </p>
                 </div>
                 <div className="p-4 border border-snoov-border rounded-base">

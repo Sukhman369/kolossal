@@ -4,7 +4,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 export const metadata: Metadata = {
   title: "Shipping, Duties & Delivery | BEYOND HUMANS",
   description:
-    "Explore BEYOND HUMANS's shipping policy. Free delivery on orders of ₹7,000 and above across India, same-day delivery in Tricity, and worldwide shipping launching soon.",
+    "Explore BEYOND HUMANS's shipping policy. Free delivery on every product across India, same-day delivery in Tricity, and worldwide shipping launching soon.",
   alternates: {
     canonical: "https://beyondhumans.com/shipping",
   },
@@ -38,10 +38,10 @@ export default async function ShippingAndDutiesPage() {
     mainEntity: [
       {
         "@type": "Question",
-        name: "What are BEYOND HUMANS's shipping charges and free delivery threshold?",
+        name: "What are BEYOND HUMANS's shipping charges and free delivery policy?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "We offer complimentary delivery across India on all orders of ₹7,000 and above. For orders below ₹7,000, standard carrier shipping charges apply and are calculated at checkout.",
+          text: "We offer 100% complimentary express delivery across India on every product with zero minimum spend requirement.",
         },
       },
       {
@@ -95,7 +95,7 @@ export default async function ShippingAndDutiesPage() {
               Shipping, Duties & Fulfillment
             </h1>
             <p className="text-sm sm:text-base text-snoov-muted leading-relaxed max-w-2xl font-sans">
-              Carefully packaged at our fulfillment hub, BEYOND HUMANS delivers with precision. Enjoy <strong>Complimentary Delivery on orders over ₹7,000</strong> across India, exclusive <strong>Same-Day VIP Delivery in Tricity</strong>, with worldwide delivery launching soon.
+              Carefully packaged at our fulfillment hub, BEYOND HUMANS delivers with precision. Enjoy <strong>Complimentary Delivery on all orders</strong> across India, exclusive <strong>Same-Day VIP Delivery in Tricity</strong>, with worldwide delivery launching soon.
             </p>
 
             {/* Quick Metrics Bar */}
@@ -110,7 +110,7 @@ export default async function ShippingAndDutiesPage() {
               </div>
               <div>
                 <span className="text-snoov-muted block text-[10px] uppercase">FREE SHIPPING</span>
-                <span className="text-snoov-green font-semibold">Orders ≥ ₹7,000</span>
+                <span className="text-snoov-green font-semibold">All Orders</span>
               </div>
               <div>
                 <span className="text-snoov-muted block text-[10px] uppercase">WORLDWIDE DELIVERY</span>
@@ -157,7 +157,7 @@ export default async function ShippingAndDutiesPage() {
                 </span>
                 <nav className="space-y-2.5 text-xs text-snoov-muted">
                   <a href="#tricity-india" className="block hover:text-snoov-green transition-colors font-medium text-snoov-charcoal">
-                    01. India & Free Shipping (₹7,000+)
+                    01. India & Free Shipping (All Orders)
                   </a>
                   <a href="#global-destinations" className="block hover:text-snoov-green transition-colors">
                     02. Worldwide Shipping (Launching Soon)
@@ -219,7 +219,7 @@ export default async function ShippingAndDutiesPage() {
                   India & Tricity Delivery Network
                 </h2>
                 <p className="mt-2">
-                  India is our home and primary market. We offer <strong>complimentary delivery on all orders of ₹7,000 and above</strong>. For orders below ₹7,000, standard carrier shipping charges apply and are calculated at checkout.
+                  India is our home and primary market. We offer <strong>complimentary express delivery on all orders</strong> across India with zero minimum spend.
                 </p>
               </div>
 
@@ -265,8 +265,8 @@ export default async function ShippingAndDutiesPage() {
                       <span className="text-snoov-muted text-[11px]">Blue Dart Air / Delhivery Express · 24–48 Hours</span>
                     </div>
                     <div className="sm:text-right font-mono">
-                      <span className="text-snoov-green font-semibold block">Free on orders ≥ ₹7,000</span>
-                      <span className="text-snoov-muted text-[10px]">Standard rates apply below ₹7,000</span>
+                      <span className="text-snoov-green font-semibold block">Free on all orders</span>
+                      <span className="text-snoov-muted text-[10px]">Zero minimum cart value</span>
                     </div>
                   </div>
 
@@ -279,8 +279,8 @@ export default async function ShippingAndDutiesPage() {
                       <span className="text-snoov-muted text-[11px]">Express Surface & Air Cargo · 2–4 Business Days</span>
                     </div>
                     <div className="sm:text-right font-mono">
-                      <span className="text-snoov-green font-semibold block">Free on orders ≥ ₹7,000</span>
-                      <span className="text-snoov-muted text-[10px]">Standard rates apply below ₹7,000</span>
+                      <span className="text-snoov-green font-semibold block">Free on all orders</span>
+                      <span className="text-snoov-muted text-[10px]">Zero minimum cart value</span>
                     </div>
                   </div>
 

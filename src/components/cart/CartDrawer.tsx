@@ -11,13 +11,6 @@ export default function CartDrawer() {
 
   if (!isOpen) return null;
 
-  const freeShippingThreshold = cart.subtotal.currencyCode === 'INR' ? 7000 : 250;
-  const progressPercent = Math.min(
-    100,
-    Math.round((cart.subtotal.amount / freeShippingThreshold) * 100)
-  );
-  const remainingForFreeShipping = Math.max(0, freeShippingThreshold - cart.subtotal.amount);
-
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
       {/* Backdrop */}
@@ -44,28 +37,19 @@ export default function CartDrawer() {
             </button>
           </div>
 
-          {/* Free Shipping Progress Indicator */}
-          <div className="px-6 py-4 bg-white/70 border-b border-neutral-200/60">
-            <div className="text-[11px] font-mono tracking-wider text-neutral-600 mb-2">
-              {remainingForFreeShipping > 0 ? (
-                <>
-                  ADD{' '}
-                  <span className="text-[#580D1A] font-bold">
-                    {formatPrice(remainingForFreeShipping, cart.subtotal.currencyCode)}
-                  </span>{' '}
-                  MORE FOR COMPLIMENTARY EXPRESS SHIPPING
-                </>
-              ) : (
-                <span className="text-[#580D1A] font-bold">
-                  ✓ COMPLIMENTARY EXPRESS SHIPPING UNLOCKED
-                </span>
-              )}
+          {/* Free Shipping & Discount Privileges Banner */}
+          <div className="px-5 py-3.5 bg-[#580D1A]/5 border-b border-[#580D1A]/15 space-y-1.5">
+            <div className="flex items-center justify-between text-[11px] font-mono tracking-wider">
+              <span className="text-[#580D1A] font-bold flex items-center gap-1.5">
+                <span>✓</span> COMPLIMENTARY EXPRESS DELIVERY
+              </span>
+              <span className="text-[10px] uppercase text-neutral-500 font-semibold">ALL PRODUCTS</span>
             </div>
-            <div className="w-full h-1.5 bg-neutral-200 rounded-full overflow-hidden">
-              <div
-                className="h-full bg-[#580D1A] transition-all duration-500 ease-out"
-                style={{ width: `${progressPercent}%` }}
-              />
+            <div className="text-[10px] font-mono text-neutral-600 flex items-center justify-between">
+              <span>SPECIAL PROMO:</span>
+              <span className="text-[#580D1A] font-bold tracking-widest bg-[#580D1A]/10 px-2 py-0.5 rounded">
+                ARCHIVE10 (10% OFF)
+              </span>
             </div>
           </div>
 
@@ -163,9 +147,7 @@ export default function CartDrawer() {
                 </div>
                 <div className="flex justify-between text-[11px] text-neutral-500 font-mono">
                   <span>SHIPPING</span>
-                  <span>
-                    {remainingForFreeShipping === 0 ? 'FREE' : 'CALCULATED AT CHECKOUT'}
-                  </span>
+                  <span className="text-[#580D1A] font-semibold">FREE ON ALL ORDERS</span>
                 </div>
               </div>
 

@@ -71,7 +71,7 @@ export default function Navbar() {
         {!isHome && (
           <div className="w-full h-8 sm:h-9 bg-[#580D1A] text-[#FAF9F7] flex items-center justify-center px-4 shadow-sm select-none">
             <p className="text-[9px] sm:text-[10px] md:text-[11px] font-mono tracking-[0.18em] sm:tracking-[0.25em] uppercase font-medium truncate sm:whitespace-normal">
-              COMPLIMENTARY EXPRESS DELIVERY OVER ₹7,000 &bull; DROP 001 ARCHIVES LIVE
+              COMPLIMENTARY SHIPPING ON ALL ORDERS &bull; USE CODE ARCHIVE10 FOR 10% OFF
             </p>
           </div>
         )}

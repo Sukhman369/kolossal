@@ -47,7 +47,7 @@ const FAQ_DATA: FAQItem[] = [
     category: "shipping",
     question: "What are the domestic India shipping timelines and delivery charges?",
     answer:
-      "We offer complimentary express delivery across India on all orders of ₹7,000 and above. For orders below ₹7,000, standard carrier charges apply at checkout. We dispatch via Blue Dart Express and premium couriers: metro deliveries arrive in 2 to 3 business days, while regional deliveries arrive within 3 to 5 business days with full real-time tracking.",
+      "We offer 100% complimentary express delivery across India on every order with zero minimum spend. We dispatch via Blue Dart Express and premium couriers: metro deliveries arrive in 2 to 3 business days, while regional deliveries arrive within 3 to 5 business days with full real-time tracking.",
   },
   {
     id: "international-ddp",

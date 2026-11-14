@@ -24,7 +24,7 @@ const HOME_FAQS: FAQ[] = [
     num: '02',
     question: 'What are the shipping timelines and express coverage?',
     answer:
-      'We offer complimentary domestic express delivery across India on all orders of ₹7,000 and above (standard carrier charges apply for orders below ₹7,000). Orders are dispatched from our in-house fulfillment hub within 24 hours via express courier networks. Delivery to metro cities arrives within 2 to 3 business days; regional pin codes arrive in 3 to 5 business days with live radar tracking.',
+      'We offer 100% complimentary express shipping across India on every garment with zero minimum order value. Orders are dispatched from our in-house fulfillment hub within 24 hours via express courier networks. Delivery to metro cities arrives within 2 to 3 business days; regional pin codes arrive in 3 to 5 business days with live radar tracking.',
   },
   {
     id: 'garment-fit',

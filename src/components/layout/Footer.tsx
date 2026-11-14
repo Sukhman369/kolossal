@@ -41,7 +41,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link href="/shipping" className="hover:text-snoov-green transition-colors">
-                    Shipping & Delivery (Free on orders ≥ ₹7,000)
+                    Shipping & Delivery (Complimentary on all orders)
                   </Link>
                 </li>
                 <li>

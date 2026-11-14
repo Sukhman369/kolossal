@@ -170,14 +170,8 @@ function CheckoutContent() {
     };
   }, [postalCode, country]);
 
-  const freeShippingThreshold = cart.subtotal.currencyCode === 'INR' ? 7000 : 250;
-  const shippingCost =
-    cart.subtotal.amount >= freeShippingThreshold
-      ? 0
-      : cart.subtotal.currencyCode === 'INR'
-      ? 199
-      : 25;
-  const totalAmount = cart.subtotal.amount + shippingCost;
+  const shippingCost = 0; // Complimentary express delivery on all orders
+  const totalAmount = cart.subtotal.amount;
 
   const handleProceedToPayment = async (e: React.FormEvent) => {
     e.preventDefault();
