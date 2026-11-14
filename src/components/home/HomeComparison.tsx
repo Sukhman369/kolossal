@@ -338,7 +338,7 @@ export default function HomeComparison() {
               Zero compromises on raw yarn, weight, or craftsmanship.
             </h3>
             <p className="text-xs text-[#FAF9F7]/80 font-light leading-relaxed">
-              Every piece in Drop 001 is numbered and milled for structured brutalist silhouettes designed to age gracefully over decades.
+              Every piece in the Kolossal Collection is numbered and milled for structured brutalist silhouettes designed to age gracefully over decades.
             </p>
           </div>
 
@@ -346,7 +346,7 @@ export default function HomeComparison() {
             href="/collections"
             className="inline-flex items-center justify-center space-x-2 px-6 py-3 bg-white text-[#580D1A] hover:bg-[#FAF9F7] text-xs font-mono uppercase tracking-[0.2em] font-bold rounded-xl transition-all self-start sm:self-auto flex-shrink-0 shadow-lg group cursor-pointer"
           >
-            <span>Explore Drop 001</span>
+            <span>Explore Kolossal Collection</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
         </div>
