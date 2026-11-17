@@ -139,3 +139,4 @@ export default function BlogCard({ post, variant = 'standard' }: BlogCardProps) 
     </article>
   );
 }
+

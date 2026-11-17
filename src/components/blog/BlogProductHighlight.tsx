@@ -107,3 +107,4 @@ export default function BlogProductHighlight({ productHandles }: BlogProductHigh
     </aside>
   );
 }
+

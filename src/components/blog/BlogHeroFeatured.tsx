@@ -102,3 +102,4 @@ export default function BlogHeroFeatured({ post }: BlogHeroFeaturedProps) {
     </section>
   );
 }
+

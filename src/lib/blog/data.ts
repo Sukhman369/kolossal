@@ -347,3 +347,4 @@ export function getRelatedPosts(currentSlug: string, limit = 2): BlogPost[] {
     })
     .slice(0, limit);
 }
+

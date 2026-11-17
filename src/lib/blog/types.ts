@@ -48,3 +48,4 @@ export interface BlogPost {
     description: string;
   };
 }
+
