@@ -1,0 +1,167 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { getAllPosts, getFeaturedPost, getCategories } from '../../lib/blog';
+import BlogHeroFeatured from '../../components/blog/BlogHeroFeatured';
+import BlogCategoryFilter from '../../components/blog/BlogCategoryFilter';
+import { Sparkles, ArrowRight } from 'lucide-react';
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://beyondhumansshop.com';
+
+export const metadata: Metadata = {
+  title: 'Journal & Architectural Essays | BEYOND HUMANS',
+  description:
+    'Explore the BEYOND HUMANS journal. Essays on 500 GSM textile engineering, brutalist silhouettes, sustainable botanic dyeing, and conscious luxury streetwear.',
+  alternates: {
+    canonical: `${siteUrl}/blog`,
+  },
+  openGraph: {
+    title: 'Journal & Architectural Essays | BEYOND HUMANS',
+    description:
+      'Essays on 500 GSM textile engineering, brutalist silhouettes, sustainable botanic dyeing, and conscious luxury streetwear.',
+    url: `${siteUrl}/blog`,
+    siteName: 'BEYOND HUMANS',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Journal & Architectural Essays | BEYOND HUMANS',
+    description:
+      'Essays on 500 GSM textile engineering, brutalist silhouettes, and conscious luxury streetwear.',
+  },
+};
+
+export default function BlogIndexPage() {
+  const allPosts = getAllPosts();
+  const featuredPost = getFeaturedPost();
+  const regularPosts = allPosts.filter((p) => p.id !== featuredPost.id);
+  const categories = getCategories();
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: siteUrl,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Journal',
+        item: `${siteUrl}/blog`,
+      },
+    ],
+  };
+
+  const collectionSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'BEYOND HUMANS Journal',
+    description:
+      'Essays, textile engineering studies, and design manifestos from the BEYOND HUMANS atelier.',
+    url: `${siteUrl}/blog`,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: allPosts.map((post, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        url: `${siteUrl}/blog/${post.slug}`,
+        name: post.title,
+      })),
+    },
+  };
+
+  return (
+    <div className="bg-snoov-canvas text-snoov-charcoal min-h-screen">
+      {/* JSON-LD Schemas */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+      />
+
+      {/* ── Editorial Header / Masthead ── */}
+      <header className="border-b border-snoov-border pt-36 sm:pt-40 pb-12 sm:pb-16 bg-snoov-canvas">
+        <div className="content-container">
+          {/* Breadcrumbs */}
+          <nav className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-snoov-muted mb-6">
+            <Link href="/" className="hover:text-[#580D1A] transition-colors">
+              Home
+            </Link>
+            <span>/</span>
+            <span className="text-snoov-charcoal font-semibold">Journal</span>
+          </nav>
+
+          <div className="max-w-4xl">
+            <span className="inline-block px-2.5 py-1 text-[10px] font-mono tracking-widest uppercase bg-snoov-sand text-snoov-charcoal rounded-xs border border-snoov-border mb-4">
+              Editorial Archive &bull; Atelier Dispatches
+            </span>
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-light tracking-tight text-snoov-charcoal leading-[1.1] mb-6">
+              The Architectural Journal
+            </h1>
+            <p className="text-sm sm:text-base text-snoov-muted leading-relaxed max-w-2xl font-sans">
+              Essays on structural patternmaking, 500 GSM textile development, conscious luxury, and the culture of slow architectural streetwear. Written from our in-house atelier in Chandigarh.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      {/* ── Main Content Area ── */}
+      <main className="content-container py-12 sm:py-16">
+        {/* Featured Story */}
+        {featuredPost && <BlogHeroFeatured post={featuredPost} />}
+
+        {/* Section Heading for All Essays */}
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#580D1A]" />
+            <h2 className="text-xs font-mono uppercase tracking-[0.2em] font-semibold text-snoov-charcoal">
+              All Essays & Dispatches ({allPosts.length})
+            </h2>
+          </div>
+          <span className="text-[10px] font-mono uppercase tracking-widest text-snoov-muted hidden sm:inline-block">
+            Filter by Category
+          </span>
+        </div>
+
+        {/* Interactive Filterable Grid */}
+        <BlogCategoryFilter initialPosts={regularPosts} categories={categories} />
+
+        {/* ── Brand Manifesto Banner / Editorial Callout ── */}
+        <section className="mt-20 p-8 sm:p-14 bg-snoov-sand border border-snoov-border rounded-sm relative overflow-hidden">
+          <div className="relative z-10 max-w-2xl">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-[#580D1A] font-semibold block mb-3">
+              Drop 01 Production Notice
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-serif font-light text-snoov-charcoal mb-4 leading-snug">
+              Strictly 150 Individually Numbered Garments.
+            </h3>
+            <p className="text-xs sm:text-sm text-snoov-muted font-sans leading-relaxed mb-6">
+              Our inaugural capsule is engineered from custom-milled 500 GSM organic cotton in Industrial Area, Chandigarh. Once our strict allocation reaches capacity, the vault closes.
+            </p>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                href="/coming-soon"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#580D1A] text-[#FAF9F7] text-xs font-mono uppercase tracking-widest rounded-xs hover:bg-[#3a0811] transition-colors"
+              >
+                <span>Reserve Allocation</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                href="/about"
+                className="text-xs font-mono uppercase tracking-widest text-snoov-charcoal hover:text-[#580D1A] transition-colors"
+              >
+                Our Manifesto &rarr;
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}

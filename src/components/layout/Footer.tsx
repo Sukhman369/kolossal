@@ -79,6 +79,11 @@ export default function Footer() {
               </span>
               <ul className="space-y-3 text-snoov-muted">
                 <li>
+                  <Link href="/blog" className="hover:text-snoov-green transition-colors font-medium">
+                    The Journal & Essays
+                  </Link>
+                </li>
+                <li>
                   <Link href="/about" className="hover:text-snoov-green transition-colors">
                     Our Story
                   </Link>

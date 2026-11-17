@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { commerce, MOCK_PRODUCTS } from '../lib/commerce';
+import { getAllPosts } from '../lib/blog';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://beyondhumansshop.com';
 
@@ -37,6 +38,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${BASE_URL}/lookbook`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/blog`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.8,
@@ -148,5 +155,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  return [...staticPages, ...collectionPages, ...productPages];
+  // 4. Dynamic Journal & Blog Posts
+  const blogPosts = getAllPosts();
+  const blogPages: MetadataRoute.Sitemap = blogPosts.map((post) => ({
+    url: `${BASE_URL}/blog/${post.slug}`,
+    lastModified: new Date(post.updatedAt || post.publishedAt),
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }));
+
+  return [...staticPages, ...collectionPages, ...productPages, ...blogPages];
 }

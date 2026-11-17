@@ -159,6 +159,19 @@ export default function Navbar() {
             {/* Desktop Right Nav Links */}
             <nav className="hidden lg:flex items-center space-x-7 xl:space-x-9">
               <Link
+                href="/blog"
+                className={`text-[11px] uppercase tracking-[0.22em] font-medium transition-colors duration-200 relative py-1 ${
+                  isActive('/blog')
+                    ? 'text-[#580D1A] font-semibold'
+                    : 'text-neutral-600 hover:text-[#580D1A]'
+                }`}
+              >
+                Journal
+                {isActive('/blog') && (
+                  <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#580D1A]" />
+                )}
+              </Link>
+              <Link
                 href="/about"
                 className={`text-[11px] uppercase tracking-[0.22em] font-medium transition-colors duration-200 relative py-1 ${
                   isActive('/about')
@@ -258,6 +271,13 @@ export default function Navbar() {
                 02 / EDITORIAL & CULTURE
               </span>
               <div className="flex flex-col space-y-2 text-xs uppercase tracking-[0.18em] font-medium text-neutral-800">
+                <Link
+                  href="/blog"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`hover:text-[#580D1A] transition-colors ${isActive('/blog') ? 'text-[#580D1A] font-semibold' : ''}`}
+                >
+                  The Journal & Essays
+                </Link>
                 <Link
                   href="/lookbook"
                   onClick={() => setMobileMenuOpen(false)}
