@@ -30,9 +30,6 @@ export default function Footer() {
 
             {/* Column 1: Client Care */}
             <div>
-              <span className="text-[11px] font-mono uppercase tracking-widest text-snoov-charcoal font-semibold block mb-4">
-                01 / CLIENT CARE
-              </span>
               <ul className="space-y-3 text-snoov-muted">
                 <li>
                   <Link href="/size-guide" className="hover:text-snoov-green transition-colors">
@@ -74,9 +71,6 @@ export default function Footer() {
 
             {/* Column 2: Brand & Connect */}
             <div>
-              <span className="text-[11px] font-mono uppercase tracking-widest text-snoov-charcoal font-semibold block mb-4">
-                02 / BRAND
-              </span>
               <ul className="space-y-3 text-snoov-muted">
                 <li>
                   <Link href="/blog" className="hover:text-snoov-green transition-colors font-medium">
@@ -141,9 +135,6 @@ export default function Footer() {
 
             {/* Column 3: Legal & Policies */}
             <div>
-              <span className="text-[11px] font-mono uppercase tracking-widest text-snoov-charcoal font-semibold block mb-4">
-                03 / LEGAL & POLICIES
-              </span>
               <ul className="space-y-3 text-snoov-muted">
                 <li>
                   <Link href="/privacy" className="hover:text-snoov-green transition-colors">
