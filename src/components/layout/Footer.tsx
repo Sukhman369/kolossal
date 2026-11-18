@@ -26,7 +26,7 @@ export default function Footer() {
           </div>
 
           {/* Directory Columns (8 Columns) */}
-          <div className="md:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-8 text-xs">
+          <div className="md:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8 text-xs">
 
             {/* Column 1: Client Care */}
             <div>
@@ -69,7 +69,7 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Column 2: Brand & Connect */}
+            {/* Column 2: Brand & Editorial */}
             <div>
               <ul className="space-y-3 text-snoov-muted">
                 <li>
@@ -93,6 +93,20 @@ export default function Footer() {
                     <span>Creator & Affiliate Circle</span>
                   </Link>
                 </li>
+                <li>
+                  <Link href="/contact" className="hover:text-snoov-green transition-colors font-medium">
+                    Customer Support & Help Desk
+                  </Link>
+                </li>
+                <li className="pt-2 text-[11px] font-mono text-snoov-charcoal">
+                  concierge@beyondhumans.com
+                </li>
+              </ul>
+            </div>
+
+            {/* Column 3: Social Media */}
+            <div>
+              <ul className="space-y-3 text-snoov-muted">
                 <li>
                   <a href="https://www.instagram.com/beyondhumans.bh/" target="_blank" rel="noreferrer" className="hover:text-snoov-green transition-colors flex items-center gap-1.5">
                     <span>Instagram (@beyondhumans.bh)</span>
@@ -122,18 +136,10 @@ export default function Footer() {
                     <span className="text-[10px]">↗</span>
                   </a>
                 </li>
-                <li>
-                  <Link href="/contact" className="hover:text-snoov-green transition-colors font-medium">
-                    Customer Support & Help Desk
-                  </Link>
-                </li>
-                <li className="pt-2 text-[11px] font-mono text-snoov-charcoal">
-                  concierge@beyondhumans.com
-                </li>
               </ul>
             </div>
 
-            {/* Column 3: Legal & Policies */}
+            {/* Column 4: Legal & Policies */}
             <div>
               <ul className="space-y-3 text-snoov-muted">
                 <li>
