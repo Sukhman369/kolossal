@@ -116,19 +116,6 @@ export default function BlogIndexPage() {
         {/* Featured Story */}
         {featuredPost && <BlogHeroFeatured post={featuredPost} />}
 
-        {/* Section Heading for All Essays */}
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#580D1A]" />
-            <h2 className="text-xs font-mono uppercase tracking-[0.2em] font-semibold text-snoov-charcoal">
-              All Essays & Dispatches ({allPosts.length})
-            </h2>
-          </div>
-          <span className="text-[10px] font-mono uppercase tracking-widest text-snoov-muted hidden sm:inline-block">
-            Filter by Category
-          </span>
-        </div>
-
         {/* Interactive Filterable Grid */}
         <BlogCategoryFilter initialPosts={regularPosts} categories={categories} />
 
