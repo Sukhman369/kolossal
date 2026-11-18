@@ -109,7 +109,7 @@ export default function Footer() {
               <ul className="space-y-3 text-snoov-muted">
                 <li>
                   <a href="https://www.instagram.com/beyondhumans.bh/" target="_blank" rel="noreferrer" className="hover:text-snoov-green transition-colors flex items-center gap-1.5">
-                    <span>Instagram (@beyondhumans.bh)</span>
+                    <span>Instagram</span>
                     <span className="text-[10px]">↗</span>
                   </a>
                 </li>
@@ -132,7 +132,7 @@ export default function Footer() {
                     rel="noreferrer"
                     className="hover:text-snoov-green transition-colors flex items-center gap-1.5"
                   >
-                    <span>YouTube (@beyondhumansplanet)</span>
+                    <span>YouTube</span>
                     <span className="text-[10px]">↗</span>
                   </a>
                 </li>
