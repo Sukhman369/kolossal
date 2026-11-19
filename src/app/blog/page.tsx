@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getAllPosts, getFeaturedPost, getCategories } from '../../lib/blog';
+import { getAllPosts, getFeaturedPost, getCategories, getLivePosts } from '../../lib/blog';
 import BlogHeroFeatured from '../../components/blog/BlogHeroFeatured';
 import BlogCategoryFilter from '../../components/blog/BlogCategoryFilter';
 import { Sparkles, ArrowRight } from 'lucide-react';
@@ -30,11 +30,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BlogIndexPage() {
-  const allPosts = getAllPosts();
-  const featuredPost = getFeaturedPost();
-  const regularPosts = allPosts.filter((p) => p.id !== featuredPost.id);
-  const categories = getCategories();
+export default async function BlogIndexPage() {
+  const allPosts = await getLivePosts();
+  const featuredPost = allPosts.find((p) => p.featured) || allPosts[0];
+  const regularPosts = allPosts.filter((p) => p.id !== featuredPost?.id);
+  const categories = ['All', ...Array.from(new Set(allPosts.map((p) => p.category)))];
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',

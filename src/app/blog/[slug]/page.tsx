@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getAllPosts, getPostBySlug, getRelatedPosts } from '../../../lib/blog';
+import { getAllPosts, getPostBySlug, getRelatedPosts, getLivePosts, getLivePostBySlug } from '../../../lib/blog';
 import BlogCard from '../../../components/blog/BlogCard';
 import BlogProductHighlight from '../../../components/blog/BlogProductHighlight';
 import BlogShareBar from '../../../components/blog/BlogShareBar';
@@ -14,7 +14,7 @@ interface BlogPostPageProps {
 }
 
 export async function generateStaticParams() {
-  const posts = getAllPosts();
+  const posts = await getLivePosts();
   return posts.map((post) => ({
     slug: post.slug,
   }));
@@ -24,7 +24,7 @@ export async function generateMetadata({
   params,
 }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await getLivePostBySlug(slug);
 
   if (!post) {
     return {
@@ -70,7 +70,7 @@ export async function generateMetadata({
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await getLivePostBySlug(slug);
 
   if (!post) {
     notFound();
