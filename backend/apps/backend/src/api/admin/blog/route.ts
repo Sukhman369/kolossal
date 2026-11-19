@@ -39,3 +39,4 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
 
   res.status(201).json({ post: result })
 }
+

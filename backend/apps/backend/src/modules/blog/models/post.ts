@@ -21,3 +21,4 @@ export const Post = model.define("post", {
 })
 
 export default Post
+

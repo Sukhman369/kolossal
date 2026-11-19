@@ -10,3 +10,4 @@ export const updatePostWorkflow = createWorkflow(
 )
 
 export default updatePostWorkflow
+

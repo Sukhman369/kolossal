@@ -10,3 +10,4 @@ export const deletePostWorkflow = createWorkflow(
 )
 
 export default deletePostWorkflow
+

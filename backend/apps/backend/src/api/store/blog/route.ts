@@ -41,3 +41,4 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
     offset: Number(skip),
   })
 }
+

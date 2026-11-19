@@ -39,3 +39,4 @@ export async function DELETE(req: MedusaRequest, res: MedusaResponse) {
 
   res.json({ id: result.id, deleted: true })
 }
+

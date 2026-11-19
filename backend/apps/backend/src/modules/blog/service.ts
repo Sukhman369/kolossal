@@ -6,3 +6,4 @@ class BlogModuleService extends MedusaService({
 }) {}
 
 export default BlogModuleService
+

@@ -18,3 +18,4 @@ export const deletePostStep = createStep(
     await blogService.createPosts(previous)
   }
 )
+
