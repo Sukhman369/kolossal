@@ -2,11 +2,20 @@ import { Metadata } from "next"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 export const metadata: Metadata = {
-  title: "Privacy & Data Protection | BEYOND HUMANS",
+  title: {
+    absolute: "Privacy Policy & Data Protection | BEYOND HUMANS",
+  },
   description:
-    "Learn how BEYOND HUMANS protects your personal data, respects GDPR/CCPA rights, and maintains client privacy across our e-commerce platform and client services.",
+    "Learn how BEYOND HUMANS manages personal information collected through its website, including customer details, order information and data used to improve your shopping experience.",
   alternates: {
-    canonical: "https://beyondhumans.com/privacy",
+    canonical: "https://beyondhumansshop.com/privacy",
+  },
+  openGraph: {
+    title: "Privacy Policy & Data Protection | BEYOND HUMANS",
+    description:
+      "Learn how BEYOND HUMANS manages personal information collected through its website, including customer details, order information and data used to improve your shopping experience.",
+    url: "https://beyondhumansshop.com/privacy",
+    type: "website",
   },
 }
 

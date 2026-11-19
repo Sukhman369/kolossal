@@ -3,11 +3,20 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import ContactView from "@modules/contact/components/contact-view"
 
 export const metadata: Metadata = {
-  title: "Customer Support & Direct Inquiries | BEYOND HUMANS",
+  title: {
+    absolute: "Contact Us @ BEYOND HUMANS",
+  },
   description:
-    "Direct contact with the BEYOND HUMANS team. Instant VIP WhatsApp hotline, Tricity same-day support, press loans, and creator collaboration requests.",
+    "Get in touch with BEYOND HUMANS for order inquiries, product information, customer support and brand-related questions. Connect with our team directly.",
   alternates: {
-    canonical: "https://beyondhumans.com/contact",
+    canonical: "https://beyondhumansshop.com/contact",
+  },
+  openGraph: {
+    title: "Contact Us @ BEYOND HUMANS",
+    description:
+      "Get in touch with BEYOND HUMANS for order inquiries, product information, customer support and brand-related questions. Connect with our team directly.",
+    url: "https://beyondhumansshop.com/contact",
+    type: "website",
   },
 }
 

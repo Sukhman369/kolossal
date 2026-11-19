@@ -2,11 +2,20 @@ import { Metadata } from "next"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 export const metadata: Metadata = {
-  title: "Sustainability, Organic Fibers & Traceability | BEYOND HUMANS",
+  title: {
+    absolute: "Sustainable Fashion | BEYOND HUMANS",
+  },
   description:
-    "Explore BEYOND HUMANS's verified sustainable standards. GOTS certified organic cotton, European Flax®, closed-loop non-toxic dyeing, and supply chain traceability.",
+    "Learn how BEYOND HUMANS approaches conscious streetwear through material selection, thoughtful clothing design and focus on quality over disposable fashion.",
   alternates: {
-    canonical: "https://beyondhumans.com/sustainability",
+    canonical: "https://beyondhumansshop.com/sustainability",
+  },
+  openGraph: {
+    title: "Sustainable Fashion | BEYOND HUMANS",
+    description:
+      "Learn how BEYOND HUMANS approaches conscious streetwear through material selection, thoughtful clothing design and focus on quality over disposable fashion.",
+    url: "https://beyondhumansshop.com/sustainability",
+    type: "website",
   },
 }
 

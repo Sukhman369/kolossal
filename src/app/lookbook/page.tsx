@@ -2,11 +2,20 @@ import { Metadata } from "next"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 export const metadata: Metadata = {
-  title: "Lookbook & Editorial Archive | BEYOND HUMANS",
+  title: {
+    absolute: "BEYOND HUMANS | Editorials & Visual Stories",
+  },
   description:
-    "Explore BEYOND HUMANS's seasonal lookbooks, campaign editorials, architectural streetwear silhouettes, and high-contrast GenZ streetwear archives.",
+    "Discover the creative direction of BEYOND HUMANS through fashion campaigns, seasonal lookbooks and high-contrast imagery that challenges conventional streetwear aesthetics.",
   alternates: {
-    canonical: "https://beyondhumans.com/lookbook",
+    canonical: "https://beyondhumansshop.com/lookbook",
+  },
+  openGraph: {
+    title: "BEYOND HUMANS | Editorials & Visual Stories",
+    description:
+      "Discover the creative direction of BEYOND HUMANS through fashion campaigns, seasonal lookbooks and high-contrast imagery that challenges conventional streetwear aesthetics.",
+    url: "https://beyondhumansshop.com/lookbook",
+    type: "website",
   },
 }
 

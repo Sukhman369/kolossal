@@ -2,11 +2,20 @@ import { Metadata } from "next"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 export const metadata: Metadata = {
-  title: "Accessibility Statement & Inclusivity | BEYOND HUMANS",
+  title: {
+    absolute: "Digital Accessibility & Inclusivity | BEYOND HUMANS",
+  },
   description:
-    "Learn about BEYOND HUMANS's commitment to digital accessibility, WCAG 2.1 Level AA compliance, screen reader support, and assistive customer support services.",
+    "BEYOND HUMANS is committed to making premium streetwear accessible through an inclusive digital shopping experience designed to support diverse customer needs.",
   alternates: {
-    canonical: "https://beyondhumans.com/accessibility",
+    canonical: "https://beyondhumansshop.com/accessibility",
+  },
+  openGraph: {
+    title: "Digital Accessibility & Inclusivity | BEYOND HUMANS",
+    description:
+      "BEYOND HUMANS is committed to making premium streetwear accessible through an inclusive digital shopping experience designed to support diverse customer needs.",
+    url: "https://beyondhumansshop.com/accessibility",
+    type: "website",
   },
 }
 

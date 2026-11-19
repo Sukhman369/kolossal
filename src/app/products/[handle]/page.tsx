@@ -9,10 +9,34 @@ interface ProductPageProps {
   params: Promise<{ handle: string }>;
 }
 
+const PRODUCT_META: Record<string, { metaTitle: string; metaDescription: string }> = {
+  shorts: {
+    metaTitle: "Men's Relaxed Fit Cotton Shorts | BEYOND HUMANS",
+    metaDescription:
+      'Discover premium cotton shorts by BEYOND HUMANS, combining relaxed silhouettes, everyday comfort and distinctive streetwear aesthetics for modern urban styling.',
+  },
+  sweatpants: {
+    metaTitle: "Men's Sweatpants | BEYOND HUMANS",
+    metaDescription:
+      "Shop men's cotton sweatpants with relaxed fits and contemporary urban styling. Discover premium everyday streetwear essentials by BEYOND HUMANS.",
+  },
+  sweatshirt: {
+    metaTitle: 'Premium Cotton Sweatshirts | BEYOND HUMANS',
+    metaDescription:
+      'Discover premium cotton sweatshirts by BEYOND HUMANS, combining relaxed silhouettes, everyday comfort and distinctive streetwear aesthetics for modern urban styling.',
+  },
+  't-shirt': {
+    metaTitle: "Men's Cotton Casual T-Shirts | BEYOND HUMANS",
+    metaDescription:
+      "Shop men's cotton T-shirts featuring comfortable fits and contemporary streetwear styling. Discover premium everyday essentials by BEYOND HUMANS.",
+  },
+};
+
 export async function generateMetadata({
   params,
 }: ProductPageProps): Promise<Metadata> {
   const { handle } = await params;
+  const cleanHandle = handle.toLowerCase();
   const product = await commerce.getProductByHandle(handle);
 
   if (!product) {
@@ -21,26 +45,31 @@ export async function generateMetadata({
     };
   }
 
+  const metaOverride = PRODUCT_META[cleanHandle];
+  const pageTitle = metaOverride?.metaTitle || `${product.title} | BEYOND HUMANS`;
+  const pageDescription = metaOverride?.metaDescription || product.description;
   const productUrl = `${siteUrl}/products/${product.handle}`;
   const imageUrl = product.images[0]?.url;
 
   return {
-    title: `${product.title} | BEYOND HUMANS`,
-    description: product.description,
+    title: {
+      absolute: pageTitle,
+    },
+    description: pageDescription,
     alternates: {
       canonical: productUrl,
     },
     openGraph: {
-      title: `${product.title} | BEYOND HUMANS`,
-      description: product.description,
+      title: pageTitle,
+      description: pageDescription,
       url: productUrl,
       images: imageUrl ? [{ url: imageUrl }] : [],
       type: 'website',
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${product.title} | BEYOND HUMANS`,
-      description: product.description,
+      title: pageTitle,
+      description: pageDescription,
       images: imageUrl ? [imageUrl] : [],
     },
   };

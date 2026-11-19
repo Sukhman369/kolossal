@@ -3,11 +3,20 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import SizeGuideMatrix from "@modules/size-guide/components/size-guide-matrix"
 
 export const metadata: Metadata = {
-  title: "Size Guide & Fit Matrix | BEYOND HUMANS",
+  title: {
+    absolute: "Size Guide & Clothing Size Chart | BEYOND HUMANS",
+  },
   description:
-    "Explore BEYOND HUMANS's international size matrix (US, UK, EU, JP). Detailed garment measurements in CM and Inches for heavyweight t-shirts, hoodies, and overshirts.",
+    "Find your perfect fit with the BEYOND HUMANS size guide. Explore clothing size charts and garment measurements for  T-shirts, hoodies and shirts in CM and inches.",
   alternates: {
-    canonical: "https://beyondhumans.com/size-guide",
+    canonical: "https://beyondhumansshop.com/size-guide",
+  },
+  openGraph: {
+    title: "Size Guide & Clothing Size Chart | BEYOND HUMANS",
+    description:
+      "Find your perfect fit with the BEYOND HUMANS size guide. Explore clothing size charts and garment measurements for  T-shirts, hoodies and shirts in CM and inches.",
+    url: "https://beyondhumansshop.com/size-guide",
+    type: "website",
   },
 }
 

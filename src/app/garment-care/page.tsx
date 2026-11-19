@@ -2,11 +2,20 @@ import { Metadata } from "next"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 export const metadata: Metadata = {
-  title: "Garment Care & Fabric Longevity Guide | BEYOND HUMANS",
+  title: {
+    absolute: "Fabric Care & Washing Guide | BEYOND HUMANS",
+  },
   description:
-    "Master the care of BEYOND HUMANS garments. Complete washing protocols, flat-drying methods, textile preservation, and complimentary repair guidelines.",
+    "Learn how to care for BEYOND HUMANS clothing with practical washing, drying and storage tips. Follow our garment care guide to maintain fabric quality, fit and longevity.",
   alternates: {
-    canonical: "https://beyondhumans.com/garment-care",
+    canonical: "https://beyondhumansshop.com/garment-care",
+  },
+  openGraph: {
+    title: "Fabric Care & Washing Guide | BEYOND HUMANS",
+    description:
+      "Learn how to care for BEYOND HUMANS clothing with practical washing, drying and storage tips. Follow our garment care guide to maintain fabric quality, fit and longevity.",
+    url: "https://beyondhumansshop.com/garment-care",
+    type: "website",
   },
 }
 

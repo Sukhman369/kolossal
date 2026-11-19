@@ -2,11 +2,20 @@ import { Metadata } from "next"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 export const metadata: Metadata = {
-  title: "Our Story — Architectural Craft & GenZ Collective | BEYOND HUMANS",
+  title: {
+    absolute: "Our Story | BEYOND HUMANS",
+  },
   description:
-    "Discover the origins of BEYOND HUMANS. Architectural silhouettes, custom heavyweight organic cotton, and a conscious luxury streetwear community for the next generation.",
+    "Explore the story and vision of BEYOND HUMANS, an independent clothing brand bringing together premium streetwear, bold silhouettes and a distinct approach to modern fashion.",
   alternates: {
-    canonical: "https://beyondhumans.com/about",
+    canonical: "https://beyondhumansshop.com/about",
+  },
+  openGraph: {
+    title: "Our Story | BEYOND HUMANS",
+    description:
+      "Explore the story and vision of BEYOND HUMANS, an independent clothing brand bringing together premium streetwear, bold silhouettes and a distinct approach to modern fashion.",
+    url: "https://beyondhumansshop.com/about",
+    type: "website",
   },
 }
 

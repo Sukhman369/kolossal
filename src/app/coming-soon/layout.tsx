@@ -3,16 +3,18 @@ import type { Metadata } from 'next';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://beyondhumansshop.com';
 
 export const metadata: Metadata = {
-  title: 'Pre-Order Allocation & Drop 01 | BEYOND HUMANS',
+  title: {
+    absolute: 'Coming Soon | BEYOND HUMANS',
+  },
   description:
-    'Custom-milled heavyweight organic cotton in architectural proportions. Strictly 150 individually numbered garments handcrafted in our in-house workshop. Reserve priority allocation.',
+    'Beyond conventional fashion, BEYOND HUMANS brings a new identity to contemporary clothing through architectural design, expressive proportions and a philosophy of individuality.',
   alternates: {
     canonical: `${siteUrl}/coming-soon`,
   },
   openGraph: {
-    title: 'Pre-Order Allocation & Drop 01 | BEYOND HUMANS',
+    title: 'Coming Soon | BEYOND HUMANS',
     description:
-      'Custom-milled heavyweight organic cotton in architectural proportions. Strictly 150 individually numbered garments handcrafted in our in-house workshop.',
+      'Beyond conventional fashion, BEYOND HUMANS brings a new identity to contemporary clothing through architectural design, expressive proportions and a philosophy of individuality.',
     url: `${siteUrl}/coming-soon`,
     siteName: 'BEYOND HUMANS',
     locale: 'en_IN',
@@ -20,9 +22,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Pre-Order Allocation & Drop 01 | BEYOND HUMANS',
+    title: 'Coming Soon | BEYOND HUMANS',
     description:
-      'Custom-milled heavyweight organic cotton in architectural proportions. Strictly 150 individually numbered garments.',
+      'Beyond conventional fashion, BEYOND HUMANS brings a new identity to contemporary clothing through architectural design, expressive proportions and a philosophy of individuality.',
   },
 };
 

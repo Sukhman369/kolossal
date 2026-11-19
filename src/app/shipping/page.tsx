@@ -2,11 +2,20 @@ import { Metadata } from "next"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 export const metadata: Metadata = {
-  title: "Shipping, Duties & Delivery | BEYOND HUMANS",
+  title: {
+    absolute: "BEYOND HUMANS | Shipping Policy",
+  },
   description:
-    "Explore BEYOND HUMANS's shipping policy. Free delivery on every product across India, same-day delivery in Tricity, and worldwide shipping launching soon.",
+    "Shop BEYOND HUMANS with convenient delivery across India. Learn about shipping charges, free shipping on every order, and estimated delivery timelines.",
   alternates: {
-    canonical: "https://beyondhumans.com/shipping",
+    canonical: "https://beyondhumansshop.com/shipping",
+  },
+  openGraph: {
+    title: "BEYOND HUMANS | Shipping Policy",
+    description:
+      "Shop BEYOND HUMANS with convenient delivery across India. Learn about shipping charges, free shipping on every order, and estimated delivery timelines.",
+    url: "https://beyondhumansshop.com/shipping",
+    type: "website",
   },
 }
 

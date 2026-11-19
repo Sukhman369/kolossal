@@ -2,11 +2,20 @@ import { Metadata } from "next"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions of Sale & Service | BEYOND HUMANS",
+  title: {
+    absolute: "Terms & Conditions | BEYOND HUMANS",
+  },
   description:
-    "Review the terms and conditions governing purchases, delivery, damaged item exchanges, intellectual property, and client care at BEYOND HUMANS.",
+    "Read the BEYOND HUMANS terms and conditions to understand the rules for using our website, placing orders, making purchases and accessing our online store.",
   alternates: {
-    canonical: "https://beyondhumans.com/terms-and-conditions",
+    canonical: "https://beyondhumansshop.com/terms-and-conditions",
+  },
+  openGraph: {
+    title: "Terms & Conditions | BEYOND HUMANS",
+    description:
+      "Read the BEYOND HUMANS terms and conditions to understand the rules for using our website, placing orders, making purchases and accessing our online store.",
+    url: "https://beyondhumansshop.com/terms-and-conditions",
+    type: "website",
   },
 }
 

@@ -3,11 +3,20 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import FAQAccordion from "@modules/faq/components/faq-accordion"
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions (FAQ) | BEYOND HUMANS",
+  title: {
+    absolute: "FAQs | Shipping, Returns & Orders | BEYOND HUMANS",
+  },
   description:
-    "Find instant answers to frequently asked questions about BEYOND HUMANS capsule drops, complimentary delivery on all orders, Tricity same-day delivery, sizing, and damaged goods exchange guarantee.",
+    "Shopping at BEYOND HUMANS? Explore answers about placing orders, payment methods, delivery, order tracking, returns and exchanges for a smoother shopping experience.",
   alternates: {
-    canonical: "https://beyondhumans.com/faq",
+    canonical: "https://beyondhumansshop.com/faq",
+  },
+  openGraph: {
+    title: "FAQs | Shipping, Returns & Orders | BEYOND HUMANS",
+    description:
+      "Shopping at BEYOND HUMANS? Explore answers about placing orders, payment methods, delivery, order tracking, returns and exchanges for a smoother shopping experience.",
+    url: "https://beyondhumansshop.com/faq",
+    type: "website",
   },
 }
 

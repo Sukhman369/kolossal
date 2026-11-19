@@ -2,11 +2,20 @@ import { Metadata } from "next"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 export const metadata: Metadata = {
-  title: "Size Exchange & Replacement Policy | BEYOND HUMANS",
+  title: {
+    absolute: "Return & Exchange Policy | BEYOND HUMANS",
+  },
   description:
-    "BEYOND HUMANS 7-Day Complimentary Size Exchange Policy. Swap sizes hassle-free with free doorstep pickup across India, or exchange transit-damaged garments.",
+    "Read the BEYOND HUMANS return and exchange policy. Find information about eligible exchanges, product replacements and assistance for damaged or defective clothing.",
   alternates: {
-    canonical: "https://beyondhumans.com/returns",
+    canonical: "https://beyondhumansshop.com/returns",
+  },
+  openGraph: {
+    title: "Return & Exchange Policy | BEYOND HUMANS",
+    description:
+      "Read the BEYOND HUMANS return and exchange policy. Find information about eligible exchanges, product replacements and assistance for damaged or defective clothing.",
+    url: "https://beyondhumansshop.com/returns",
+    type: "website",
   },
 }
 

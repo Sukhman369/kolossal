@@ -2,11 +2,20 @@ import { Metadata } from "next"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 export const metadata: Metadata = {
-  title: "Cookie Policy & Tracking Consent | BEYOND HUMANS",
+  title: {
+    absolute: "Cookie Policy | BEYOND HUMANS – Premium Streetwear",
+  },
   description:
-    "Review BEYOND HUMANS's cookie policy. Learn how we handle essential session cookies, privacy-preserving performance telemetry, and browser consent controls.",
+    "Learn how BEYOND HUMANS uses cookies to improve website performance, personalize your shopping experience and support our luxury urban streetwear platform.",
   alternates: {
-    canonical: "https://beyondhumans.com/cookie-policy",
+    canonical: "https://beyondhumansshop.com/cookie-policy",
+  },
+  openGraph: {
+    title: "Cookie Policy | BEYOND HUMANS – Premium Streetwear",
+    description:
+      "Learn how BEYOND HUMANS uses cookies to improve website performance, personalize your shopping experience and support our luxury urban streetwear platform.",
+    url: "https://beyondhumansshop.com/cookie-policy",
+    type: "website",
   },
 }
 

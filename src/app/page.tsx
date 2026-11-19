@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import HeroBrandBanner from '../components/hero/HeroBrandBanner';
 import FeaturedDrop from '../components/products/FeaturedDrop';
 import HomeDropStatus from '../components/home/HomeDropStatus';
@@ -8,6 +9,24 @@ import HomeReviews from '../components/home/HomeReviews';
 import HomeFAQ from '../components/home/HomeFAQ';
 import HomeStory from '../components/home/HomeStory';
 import { commerce } from '../lib/commerce';
+
+export const metadata: Metadata = {
+  title: {
+    absolute: 'BEYOND HUMANS | Beyond Ordinary Beyond Limits',
+  },
+  description:
+    'BEYOND HUMANS, an independent & home grown streetwear label creating heavyweight garments beyond conventional fashion. Explore a new perspective on modern clothing.',
+  alternates: {
+    canonical: 'https://beyondhumansshop.com/',
+  },
+  openGraph: {
+    title: 'BEYOND HUMANS | Beyond Ordinary Beyond Limits',
+    description:
+      'BEYOND HUMANS, an independent & home grown streetwear label creating heavyweight garments beyond conventional fashion. Explore a new perspective on modern clothing.',
+    url: 'https://beyondhumansshop.com/',
+    type: 'website',
+  },
+};
 
 export default async function HomePage() {
   const products = await commerce.getProducts({ limit: 12 });

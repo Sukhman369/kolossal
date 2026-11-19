@@ -8,21 +8,26 @@ import CollectionsProductGrid from '../../components/products/CollectionsProduct
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://beyondhumansshop.com';
 
 export const metadata: Metadata = {
-  title: 'Collections | BEYOND HUMANS',
-  description: 'Explore all architectural apparel collections by Beyond Humans. Double-faced French terry hoodies, technical outerwear, relaxed trousers, and sterling silver jewelry.',
+  title: {
+    absolute: 'BEYOND HUMANS | Collections',
+  },
+  description:
+    'Discover the world of BEYOND HUMANS through architectural apparel, customized silhouettes and premium materials. Explore hoodies, outerwear, trousers and accessories.',
   alternates: {
     canonical: `${siteUrl}/collections`,
   },
   openGraph: {
-    title: 'Collections | BEYOND HUMANS',
-    description: 'Explore all architectural apparel collections by Beyond Humans. Double-faced French terry hoodies, technical outerwear, relaxed trousers, and sterling silver jewelry.',
+    title: 'BEYOND HUMANS | Collections',
+    description:
+      'Discover the world of BEYOND HUMANS through architectural apparel, customized silhouettes and premium materials. Explore hoodies, outerwear, trousers and accessories.',
     url: `${siteUrl}/collections`,
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Collections | BEYOND HUMANS',
-    description: 'Explore all architectural apparel collections by Beyond Humans.',
+    title: 'BEYOND HUMANS | Collections',
+    description:
+      'Discover the world of BEYOND HUMANS through architectural apparel, customized silhouettes and premium materials.',
   },
 };
 

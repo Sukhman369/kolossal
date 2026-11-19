@@ -67,39 +67,72 @@ function resolveCollectionInfo(handle: string, allProducts: Product[]) {
   return null;
 }
 
+const COLLECTION_META: Record<string, { metaTitle: string; metaDescription: string }> = {
+  all: {
+    metaTitle: 'All Collections | BEYOND HUMANS',
+    metaDescription:
+      'Shop the BEYOND HUMANS collection of t-shirts, hoodies, shirts, trousers and contemporary streetwear.',
+  },
+  hoodies: {
+    metaTitle: 'Organic Cotton Hoodies | BEYOND HUMANS',
+    metaDescription:
+      'Shop heavyweight organic cotton hoodies with boxy & oversized fits and premium fabrics. Discover BEYOND HUMANS streetwear.',
+  },
+  outerwear: {
+    metaTitle: 'Waterproof Jackets & Insulated Outerwear | BEYOND HUMANS',
+    metaDescription:
+      'Shop technical outerwear featuring Japanese waterproof ripstop and 90/10 goose down insulation. Discover premium cold-weather streetwear by BEYOND HUMANS.',
+  },
+  tees: {
+    metaTitle: 'T-Shirts | BEYOND HUMANS',
+    metaDescription:
+      'Explore luxury streetwear tees with sculpted silhouettes, reinforced boxy drapes and premium construction. Redefine everyday style with BEYOND HUMANS.',
+  },
+  pants: {
+    metaTitle: 'Pants & Trousers | BEYOND HUMANS',
+    metaDescription:
+      'Explore premium cargo and baggy pants by BEYOND HUMANS, featuring double-pleated waistbands, 3D articulated detailing and adjustable conversion cuffs.',
+  },
+  accessories: {
+    metaTitle: 'Premium Accessories & Jewelry | BEYOND HUMANS',
+    metaDescription:
+      'Explore premium accessories by BEYOND HUMANS, featuring industrial curb chains and oxidized monogram signet rings with distinctive urban styling.',
+  },
+};
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://beyondhumansshop.com';
 
 export async function generateMetadata({
   params,
 }: CollectionPageProps): Promise<Metadata> {
   const { handle } = await params;
+  const cleanHandle = handle.toLowerCase();
   const allProducts = await commerce.getProducts({ limit: 100 });
-  const info = resolveCollectionInfo(handle, allProducts);
+  const info = resolveCollectionInfo(cleanHandle, allProducts);
+  const metaOverride = COLLECTION_META[cleanHandle];
 
-  if (!info) {
-    return {
-      title: 'Collection | BEYOND HUMANS',
-    };
-  }
-
-  const collectionUrl = `${siteUrl}/collections/${handle}`;
+  const collectionUrl = `${siteUrl}/collections/${cleanHandle}`;
+  const pageTitle = metaOverride?.metaTitle || (info ? `${info.title} | BEYOND HUMANS` : 'Collection | BEYOND HUMANS');
+  const pageDescription = metaOverride?.metaDescription || info?.description || 'Curated architectural streetwear by BEYOND HUMANS.';
 
   return {
-    title: `${info.title} | BEYOND HUMANS`,
-    description: info.description,
+    title: {
+      absolute: pageTitle,
+    },
+    description: pageDescription,
     alternates: {
       canonical: collectionUrl,
     },
     openGraph: {
-      title: `${info.title} | BEYOND HUMANS`,
-      description: info.description,
+      title: pageTitle,
+      description: pageDescription,
       url: collectionUrl,
       type: 'website',
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${info.title} | BEYOND HUMANS`,
-      description: info.description,
+      title: pageTitle,
+      description: pageDescription,
     },
   };
 }
