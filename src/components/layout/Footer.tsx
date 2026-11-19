@@ -74,7 +74,7 @@ export default function Footer() {
               <ul className="space-y-3 text-snoov-muted">
                 <li>
                   <Link href="/blog" className="hover:text-snoov-green transition-colors font-medium">
-                    The Journal & Essays
+                    Blogs
                   </Link>
                 </li>
                 <li>

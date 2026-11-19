@@ -166,7 +166,7 @@ export default function Navbar() {
                     : 'text-neutral-600 hover:text-[#580D1A]'
                 }`}
               >
-                Journal
+                Blogs
                 {isActive('/blog') && (
                   <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#580D1A]" />
                 )}
@@ -276,7 +276,7 @@ export default function Navbar() {
                   onClick={() => setMobileMenuOpen(false)}
                   className={`hover:text-[#580D1A] transition-colors ${isActive('/blog') ? 'text-[#580D1A] font-semibold' : ''}`}
                 >
-                  The Journal & Essays
+                  Blogs
                 </Link>
                 <Link
                   href="/lookbook"

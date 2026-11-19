@@ -61,7 +61,7 @@ export default function BlogCategoryFilter({
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-snoov-muted pointer-events-none" />
           <input
             type="text"
-            placeholder="Search journal essays..."
+            placeholder="Search blogs..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-8 pr-3 py-1.5 text-xs font-sans bg-snoov-sand border border-snoov-border rounded-xs focus:outline-hidden focus:border-snoov-charcoal text-snoov-charcoal placeholder:text-snoov-muted/70 transition-colors"
@@ -88,7 +88,7 @@ export default function BlogCategoryFilter({
       ) : (
         <div className="text-center py-20 border border-dashed border-snoov-border rounded-sm bg-snoov-sand/40">
           <p className="text-sm font-serif text-snoov-charcoal mb-2">
-            No journal entries found
+            No blogs found
           </p>
           <p className="text-xs text-snoov-muted font-sans max-w-sm mx-auto mb-6">
             There are no articles matching your filter &quot;{searchQuery || selectedCategory}&quot;. Try broadening your keywords.

@@ -121,7 +121,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'Journal',
+        name: 'Blogs',
         item: `${siteUrl}/blog`,
       },
       {
@@ -148,14 +148,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       {/* ── Article Header / Masthead ── */}
       <header className="border-b border-snoov-border pt-36 sm:pt-40 pb-12 sm:pb-16 bg-snoov-canvas">
         <div className="editorial-container">
-          {/* Back to Journal Link */}
+          {/* Back to Blogs Link */}
           <div className="mb-6 flex items-center justify-between">
             <Link
               href="/blog"
               className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-snoov-muted hover:text-[#580D1A] transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Journal</span>
+              <span>Back to Blogs</span>
             </Link>
 
             <span className="text-[10px] font-mono uppercase tracking-widest text-snoov-muted">
@@ -355,14 +355,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
         </div>
 
-        {/* Back to top / back to journal */}
+        {/* Back to top / back to blogs */}
         <div className="mt-12 flex items-center justify-between pt-6 border-t border-snoov-border text-xs font-mono">
           <Link
             href="/blog"
             className="inline-flex items-center gap-1.5 text-snoov-charcoal hover:text-[#580D1A] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Return to Journal</span>
+            <span>Return to Blogs</span>
           </Link>
           <BlogShareBar title={post.title} />
         </div>

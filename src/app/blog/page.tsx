@@ -8,14 +8,14 @@ import { Sparkles, ArrowRight } from 'lucide-react';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://beyondhumansshop.com';
 
 export const metadata: Metadata = {
-  title: 'Journal & Architectural Essays | BEYOND HUMANS',
+  title: 'Blogs | BEYOND HUMANS',
   description:
-    'Explore the BEYOND HUMANS journal. Essays on 500 GSM textile engineering, brutalist silhouettes, sustainable botanic dyeing, and conscious luxury streetwear.',
+    'Explore the BEYOND HUMANS blog. Essays on 500 GSM textile engineering, brutalist silhouettes, sustainable botanic dyeing, and conscious luxury streetwear.',
   alternates: {
     canonical: `${siteUrl}/blog`,
   },
   openGraph: {
-    title: 'Journal & Architectural Essays | BEYOND HUMANS',
+    title: 'Blogs | BEYOND HUMANS',
     description:
       'Essays on 500 GSM textile engineering, brutalist silhouettes, sustainable botanic dyeing, and conscious luxury streetwear.',
     url: `${siteUrl}/blog`,
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Journal & Architectural Essays | BEYOND HUMANS',
+    title: 'Blogs | BEYOND HUMANS',
     description:
       'Essays on 500 GSM textile engineering, brutalist silhouettes, and conscious luxury streetwear.',
   },
@@ -49,7 +49,7 @@ export default function BlogIndexPage() {
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'Journal',
+        name: 'Blogs',
         item: `${siteUrl}/blog`,
       },
     ],
@@ -58,7 +58,7 @@ export default function BlogIndexPage() {
   const collectionSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'BEYOND HUMANS Journal',
+    name: 'BEYOND HUMANS Blog',
     description:
       'Essays, textile engineering studies, and design manifestos from the BEYOND HUMANS atelier.',
     url: `${siteUrl}/blog`,
@@ -94,7 +94,7 @@ export default function BlogIndexPage() {
               Home
             </Link>
             <span>/</span>
-            <span className="text-snoov-charcoal font-semibold">Journal</span>
+            <span className="text-snoov-charcoal font-semibold">Blogs</span>
           </nav>
 
           <div className="max-w-4xl">
@@ -102,7 +102,7 @@ export default function BlogIndexPage() {
               Editorial Archive &bull; Atelier Dispatches
             </span>
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-light tracking-tight text-snoov-charcoal leading-[1.1] mb-6">
-              The Architectural Journal
+              The Beyond Humans Blog
             </h1>
             <p className="text-sm sm:text-base text-snoov-muted leading-relaxed max-w-2xl font-sans">
               Essays on structural patternmaking, 500 GSM textile development, conscious luxury, and the culture of slow architectural streetwear. Written from our in-house atelier in Chandigarh.
