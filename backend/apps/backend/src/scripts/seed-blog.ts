@@ -1,5 +1,6 @@
 import { BLOG_MODULE } from "../modules/blog"
 import BlogModuleService from "../modules/blog/service"
+import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import type { ExecArgs } from "@medusajs/framework/types"
 
 const SEED_POSTS = [
@@ -277,7 +278,7 @@ const SEED_POSTS = [
 ]
 
 export default async function seedBlog({ container }: ExecArgs) {
-  const logger = container.resolve("logger")
+  const logger = container.resolve(ContainerRegistrationKeys.LOGGER)
   const blogModuleService: BlogModuleService = container.resolve(BLOG_MODULE)
 
   logger.info("Starting blog posts seed...")
@@ -288,9 +289,10 @@ export default async function seedBlog({ container }: ExecArgs) {
       const [existing] = await blogModuleService.listPosts({ slug: postData.slug })
       if (existing) {
         logger.info(`Post "${postData.title}" (${postData.slug}) already exists. Updating...`)
+        const { id, ...updateData } = postData
         await blogModuleService.updatePosts({
           id: existing.id,
-          ...postData,
+          ...updateData,
         })
       } else {
         logger.info(`Creating post "${postData.title}" (${postData.slug})...`)
