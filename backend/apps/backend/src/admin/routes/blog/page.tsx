@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react"
+import { useState, useMemo, useRef } from "react"
 import { defineRouteConfig } from "@medusajs/admin-sdk"
 import {
   Container,
@@ -27,6 +27,7 @@ import {
   ArrowUpRightOnBox,
   Check,
   Eye,
+  CloudArrowUp,
 } from "@medusajs/icons"
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 import { sdk } from "../../lib/client"
@@ -94,6 +95,58 @@ const BlogAdminPage = () => {
   const [formLeadParagraph, setFormLeadParagraph] = useState("")
   const [formBodyText, setFormBodyText] = useState("")
   const [formTags, setFormTags] = useState("")
+  const [isUploadingImage, setIsUploadingImage] = useState(false)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    setIsUploadingImage(true)
+    try {
+      const formData = new FormData()
+      formData.append("files", file)
+
+      const response = await fetch("/admin/uploads", {
+        method: "POST",
+        body: formData,
+        credentials: "include",
+      })
+
+      if (response.ok) {
+        const data = await response.json()
+        if (data.files && data.files[0]?.url) {
+          setFormCoverImage(data.files[0].url)
+          toast.success("Image Uploaded", { description: "Cover image uploaded successfully." })
+          return
+        }
+      }
+
+      // Fallback: preview directly via FileReader data URL
+      const reader = new FileReader()
+      reader.onload = (event) => {
+        if (typeof event.target?.result === "string") {
+          setFormCoverImage(event.target.result)
+          toast.success("Image Loaded", { description: "Cover image set from local file." })
+        }
+      }
+      reader.readAsDataURL(file)
+    } catch {
+      const reader = new FileReader()
+      reader.onload = (event) => {
+        if (typeof event.target?.result === "string") {
+          setFormCoverImage(event.target.result)
+          toast.success("Image Loaded", { description: "Cover image set from local file." })
+        }
+      }
+      reader.readAsDataURL(file)
+    } finally {
+      setIsUploadingImage(false)
+      if (fileInputRef.current) {
+        fileInputRef.current.value = ""
+      }
+    }
+  }
 
   const openCreateDrawer = () => {
     setEditingPost(null)
@@ -583,24 +636,142 @@ const BlogAdminPage = () => {
               </div>
             </div>
 
-            {/* Cover Image URL & Reading Time */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <Text className="text-xs font-medium text-ui-fg-base mb-1">Cover Image URL</Text>
-                <Input
-                  placeholder="https://images.unsplash.com/..."
-                  value={formCoverImage}
-                  onChange={(e) => setFormCoverImage(e.target.value)}
-                />
+            {/* Cover Image & Designer Guide */}
+            <div className="border border-ui-border-base rounded-lg p-4 bg-ui-bg-subtle/50 space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <div>
+                  <Text className="text-xs font-semibold text-ui-fg-base">
+                    Cover Banner Image
+                  </Text>
+                  <Text className="text-[11px] text-ui-fg-subtle">
+                    Main hero visual on the article page and catalog grid preview.
+                  </Text>
+                </div>
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-ui-bg-base border border-ui-border-base rounded-md text-[11px] font-mono text-ui-fg-muted">
+                  <span>📐</span>
+                  <span className="font-semibold text-ui-fg-base">1600 × 900 px</span>
+                  <span>(16:9)</span>
+                </div>
               </div>
-              <div>
-                <Text className="text-xs font-medium text-ui-fg-base mb-1">Reading Time</Text>
-                <Input
-                  placeholder="e.g. 5 min read"
-                  value={formReadingTime}
-                  onChange={(e) => setFormReadingTime(e.target.value)}
-                />
+
+              {/* Designer Specifications Card */}
+              <div className="bg-ui-bg-field border border-dashed border-ui-border-base rounded-md p-3 text-[11px] text-ui-fg-subtle space-y-1">
+                <Text className="text-[11px] font-semibold text-ui-fg-base">
+                  📐 Recommended Size & Specs for Graphic Designers:
+                </Text>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-[11px]">
+                  <div>
+                    <span className="text-ui-fg-subtle block">Resolution</span>
+                    <strong className="text-ui-fg-base font-mono">1600 × 900 px</strong>
+                  </div>
+                  <div>
+                    <span className="text-ui-fg-subtle block">Aspect Ratio</span>
+                    <strong className="text-ui-fg-base font-mono">16:9 Widescreen</strong>
+                  </div>
+                  <div>
+                    <span className="text-ui-fg-subtle block">File Size & Format</span>
+                    <strong className="text-ui-fg-base font-mono">&lt; 3MB (WebP / JPG)</strong>
+                  </div>
+                </div>
+                <Text className="text-[10px] text-ui-fg-muted italic pt-1">
+                  Tip: Keep key subjects centered or slightly right, as title text overlays on mobile viewports.
+                </Text>
               </div>
+
+              {/* Direct Upload Dropzone & Preview */}
+              {formCoverImage ? (
+                <div className="space-y-2">
+                  <div className="relative aspect-[16/9] w-full max-h-56 rounded-md overflow-hidden border border-ui-border-base bg-ui-bg-base shadow-xs">
+                    <img
+                      src={formCoverImage}
+                      alt="Cover Preview"
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute top-2 right-2">
+                      <Button
+                        type="button"
+                        variant="danger"
+                        size="small"
+                        onClick={() => setFormCoverImage("")}
+                        className="text-xs h-7 px-2.5 bg-black/80 hover:bg-black text-white border-0"
+                      >
+                        <Trash className="size-3.5 mr-1" />
+                        Remove Image
+                      </Button>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Text className="text-[11px] text-ui-fg-subtle whitespace-nowrap">Image URL:</Text>
+                    <Input
+                      size="small"
+                      value={formCoverImage}
+                      onChange={(e) => setFormCoverImage(e.target.value)}
+                    />
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp,image/avif"
+                    className="hidden"
+                    onChange={handleFileUpload}
+                  />
+                  <div
+                    onClick={() => fileInputRef.current?.click()}
+                    className="border-2 border-dashed border-ui-border-strong hover:border-ui-fg-base rounded-md p-6 text-center cursor-pointer transition-all bg-ui-bg-base hover:bg-ui-bg-subtle flex flex-col items-center justify-center gap-2"
+                  >
+                    <div className="p-2.5 rounded-full bg-ui-bg-subtle text-ui-fg-base">
+                      <CloudArrowUp className="size-6" />
+                    </div>
+                    <div>
+                      <Text className="text-xs font-semibold text-ui-fg-base">
+                        {isUploadingImage ? "Processing Image..." : "Click to Upload Cover Image from Computer"}
+                      </Text>
+                      <Text className="text-[11px] text-ui-fg-subtle mt-0.5">
+                        Supports WebP, JPG, or PNG (Ideal: 1600 × 900 px, max 5MB)
+                      </Text>
+                    </div>
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="small"
+                      disabled={isUploadingImage}
+                      className="mt-1"
+                    >
+                      {isUploadingImage ? (
+                        <>
+                          <ArrowPath className="size-3.5 mr-1.5 animate-spin" />
+                          Uploading...
+                        </>
+                      ) : (
+                        "Browse Computer"
+                      )}
+                    </Button>
+                  </div>
+
+                  <div className="flex items-center gap-2 pt-1">
+                    <Text className="text-[11px] text-ui-fg-subtle whitespace-nowrap">Or paste URL:</Text>
+                    <Input
+                      size="small"
+                      placeholder="https://images.unsplash.com/..."
+                      value={formCoverImage}
+                      onChange={(e) => setFormCoverImage(e.target.value)}
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Reading Time */}
+            <div>
+              <Text className="text-xs font-medium text-ui-fg-base mb-1">Estimated Reading Time</Text>
+              <Input
+                placeholder="e.g. 5 min read"
+                value={formReadingTime}
+                onChange={(e) => setFormReadingTime(e.target.value)}
+              />
             </div>
 
             {/* Excerpt */}
