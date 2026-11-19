@@ -122,14 +122,11 @@ export default function BlogIndexPage() {
         {/* ── Brand Manifesto Banner / Editorial Callout ── */}
         <section className="mt-20 p-8 sm:p-14 bg-snoov-sand border border-snoov-border rounded-sm relative overflow-hidden">
           <div className="relative z-10 max-w-2xl">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[#580D1A] font-semibold block mb-3">
-              Drop 01 Production Notice
-            </span>
             <h3 className="text-2xl sm:text-3xl font-serif font-light text-snoov-charcoal mb-4 leading-snug">
               Strictly 150 Individually Numbered Garments.
             </h3>
             <p className="text-xs sm:text-sm text-snoov-muted font-sans leading-relaxed mb-6">
-              Our inaugural capsule is engineered from custom-milled 500 GSM organic cotton in Industrial Area, Chandigarh. Once our strict allocation reaches capacity, the vault closes.
+              Our inaugural capsule is engineered from custom-milled organic cotton in Industrial Area, Chandigarh. Once our strict allocation reaches capacity, the vault closes.
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <Link
