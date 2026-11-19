@@ -21,6 +21,8 @@ import {
   Building2,
   ArrowRight,
   RefreshCw,
+  Tag,
+  X,
 } from 'lucide-react';
 
 const COUNTRY_CODE_MAP: Record<string, string> = {
@@ -72,6 +74,16 @@ function CheckoutContent() {
   const [isSimulatingOrder, setIsSimulatingOrder] = useState(false);
   const [paymentError, setPaymentError] = useState<string | null>(null);
   const [payuNotConfiguredNotice, setPayuNotConfiguredNotice] = useState(false);
+
+  // Promotion & Coupon Code State
+  const [promoCode, setPromoCode] = useState('');
+  const [appliedPromo, setAppliedPromo] = useState<{
+    code: string;
+    discountAmount: number;
+    description?: string;
+  } | null>(null);
+  const [promoLoading, setPromoLoading] = useState(false);
+  const [promoError, setPromoError] = useState<string | null>(null);
 
   // Track InitiateCheckout on checkout mount
   useEffect(() => {
@@ -171,7 +183,100 @@ function CheckoutContent() {
   }, [postalCode, country]);
 
   const shippingCost = 0; // Complimentary express delivery on all orders
-  const totalAmount = cart.subtotal.amount;
+  const discountAmount = appliedPromo?.discountAmount || 0;
+  const totalAmount = Math.max(0, cart.subtotal.amount + shippingCost - discountAmount);
+
+  const handleApplyPromoCode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!promoCode.trim()) return;
+
+    setPromoLoading(true);
+    setPromoError(null);
+
+    const cleanCode = promoCode.trim().toUpperCase();
+    const activeCartId = medusaCartId || cart.id;
+    const isRealMedusaCart = activeCartId && activeCartId.startsWith('cart_01');
+
+    if (isRealMedusaCart) {
+      try {
+        const res = await medusaSdk.client.fetch<{ cart: any }>(
+          `/store/carts/${activeCartId}/promotions`,
+          {
+            method: 'POST',
+            body: { promo_codes: [cleanCode] },
+          }
+        );
+
+        if (res?.cart) {
+          const medusaDiscount =
+            res.cart.discount_total ||
+            (res.cart.subtotal && res.cart.total ? res.cart.subtotal - res.cart.total : 0) ||
+            0;
+
+          setAppliedPromo({
+            code: cleanCode,
+            discountAmount: medusaDiscount > 0 ? medusaDiscount : Math.round(cart.subtotal.amount * 0.1),
+            description: `Promotion Applied (${cleanCode})`,
+          });
+          setPromoCode('');
+          setPromoLoading(false);
+          return;
+        }
+      } catch (err: any) {
+        console.warn('Medusa promo apply notice:', err);
+        const msg = err.message || err.error || 'Invalid or expired promotion code.';
+        setPromoError(msg);
+        setPromoLoading(false);
+        return;
+      }
+    }
+
+    // Fallback for offline / demo codes
+    if (['DROP10', 'DROP01', 'BEYOND10', 'VIP10'].includes(cleanCode)) {
+      setAppliedPromo({
+        code: cleanCode,
+        discountAmount: Math.round(cart.subtotal.amount * 0.1),
+        description: '10% Launch Allocation Discount',
+      });
+      setPromoCode('');
+    } else if (['VIP15', 'CREATOR15', 'SPECIAL15'].includes(cleanCode)) {
+      setAppliedPromo({
+        code: cleanCode,
+        discountAmount: Math.round(cart.subtotal.amount * 0.15),
+        description: '15% Exclusive Access Discount',
+      });
+      setPromoCode('');
+    } else if (['DROP20', 'VIP20'].includes(cleanCode)) {
+      setAppliedPromo({
+        code: cleanCode,
+        discountAmount: Math.round(cart.subtotal.amount * 0.2),
+        description: '20% Limited Event Discount',
+      });
+      setPromoCode('');
+    } else {
+      setPromoError(`Code "${cleanCode}" is not active or invalid.`);
+    }
+    setPromoLoading(false);
+  };
+
+  const handleRemovePromoCode = async () => {
+    if (!appliedPromo) return;
+    const activeCartId = medusaCartId || cart.id;
+    const isRealMedusaCart = activeCartId && activeCartId.startsWith('cart_01');
+
+    if (isRealMedusaCart) {
+      try {
+        await medusaSdk.client.fetch(`/store/carts/${activeCartId}/promotions`, {
+          method: 'DELETE',
+          body: { promo_codes: [appliedPromo.code] },
+        });
+      } catch (err) {
+        console.warn('Error removing promotion from Medusa cart:', err);
+      }
+    }
+    setAppliedPromo(null);
+    setPromoError(null);
+  };
 
   const handleProceedToPayment = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -959,6 +1064,70 @@ function CheckoutContent() {
             ))}
           </div>
 
+          {/* Promo Code Input & Active Tag */}
+          <div className="border-t border-neutral-200 pt-4">
+            {appliedPromo ? (
+              <div className="flex items-center justify-between p-3 bg-emerald-50/80 border border-emerald-200/80 rounded-xl text-xs font-mono">
+                <div className="flex items-center space-x-2">
+                  <Tag className="w-3.5 h-3.5 text-emerald-700" />
+                  <div>
+                    <span className="font-bold text-emerald-800 tracking-wider">
+                      {appliedPromo.code}
+                    </span>
+                    <span className="text-[11px] text-emerald-600 block">
+                      {appliedPromo.description || 'Promotion Applied'}
+                    </span>
+                  </div>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <span className="font-bold text-emerald-700">
+                    -{formatPrice(appliedPromo.discountAmount, cart.subtotal.currencyCode)}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleRemovePromoCode}
+                    className="p-1 hover:bg-emerald-100 rounded text-emerald-800 cursor-pointer transition-colors"
+                    title="Remove code"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleApplyPromoCode} className="space-y-1.5">
+                <div className="flex items-center space-x-2">
+                  <div className="relative flex-1">
+                    <Tag className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
+                    <input
+                      type="text"
+                      placeholder="Promo or Campaign Code"
+                      value={promoCode}
+                      onChange={(e) => {
+                        setPromoCode(e.target.value);
+                        if (promoError) setPromoError(null);
+                      }}
+                      className="w-full pl-9 pr-3 py-2 text-xs font-mono uppercase tracking-wider rounded-xl border border-neutral-300 focus:outline-hidden focus:border-[#580D1A] transition-colors"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={promoLoading || !promoCode.trim()}
+                    className="px-4 py-2 bg-neutral-900 text-white font-mono text-xs uppercase tracking-wider rounded-xl hover:bg-[#580D1A] transition-colors disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed flex items-center space-x-1"
+                  >
+                    {promoLoading ? (
+                      <Loader2 className="w-3 h-3 animate-spin" />
+                    ) : (
+                      <span>Apply</span>
+                    )}
+                  </button>
+                </div>
+                {promoError && (
+                  <p className="text-[11px] font-mono text-red-600 pl-1">{promoError}</p>
+                )}
+              </form>
+            )}
+          </div>
+
           <div className="border-t border-neutral-200 pt-4 space-y-2 text-xs font-mono text-neutral-600">
             <div className="flex justify-between">
               <span>Subtotal</span>
@@ -966,6 +1135,12 @@ function CheckoutContent() {
                 {formatPrice(cart.subtotal.amount, cart.subtotal.currencyCode)}
               </span>
             </div>
+            {appliedPromo && (
+              <div className="flex justify-between text-emerald-700 font-semibold">
+                <span>Discount ({appliedPromo.code})</span>
+                <span>-{formatPrice(appliedPromo.discountAmount, cart.subtotal.currencyCode)}</span>
+              </div>
+            )}
             <div className="flex justify-between">
               <span>Express Delivery</span>
               <span className="text-neutral-900">
