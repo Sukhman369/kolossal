@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 export default async function BlogIndexPage() {
   const allPosts = await getLivePosts();
   const featuredPost = allPosts.find((p) => p.featured) || allPosts[0];
-  const regularPosts = allPosts.filter((p) => p.id !== featuredPost?.id);
+  const regularPosts = featuredPost ? allPosts.filter((p) => p.id !== featuredPost.id) : [];
   const categories = ['All', ...Array.from(new Set(allPosts.map((p) => p.category)))];
 
   const breadcrumbSchema = {
@@ -113,11 +113,25 @@ export default async function BlogIndexPage() {
 
       {/* ── Main Content Area ── */}
       <main className="content-container py-12 sm:py-16">
-        {/* Featured Story */}
-        {featuredPost && <BlogHeroFeatured post={featuredPost} />}
+        {allPosts.length > 0 ? (
+          <>
+            {/* Featured Story */}
+            {featuredPost && <BlogHeroFeatured post={featuredPost} />}
 
-        {/* Interactive Filterable Grid */}
-        <BlogCategoryFilter initialPosts={regularPosts} categories={categories} />
+            {/* Interactive Filterable Grid */}
+            <BlogCategoryFilter initialPosts={regularPosts} categories={categories} />
+          </>
+        ) : (
+          <div className="py-20 sm:py-28 text-center border border-dashed border-snoov-border rounded-sm bg-snoov-sand/30 p-8 sm:p-12 max-w-xl mx-auto my-6">
+            <span className="w-2 h-2 rounded-full bg-[#580D1A] inline-block mb-4 animate-pulse" />
+            <h2 className="text-xl sm:text-2xl font-serif font-light text-snoov-charcoal mb-3">
+              Atelier Dispatches In Progress
+            </h2>
+            <p className="text-xs sm:text-sm text-snoov-muted font-sans leading-relaxed max-w-md mx-auto">
+              Our inaugural editorial essays and material studies are currently being authored. Check back soon for upcoming releases.
+            </p>
+          </div>
+        )}
 
         {/* ── Brand Manifesto Banner / Editorial Callout ── */}
         <section className="mt-20 p-8 sm:p-14 bg-snoov-sand border border-snoov-border rounded-sm relative overflow-hidden">

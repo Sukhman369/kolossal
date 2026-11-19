@@ -1,5 +1,4 @@
 import { BlogPost } from './types';
-import { BLOG_POSTS, getAllPosts as getStaticAllPosts, getPostBySlug as getStaticPostBySlug } from './data';
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL || 'http://localhost:9000';
 
@@ -40,57 +39,56 @@ function mapMedusaPostToBlogPost(raw: any): BlogPost {
 }
 
 /**
- * Fetch all published blog posts from Medusa backend with automatic fallback to static data.
+ * Fetch all published blog posts directly from Medusa backend.
+ * Returns empty array if database has no articles (no ghost mock fallback).
  */
 export async function getLivePosts(): Promise<BlogPost[]> {
   try {
     const res = await fetch(`${BACKEND_URL}/store/blog`, {
-      next: { revalidate: 60 }, // ISR: 60 seconds
+      next: { revalidate: 30 }, // ISR: 30 seconds
       headers: {
         'Content-Type': 'application/json',
       },
     });
 
     if (!res.ok) {
-      return getStaticAllPosts();
+      return [];
     }
 
     const json = await res.json();
-    if (!json.posts || !Array.isArray(json.posts) || json.posts.length === 0) {
-      return getStaticAllPosts();
+    if (!json.posts || !Array.isArray(json.posts)) {
+      return [];
     }
 
     return json.posts.map(mapMedusaPostToBlogPost);
   } catch {
-    // If backend is offline during build or runtime, gracefully fall back
-    return getStaticAllPosts();
+    return [];
   }
 }
 
 /**
- * Fetch a single blog post by slug from Medusa backend with fallback.
+ * Fetch a single blog post by slug directly from Medusa backend.
  */
 export async function getLivePostBySlug(slug: string): Promise<BlogPost | undefined> {
   try {
     const res = await fetch(`${BACKEND_URL}/store/blog/${slug}`, {
-      next: { revalidate: 60 },
+      next: { revalidate: 30 },
       headers: {
         'Content-Type': 'application/json',
       },
     });
 
     if (!res.ok) {
-      return getStaticPostBySlug(slug);
+      return undefined;
     }
 
     const json = await res.json();
     if (!json.post) {
-      return getStaticPostBySlug(slug);
+      return undefined;
     }
 
     return mapMedusaPostToBlogPost(json.post);
   } catch {
-    return getStaticPostBySlug(slug);
+    return undefined;
   }
 }
-
