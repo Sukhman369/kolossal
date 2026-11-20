@@ -365,7 +365,6 @@ export default function CreatorsPage() {
                     type="text"
                     required
                     name="name"
-                    placeholder="e.g. Aryan Sharma"
                     value={formData.name}
                     onChange={handleInputChange}
                     className="w-full bg-neutral-50 border border-neutral-300 rounded-xl px-4 py-3 text-xs font-sans tracking-wide text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-[#580D1A] focus:bg-white transition-all"
@@ -380,7 +379,6 @@ export default function CreatorsPage() {
                     type="email"
                     required
                     name="email"
-                    placeholder="e.g. aryan.sharma@gmail.com"
                     value={formData.email}
                     onChange={handleInputChange}
                     className="w-full bg-neutral-50 border border-neutral-300 rounded-xl px-4 py-3 text-xs font-mono text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-[#580D1A] focus:bg-white transition-all"
@@ -396,7 +394,6 @@ export default function CreatorsPage() {
                   type="tel"
                   required
                   name="phone"
-                  placeholder="+91 98765 43210"
                   value={formData.phone}
                   onChange={handleInputChange}
                   className="w-full bg-neutral-50 border border-neutral-300 rounded-xl px-4 py-3 text-xs font-mono text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-[#580D1A] focus:bg-white transition-all"
@@ -421,7 +418,6 @@ export default function CreatorsPage() {
                   type="text"
                   required
                   name="street"
-                  placeholder="e.g. Flat 402, Signature Towers, 12th Main Road, Indiranagar"
                   value={formData.street}
                   onChange={handleInputChange}
                   className="w-full bg-neutral-50 border border-neutral-300 rounded-xl px-4 py-3 text-xs font-sans text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-[#580D1A] focus:bg-white transition-all"
