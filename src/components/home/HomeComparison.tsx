@@ -208,7 +208,7 @@ export default function HomeComparison() {
               <div className="p-3.5 rounded-xl bg-neutral-100/70 border border-neutral-200/60 space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-mono text-neutral-500 font-medium tracking-wider uppercase">
-                    STANDARD FAST FASHION
+                    STANDARD MARKET
                   </span>
                   <div className="w-4 h-4 rounded-full bg-neutral-200 text-neutral-500 flex items-center justify-center">
                     <X className="w-3 h-3 stroke-[2.5]" />
@@ -235,26 +235,16 @@ export default function HomeComparison() {
 
             {/* BEYOND HUMANS Column Header */}
             <div className="col-span-4 p-4 sm:p-6 bg-[#580D1A] text-white flex items-center justify-between border-x border-[#580D1A] shadow-inner">
-              <div className="flex flex-col">
-                <span className="text-[10px] font-mono text-[#FAF9F7]/80 tracking-[0.22em] font-medium">
-                  ARCHITECTURAL STANDARD
-                </span>
-                <span className="text-sm sm:text-base font-black tracking-wider text-white">
-                  BEYOND HUMANS
-                </span>
-              </div>
+              <span className="text-sm sm:text-base font-black tracking-wider text-white">
+                BEYOND HUMANS
+              </span>
             </div>
 
             {/* Standard Market Column Header */}
             <div className="col-span-4 p-4 sm:p-6 text-neutral-500 font-semibold flex items-center justify-between">
-              <div className="flex flex-col">
-                <span className="text-[10px] font-mono text-neutral-400 tracking-wider">
-                  FAST FASHION
-                </span>
-                <span className="text-sm sm:text-base font-bold text-neutral-600">
-                  Standard Market
-                </span>
-              </div>
+              <span className="text-sm sm:text-base font-bold text-neutral-600">
+                Standard Market
+              </span>
             </div>
           </div>
 
