@@ -25,7 +25,7 @@ const COMPARISON_DATA: ComparisonRow[] = [
     metric: 'Density & Thickness',
     beyondHumans: {
       title: 'Customised Premium Fabric',
-      detail: 'Dense circular loom knit that holds a structured, non-collapsing architectural silhouette.',
+      detail: 'Dense circular loop knit that holds a structured, non-shrinking silhouette.',
       superior: true,
     },
     market: {
