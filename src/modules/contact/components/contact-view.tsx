@@ -117,16 +117,6 @@ export default function ContactView() {
                 Monday through Saturday · Rapid Desk Response
               </span>
             </div>
-
-            <div className="pt-2 border-t border-snoov-border/60 space-y-1">
-              <span className="text-[10px] uppercase text-snoov-green font-semibold block">
-                HEADQUARTERS & DISPATCH
-              </span>
-              <strong className="block text-[11px] uppercase">BEYOND HUMANS · CHANDIGARH (TRICITY)</strong>
-              <span className="text-[11px] text-snoov-muted block">30.7333° N, 76.7794° E</span>
-              <span className="text-[11px] text-snoov-muted block">Industrial Area, Chandigarh 160002, India</span>
-              <span className="text-[10px] text-snoov-green block pt-1">Direct Same-Day Courier Dispatch Hub</span>
-            </div>
           </div>
 
         </div>
