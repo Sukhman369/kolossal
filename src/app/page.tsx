@@ -3,7 +3,6 @@ import HeroBrandBanner from '../components/hero/HeroBrandBanner';
 import FeaturedDrop from '../components/products/FeaturedDrop';
 import HomeDropStatus from '../components/home/HomeDropStatus';
 import HomeComparison from '../components/home/HomeComparison';
-import HomeUGC from '../components/home/HomeUGC';
 import HomeReviews from '../components/home/HomeReviews';
 import HomeFAQ from '../components/home/HomeFAQ';
 import HomeStory from '../components/home/HomeStory';
@@ -43,9 +42,6 @@ export default async function HomePage() {
 
       {/* Technical Material & Fabric Comparison Benchmark */}
       <HomeComparison />
-
-      {/* Community UGC Reels (9:16 Video Showcase) */}
-      <HomeUGC />
 
       {/* Verified Patron Google Reviews */}
       <HomeReviews />
