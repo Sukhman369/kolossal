@@ -162,10 +162,6 @@ export default function HomeComparison() {
               MATERIAL INTEGRITY
             </h2>
           </div>
-
-          <p className="text-xs sm:text-sm text-neutral-500 font-light max-w-md leading-relaxed">
-            We engineer garments as long-term architectural structures. See how our heavyweight craftsmanship compares to standard commercial streetwear.
-          </p>
         </div>
 
         {/* Mobile View: Vertical Comparison Cards (Zero Scroll Trap, 100% Smooth Scrolling) */}
