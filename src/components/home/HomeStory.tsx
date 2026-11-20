@@ -107,10 +107,10 @@ export default function HomeStory() {
               {/* Metric 01 */}
               <div className="p-5 sm:p-6 rounded-2xl bg-white border border-neutral-200/80 hover:border-[#580D1A]/40 transition-colors shadow-xs">
                 <span className="text-2xl sm:text-3xl font-black font-mono text-[#580D1A] block mb-1">
-                  HEAVYWEIGHT
+                  CUSTOMIZE
                 </span>
                 <h3 className="text-xs uppercase tracking-wider font-bold text-neutral-950 mb-1">
-                  Organic French Terry
+                  Organic Fabric
                 </h3>
                 <p className="text-[11px] text-neutral-500 font-light leading-relaxed">
                   Milled exclusively from GOTS-certified Indian rain-fed cotton with zero synthetic blends.
