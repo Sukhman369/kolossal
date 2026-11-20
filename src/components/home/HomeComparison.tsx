@@ -24,7 +24,7 @@ const COMPARISON_DATA: ComparisonRow[] = [
     dimension: 'FABRIC WEIGHT & KNIT',
     metric: 'Density & Thickness',
     beyondHumans: {
-      title: 'Custom Heavyweight French Terry',
+      title: 'Customised Premium Fabric',
       detail: 'Dense circular loom knit that holds a structured, non-collapsing architectural silhouette.',
       superior: true,
     },
