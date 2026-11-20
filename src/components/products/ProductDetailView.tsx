@@ -12,7 +12,6 @@ import {
   Minus,
   Check,
   Truck,
-  RotateCcw,
   Ruler,
   ChevronDown
 } from 'lucide-react';
@@ -120,9 +119,6 @@ export default function ProductDetailView({
         <div className="lg:col-span-5 space-y-6 sm:space-y-8 lg:sticky lg:top-32">
           {/* Title & Price */}
           <div className="space-y-3 border-b border-neutral-200/80 pb-6">
-            <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-[#580D1A] font-semibold">
-              DROP 001 // {product.category.toUpperCase()}
-            </span>
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black uppercase tracking-tight text-neutral-950 leading-tight">
               {product.title}
             </h1>
@@ -142,11 +138,6 @@ export default function ProductDetailView({
               )}
             </div>
           </div>
-
-          {/* Description */}
-          <p className="text-sm text-neutral-600 font-light leading-relaxed">
-            {product.description}
-          </p>
 
           {/* Color Selection */}
           {product.colors && product.colors.length > 0 && (
@@ -261,15 +252,9 @@ export default function ProductDetailView({
             </div>
 
             {/* Micro Guarantees */}
-            <div className="grid grid-cols-2 gap-3 pt-2 text-[11px] font-mono text-neutral-600">
-              <div className="flex items-center space-x-2">
-                <Truck className="w-3.5 h-3.5 text-[#580D1A]" />
-                <span>Complimentary Delivery</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <RotateCcw className="w-3.5 h-3.5 text-[#580D1A]" />
-                <span className="font-semibold text-neutral-900">7-Day Free Size Exchanges</span>
-              </div>
+            <div className="flex items-center space-x-2 pt-2 text-[11px] font-mono text-neutral-600">
+              <Truck className="w-3.5 h-3.5 text-[#580D1A]" />
+              <span>Complimentary Delivery</span>
             </div>
 
             {/* Real-Time Tirupati Courier Delivery Pincode Checker */}
