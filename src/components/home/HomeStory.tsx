@@ -57,9 +57,9 @@ export default function HomeStory() {
                 </div>
 
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight leading-[0.98] text-neutral-950">
-                  ARCHITECTURAL DISCIPLINE.
+                  LIMITED EDITIONS.
                   <br />
-                  <span className="text-[#580D1A]">ZERO SHORTCUTS.</span>
+                  <span className="text-[#580D1A]">NO RESTOCKS.</span>
                 </h2>
               </div>
 
