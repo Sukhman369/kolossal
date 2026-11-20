@@ -29,7 +29,7 @@ const COMPARISON_DATA: ComparisonRow[] = [
       superior: true,
     },
     market: {
-      title: 'Flimsy Lightweight Fleece Blanks',
+      title: 'Flimsy Lightweight Fabric',
       detail: 'Thin promotional fleece that collapses, sags, and loses silhouette after few washes.',
       superior: false,
     },
