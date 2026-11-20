@@ -108,7 +108,7 @@ export default function ComingSoonPage() {
               isDark ? 'text-neutral-400' : 'text-neutral-600'
             }`}
           >
-            Custom-milled heavyweight organic cotton in architectural proportions. Handcrafted in our in-house workshop to meet the quality standards of our vision.
+            Sign up for early access and be among the chosen ones to experience something &ldquo;Beyond ordinary, Beyond limits&rdquo;
           </p>
         </div>
 
