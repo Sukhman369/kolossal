@@ -116,6 +116,15 @@ export default function ContactView() {
                 Monday through Saturday · Rapid Desk Response
               </span>
             </div>
+
+            <div className="pt-2 border-t border-snoov-border/60 space-y-1">
+              <span className="text-[10px] uppercase text-snoov-green font-semibold block">
+                HEADQUARTERS & DISPATCH
+              </span>
+              <strong className="block text-[11px] uppercase text-snoov-charcoal font-bold">
+                Chandigarh, India
+              </strong>
+            </div>
           </div>
 
         </div>
