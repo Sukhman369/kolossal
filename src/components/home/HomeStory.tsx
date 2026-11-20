@@ -139,7 +139,7 @@ export default function HomeStory() {
                   In-House Workshop
                 </h3>
                 <p className="text-[11px] text-neutral-500 font-light leading-relaxed">
-                  Handcrafted in our own workshop to meet the quality standards for our architectural vision.
+                  Made in our own workshop to meet the quality standards for our vision.
                 </p>
               </div>
             </div>
