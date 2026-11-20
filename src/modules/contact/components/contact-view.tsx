@@ -103,29 +103,6 @@ export default function ContactView() {
               </span>
             </a>
 
-            {/* Community IG */}
-            <a
-              href="https://www.instagram.com/beyondhumans.bh/"
-              target="_blank"
-              rel="noreferrer"
-              className="group p-5 bg-snoov-sand/40 hover:bg-snoov-sand/80 border border-snoov-border rounded-base flex items-center justify-between transition-all duration-300 block"
-            >
-              <div className="space-y-1">
-                <span className="text-xs font-mono font-bold text-snoov-charcoal uppercase block">
-                  INSTAGRAM COMMUNITY
-                </span>
-                <span className="text-xs font-mono text-snoov-green block font-semibold">
-                  @beyondhumans.bh
-                </span>
-                <p className="text-xs text-snoov-muted font-sans">
-                  Follow our latest drop archives and community features.
-                </p>
-              </div>
-              <span className="text-base text-snoov-charcoal group-hover:translate-x-1 transition-transform">
-                ↗
-              </span>
-            </a>
-
             {/* Official Facebook */}
             <a
               href="https://www.facebook.com/profile.php?id=61595978014150"
