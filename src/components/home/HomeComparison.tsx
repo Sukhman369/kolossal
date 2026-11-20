@@ -194,7 +194,7 @@ export default function HomeComparison() {
               <div className="p-3.5 rounded-xl bg-white border border-[#580D1A]/25 shadow-xs space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-mono text-[#580D1A] font-bold tracking-widest uppercase">
-                    BEYOND HUMANS (HEAVYWEIGHT)
+                    BEYOND HUMANS
                   </span>
                   <div className="w-4 h-4 rounded-full bg-[#580D1A]/10 text-[#580D1A] flex items-center justify-center">
                     <Check className="w-3 h-3 stroke-[2.5]" />
@@ -247,9 +247,6 @@ export default function HomeComparison() {
                   BEYOND HUMANS
                 </span>
               </div>
-              <span className="px-2 py-0.5 rounded-full bg-white/20 text-[9px] font-bold tracking-widest text-white uppercase select-none">
-                HEAVYWEIGHT
-              </span>
             </div>
 
             {/* Standard Market Column Header */}
@@ -262,9 +259,6 @@ export default function HomeComparison() {
                   Standard Market
                 </span>
               </div>
-              <span className="text-[9px] text-neutral-400 font-mono uppercase tracking-wider">
-                LIGHTWEIGHT
-              </span>
             </div>
           </div>
 
