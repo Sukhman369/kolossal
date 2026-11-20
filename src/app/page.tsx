@@ -39,8 +39,8 @@ export default async function HomePage() {
       {/* Curated Drop Catalog Grid */}
       <FeaturedDrop products={products} />
 
-      {/* Drop 001 Capsule Allocation Telemetry */}
-      <HomeDropStatus dropName="DROP 001 ARCHIVES" totalUnits={300} claimedPercent={74} />
+      {/* Kolossal Collection Capsule Allocation Telemetry */}
+      <HomeDropStatus dropName="KOLOSSAL COLLECTION" totalUnits={380} claimedUnits={222} />
 
       {/* Brand Manifesto Editorial */}
       <BrandManifesto />

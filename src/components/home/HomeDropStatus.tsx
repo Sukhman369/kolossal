@@ -6,19 +6,26 @@ import { Lock, Sparkles, AlertCircle } from 'lucide-react';
 interface HomeDropStatusProps {
   dropName?: string;
   totalUnits?: number;
+  claimedUnits?: number;
   claimedPercent?: number;
 }
 
 export default function HomeDropStatus({
-  dropName = 'DROP 001 ARCHIVES',
-  totalUnits = 300,
-  claimedPercent = 74,
+  dropName = 'KOLOSSAL COLLECTION',
+  totalUnits = 380,
+  claimedUnits: propClaimedUnits,
+  claimedPercent: propClaimedPercent,
 }: HomeDropStatusProps) {
   const [inView, setInView] = useState(false);
   const [progressWidth, setProgressWidth] = useState(0);
   const sectionRef = useRef<HTMLDivElement>(null);
 
-  const claimedUnits = Math.round((totalUnits * claimedPercent) / 100);
+  const claimedUnits = propClaimedUnits !== undefined
+    ? propClaimedUnits
+    : (propClaimedPercent !== undefined ? Math.round((totalUnits * propClaimedPercent) / 100) : 222);
+  const claimedPercent = propClaimedPercent !== undefined
+    ? propClaimedPercent
+    : Math.round((claimedUnits / totalUnits) * 100);
   const remainingUnits = totalUnits - claimedUnits;
 
   useEffect(() => {
