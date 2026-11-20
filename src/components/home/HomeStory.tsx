@@ -63,14 +63,32 @@ export default function HomeStory() {
                 </h2>
               </div>
 
-              <div className="space-y-4 text-xs sm:text-sm md:text-base text-neutral-600 font-light leading-relaxed max-w-2xl">
-                <p>
-                  Beyond Humans was founded on an architectural refusal: to reject the planned obsolescence of ephemeral fast fashion. Operating out of our independent in-house workshop, we construct garments as habitable structures, handcrafted to meet the exacting quality standards of our vision.
-                </p>
-                <p>
-                  Every piece begins with custom-twisted heavyweight organic cotton looped at maximum gauge for a structured, non-collapsing drape that shields against the elements and ages gracefully over decades.
-                </p>
-              </div>
+              <ul className="space-y-2.5 text-xs sm:text-sm md:text-base text-neutral-700 font-light leading-relaxed max-w-2xl">
+                <li className="flex items-start space-x-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#580D1A] mt-2 flex-shrink-0" />
+                  <span>Independent in-house garment production.</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#580D1A] mt-2 flex-shrink-0" />
+                  <span>Focus on long-lasting quality rather than fast-fashion trends.</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#580D1A] mt-2 flex-shrink-0" />
+                  <span>Each garment is carefully handcrafted with attention to detail.</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#580D1A] mt-2 flex-shrink-0" />
+                  <span>Made using custom-twisted organic cotton.</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#580D1A] mt-2 flex-shrink-0" />
+                  <span>Designed for a structured fit, comfortable feel, and lasting shape.</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#580D1A] mt-2 flex-shrink-0" />
+                  <span>Created to withstand regular wear and maintain its quality over time.</span>
+                </li>
+              </ul>
 
               {/* Primary Hyperlink to Full Story */}
               <div className="pt-2">
