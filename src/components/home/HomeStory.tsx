@@ -113,7 +113,7 @@ export default function HomeStory() {
                   Organic Fabric
                 </h3>
                 <p className="text-[11px] text-neutral-500 font-light leading-relaxed">
-                  Milled exclusively from GOTS-certified Indian rain-fed cotton with zero synthetic blends.
+                  Curated Exclusively from organic fabric to ensure Premium Quality with zero synthetic blends.
                 </p>
               </div>
 
