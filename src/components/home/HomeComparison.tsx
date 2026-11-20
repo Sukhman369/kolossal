@@ -81,7 +81,7 @@ const COMPARISON_DATA: ComparisonRow[] = [
     metric: 'Supply Chain',
     beyondHumans: {
       title: 'In-House Workshop',
-      detail: 'Handcrafted in our own in-house workshop to meet the quality standards of our vision. Complete trace-to-farm supply chain and ethical living wages.',
+      detail: 'In our own in-house workshop to meet the quality standards of our vision. Complete trace-to-farm supply chain and ethical living wages.',
       superior: true,
     },
     market: {
