@@ -58,7 +58,7 @@ const COMPARISON_DATA: ComparisonRow[] = [
     },
     market: {
       title: 'Generic Mass-Market Blanks',
-      detail: 'Tubular, one-size-fits-all factory patterns with zero architectural intention.',
+      detail: 'Tubular, one-size-fits-all factory patterns with zero intention.',
       superior: false,
     },
   },
