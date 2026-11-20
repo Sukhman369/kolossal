@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import HeroBrandBanner from '../components/hero/HeroBrandBanner';
 import FeaturedDrop from '../components/products/FeaturedDrop';
 import HomeDropStatus from '../components/home/HomeDropStatus';
-import BrandManifesto from '../components/editorial/BrandManifesto';
 import HomeComparison from '../components/home/HomeComparison';
 import HomeUGC from '../components/home/HomeUGC';
 import HomeReviews from '../components/home/HomeReviews';
@@ -41,9 +40,6 @@ export default async function HomePage() {
 
       {/* Kolossal Collection Capsule Allocation Telemetry */}
       <HomeDropStatus dropName="KOLOSSAL COLLECTION" totalUnits={380} claimedUnits={222} />
-
-      {/* Brand Manifesto Editorial */}
-      <BrandManifesto />
 
       {/* Technical Material & Fabric Comparison Benchmark */}
       <HomeComparison />
