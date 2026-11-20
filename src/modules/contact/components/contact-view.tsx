@@ -4,7 +4,6 @@ import React, { useState } from "react"
 
 const INQUIRY_TOPICS = [
   { id: "orders", label: "⚡ Order & Sizing Advice", subject: "Order & Sizing Inquiry" },
-  { id: "tricity", label: "📍 Tricity Same-Day Courier", subject: "Tricity Hand-Delivery Inquiry" },
   { id: "collabs", label: "🔥 Creator, Collab & Community", subject: "GenZ Creator & Collaboration" },
   { id: "press", label: "🏛️ Press, Stylists & Loans", subject: "Editorial & Stylist Request" },
   { id: "repairs", label: "🧵 Garment Seam Repair", subject: "Garment Repair Request" },
@@ -74,7 +73,7 @@ export default function ContactView() {
                   </span>
                 </div>
                 <p className="text-xs text-snoov-muted font-sans">
-                  Live chat for instant Tricity same-day dispatch & sizing help.
+                  Live chat for instant sizing help, order advice, and client support.
                 </p>
               </div>
               <span className="text-base text-snoov-charcoal group-hover:translate-x-1 transition-transform">
