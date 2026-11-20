@@ -126,7 +126,7 @@ export default function HomeStory() {
                   Limited Numbered Runs
                 </h3>
                 <p className="text-[11px] text-neutral-500 font-light leading-relaxed">
-                  Strict small-batch releases. Zero deadstock waste, no mass-market discounts.
+                  Limited numbered pieces.
                 </p>
               </div>
 
