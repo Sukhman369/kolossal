@@ -96,13 +96,6 @@ export default function ComingSoonPage() {
 
         {/* Editorial Content */}
         <div className="text-center space-y-2 sm:space-y-2.5 max-w-md px-4 mt-1 sm:mt-2">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full border text-[10px] sm:text-[11px] font-mono tracking-widest uppercase transition-colors duration-300 border-white/10 bg-white/[0.02]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#851830] animate-pulse" />
-            <span className={isDark ? 'text-neutral-400' : 'text-neutral-600'}>
-              DROP 01 · STRICTLY 150 NUMBERED PIECES
-            </span>
-          </div>
-
           <h1
             className={`text-2xl sm:text-3xl md:text-4xl font-light tracking-tight leading-tight transition-colors duration-300 ${
               isDark ? 'text-white' : 'text-neutral-950'
