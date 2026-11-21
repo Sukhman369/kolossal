@@ -113,20 +113,20 @@ export default async function ReturnsAndExchangesPage() {
             <div className="lg:sticky lg:top-28 space-y-6">
               <div className="p-6 bg-snoov-sand/40 border border-snoov-border rounded-base">
                 <span className="text-[11px] font-mono uppercase tracking-widest text-snoov-charcoal font-semibold block mb-4">
-                  00 / Policy Overview
+                  Policy Overview
                 </span>
                 <nav className="space-y-2.5 text-xs text-snoov-muted">
                   <a href="#our-commitment" className="block hover:text-snoov-green transition-colors">
-                    01. Our Commitment to Quality
+                    Our Commitment to Quality
                   </a>
                   <a href="#exchange-policy" className="block hover:text-snoov-green transition-colors">
-                    02. Exchange Policy
+                    Exchange Policy
                   </a>
                   <a href="#how-to-request" className="block hover:text-snoov-green transition-colors">
-                    03. How to Request an Exchange
+                    How to Request an Exchange
                   </a>
                   <a href="#exchange-conditions" className="block hover:text-snoov-green transition-colors">
-                    04. Exchange Conditions
+                    Exchange Conditions
                   </a>
                 </nav>
               </div>
@@ -163,11 +163,11 @@ export default async function ReturnsAndExchangesPage() {
           {/* Policy Content */}
           <article className="lg:col-span-8 space-y-16 text-sm text-snoov-muted leading-relaxed font-sans">
 
-            {/* 01. Our Commitment to Quality */}
+            {/* Our Commitment to Quality */}
             <div id="our-commitment" className="scroll-mt-28 space-y-6 border-b border-snoov-border pb-12">
               <div>
                 <span className="text-[11px] font-mono uppercase tracking-widest text-snoov-green font-semibold block">
-                  01 / OUR COMMITMENT
+                  OUR COMMITMENT
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-serif text-snoov-charcoal font-normal mt-1">
                   Quality &amp; Craftsmanship
@@ -184,10 +184,10 @@ export default async function ReturnsAndExchangesPage() {
               </div>
             </div>
 
-            {/* 02. Exchange Policy */}
+            {/* Exchange Policy */}
             <div id="exchange-policy" className="scroll-mt-28 space-y-4 border-b border-snoov-border pb-12">
               <span className="text-[11px] font-mono uppercase tracking-widest text-snoov-green font-semibold block">
-                02 / POLICY
+                POLICY
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif text-snoov-charcoal font-normal">
                 Complimentary 7-Day Size Exchanges
@@ -206,11 +206,11 @@ export default async function ReturnsAndExchangesPage() {
               </div>
             </div>
 
-            {/* 03. How to Request an Exchange */}
+            {/* How to Request an Exchange */}
             <div id="how-to-request" className="scroll-mt-28 space-y-6 border-b border-snoov-border pb-12">
               <div>
                 <span className="text-[11px] font-mono uppercase tracking-widest text-snoov-green font-semibold block">
-                  03 / PROCESS
+                  PROCESS
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-serif text-snoov-charcoal font-normal mt-1">
                   How to Request an Exchange
@@ -247,10 +247,10 @@ export default async function ReturnsAndExchangesPage() {
               </div>
             </div>
 
-            {/* 04. Exchange Conditions */}
+            {/* Exchange Conditions */}
             <div id="exchange-conditions" className="scroll-mt-28 space-y-4">
               <span className="text-[11px] font-mono uppercase tracking-widest text-snoov-green font-semibold block">
-                04 / CONDITIONS
+                CONDITIONS
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif text-snoov-charcoal font-normal">
                 Exchange Conditions

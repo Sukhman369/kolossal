@@ -119,7 +119,7 @@ export default async function AboutStoryPage() {
           {/* Chapter 01: Architectural Discipline */}
           <div className="space-y-6 border-b border-snoov-border pb-16">
             <span className="text-[11px] font-mono uppercase tracking-widest text-snoov-green font-semibold block">
-              CHAPTER 01 / ARCHITECTURAL DISCIPLINE
+              ARCHITECTURAL DISCIPLINE
             </span>
             <h2 className="text-3xl sm:text-5xl font-serif text-snoov-charcoal font-normal">
               Monumental Form & Architectural Weight
@@ -155,7 +155,7 @@ export default async function AboutStoryPage() {
           {/* Chapter 02: The Community Collective */}
           <div className="space-y-6 border-b border-snoov-border pb-16">
             <span className="text-[11px] font-mono uppercase tracking-widest text-snoov-green font-semibold block">
-              CHAPTER 02 / THE COLLECTIVE
+              THE COLLECTIVE
             </span>
             <h2 className="text-3xl sm:text-5xl font-serif text-snoov-charcoal font-normal">
               More Than Apparel. A Living Collective.
@@ -191,7 +191,7 @@ export default async function AboutStoryPage() {
           {/* Chapter 03: The Silhouette & Craft */}
           <div className="space-y-6 border-b border-snoov-border pb-16">
             <span className="text-[11px] font-mono uppercase tracking-widest text-snoov-green font-semibold block">
-              CHAPTER 03 / SILHOUETTE & ARCHITECTURE
+              SILHOUETTE & ARCHITECTURE
             </span>
             <h2 className="text-3xl sm:text-5xl font-serif text-snoov-charcoal font-normal">
               Architectural Oversized Streetwear
