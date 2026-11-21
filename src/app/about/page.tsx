@@ -200,13 +200,13 @@ export default async function AboutStoryPage() {
               Heavyweight organic cotton, drop-shoulder geometry, tactile ribbing, and enduring silhouettes designed to be worn with effortless presence.
             </p>
 
-            {/* Craft Placeholder */}
-            <div className="p-6 bg-snoov-sand/20 border-2 border-dashed border-snoov-border rounded-base space-y-2">
+            {/* Craft & Quality Commitment */}
+            <div className="p-6 bg-snoov-sand/40 border border-snoov-border rounded-base space-y-2">
               <span className="text-[10px] font-mono uppercase text-snoov-green font-semibold block tracking-wider">
-                [ CRAFTSMANSHIP & TEXTILE TEXT SPACE ]
+                OUR COMMITMENT
               </span>
-              <p className="text-xs text-snoov-muted italic">
-                *Reserved for craft details: Fabric weights, sustainable European & Indian organic mills, and tactile silhouette draping.*
+              <p className="text-xs sm:text-sm text-snoov-muted leading-relaxed font-sans">
+                At Beyond Humans, we curate every garment with attention to detail on every silhouette from the process of manufacturing to deliver it at your doorstep. However, if you might have received any product which is not up to your expectations whether it is torn, flawed, or damaged, you can process the exchange for the same under 10 days of the time of the order placed.
               </p>
             </div>
           </div>

@@ -50,7 +50,7 @@ export default async function ReturnsAndExchangesPage() {
         name: "What is Beyond Humans's return and size exchange policy?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "We offer 100% complimentary size exchanges within 7 days of delivery across India. Because our pieces are engineered in limited small-batch runs, we do not offer cash refunds, but we guarantee a seamless doorstep size exchange so your silhouette fits perfectly.",
+          text: "We offer 100% complimentary exchanges within 10 days of the order placed across India. Because our pieces are engineered in limited small-batch runs, we do not offer cash refunds, but we guarantee a seamless doorstep exchange so your silhouette fits perfectly.",
         },
       },
       {
@@ -58,7 +58,7 @@ export default async function ReturnsAndExchangesPage() {
         name: "How do I request a size exchange or report a damaged item?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Contact our support team via WhatsApp or email at concierge@beyondhumans.com within 7 days of delivery with your Order ID and requested replacement size. Ensure all brand tags remain attached and the garment is unworn. We will arrange a free courier pickup.",
+          text: "Contact our support team via WhatsApp or email at concierge@beyondhumans.com within 10 days of the order placed with your Order ID and requested replacement size. Ensure all brand tags remain attached and the garment is unworn. We will arrange a free courier pickup.",
         },
       },
     ],
@@ -96,7 +96,7 @@ export default async function ReturnsAndExchangesPage() {
               Exchange &amp; Replacement Policy
             </h1>
             <p className="text-sm sm:text-base text-snoov-muted leading-relaxed max-w-2xl font-sans">
-              At Beyond Humans, we want you to experience our architectural silhouettes with complete confidence. We offer <strong>100% complimentary doorstep size exchanges within 7 days of delivery</strong> across India. If the fit is not what you expected, or if your piece arrived flawed, our team arranges a seamless courier pickup and replacement.
+              At Beyond Humans, we curate every garment with attention to detail on every silhouette from the process of manufacturing to delivering it at your doorstep. We offer <strong>100% complimentary doorstep exchanges within 10 days of the time of the order placed</strong> across India. If the fit is not what you expected, or if your piece arrived torn, flawed, or damaged, our team arranges a seamless courier pickup and replacement.
             </p>
 
 
@@ -173,7 +173,7 @@ export default async function ReturnsAndExchangesPage() {
                   Quality &amp; Craftsmanship
                 </h2>
                 <p className="mt-2">
-                  At Beyond Humans, we pay close attention to every detail, with every stitch crafted to meet our standards of quality and perfection.
+                  At Beyond Humans, we curate every garment with attention to detail on every silhouette from the process of manufacturing to delivering it at your doorstep. However, if you might have received any product which is not up to your expectations whether it is torn, flawed, or damaged, you can process the exchange for the same under 10 days of the time of the order placed.
                 </p>
               </div>
 
@@ -190,10 +190,10 @@ export default async function ReturnsAndExchangesPage() {
                 POLICY
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif text-snoov-charcoal font-normal">
-                Complimentary 7-Day Size Exchanges
+                Complimentary 10-Day Exchanges
               </h2>
               <p>
-                We want you to love how your Beyond Humans piece drapes. If the size you ordered doesn’t align with your desired fit, or in the rare event an item arrives with transit damage or a manufacturing defect, you are entitled to a <strong>100% complimentary doorstep size exchange within 7 days of delivery</strong> across India.
+                We want you to love how your Beyond Humans piece drapes. If the size you ordered doesn’t align with your desired fit, or in the event an item arrives with transit damage, is torn, or has a manufacturing defect, you are entitled to a <strong>100% complimentary doorstep exchange within 10 days of the order placed</strong> across India.
               </p>
 
               <div className="p-5 border border-snoov-border bg-snoov-sand/10 rounded-base space-y-3">
