@@ -35,7 +35,7 @@ export default async function ReturnsAndExchangesPage() {
       {
         "@type": "ListItem",
         position: 2,
-        name: "Size Exchange & Replacement Policy",
+        name: "Exchange & Replacement Policy",
         item: "https://beyondhumans.com/returns",
       },
     ],
@@ -93,7 +93,7 @@ export default async function ReturnsAndExchangesPage() {
               Client Care &amp; Policy
             </span>
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif text-snoov-charcoal font-normal tracking-tight">
-              Size Exchange &amp; Replacement Policy
+              Exchange &amp; Replacement Policy
             </h1>
             <p className="text-sm sm:text-base text-snoov-muted leading-relaxed max-w-2xl font-sans">
               At Beyond Humans, we want you to experience our architectural silhouettes with complete confidence. We offer <strong>100% complimentary doorstep size exchanges within 7 days of delivery</strong> across India. If the fit is not what you expected, or if your piece arrived flawed, our team arranges a seamless courier pickup and replacement.
