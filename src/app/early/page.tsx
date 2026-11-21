@@ -60,15 +60,19 @@ export default function EarlyAccessPage() {
       setErrorMsg('Please provide a valid email format.');
       return;
     }
-    if (!formData.phone.trim()) {
+    const cleanPhone = formData.phone.replace(/\D/g, '');
+    if (!cleanPhone) {
       setErrorMsg('Please enter your contact phone number.');
+      return;
+    }
+    if (cleanPhone.length !== 10) {
+      setErrorMsg('Please enter a valid 10-digit mobile number.');
       return;
     }
 
     setIsLoading(true);
 
-    const rawPhone = formData.phone.trim();
-    const formattedPhone = rawPhone.startsWith('+') ? rawPhone : `+91 ${rawPhone}`;
+    const formattedPhone = `+91 ${cleanPhone}`;
 
     try {
       const res = await fetch('/api/early', {
@@ -249,9 +253,15 @@ export default function EarlyAccessPage() {
                   </div>
                   <input
                     type="tel"
+                    inputMode="numeric"
+                    pattern="[0-9]{10}"
+                    maxLength={10}
                     value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="e.g. 98765 43210"
+                    onChange={(e) => {
+                      const digits = e.target.value.replace(/\D/g, '').slice(0, 10);
+                      setFormData({ ...formData, phone: digits });
+                    }}
+                    placeholder="e.g. 9876543210"
                     disabled={isLoading}
                     className={`flex-1 border rounded-xl px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-sans tracking-wide focus:outline-none transition-all duration-200 disabled:opacity-50 ${
                       isDark
