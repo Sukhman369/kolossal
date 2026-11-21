@@ -227,12 +227,12 @@ export default async function AboutStoryPage() {
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <a
-                href="https://www.instagram.com/beyondhumans.com/"
+                href="https://www.instagram.com/beyondhumans.bh/"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-3.5 bg-snoov-canvas text-snoov-charcoal text-xs font-mono uppercase tracking-wider font-semibold rounded-sm border border-snoov-border hover:border-snoov-charcoal transition-colors"
               >
-                <span>Follow @beyondhumans.official</span>
+                <span>Follow @beyondhumans.bh</span>
                 <span className="text-[10px]">↗</span>
               </a>
 
