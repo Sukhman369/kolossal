@@ -88,7 +88,7 @@ export default function ComingSoonPage() {
             }`}
           />
           <img
-            src="/images/brand-star.png"
+            src="/images/brand-emblem.png"
             alt="BEYOND HUMANS Sculpted Emblem"
             className="relative z-10 w-auto h-full max-h-full object-contain filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.45)] transition-transform duration-700 animate-float"
           />
