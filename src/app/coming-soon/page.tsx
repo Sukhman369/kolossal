@@ -1,19 +1,9 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, Sun, Moon } from 'lucide-react';
-import ComingSoon3DFallback from '../../components/coming-soon/ComingSoon3DFallback';
-
-// Dynamic 3D Scene with SSR disabled for optimal Three.js client loading
-const ComingSoon3DScene = dynamic(
-  () => import('../../components/coming-soon/ComingSoon3DScene'),
-  {
-    ssr: false,
-    loading: () => <ComingSoon3DFallback />,
-  }
-);
 
 export default function ComingSoonPage() {
   const [isDark, setIsDark] = useState(true);
@@ -86,12 +76,22 @@ export default function ComingSoonPage() {
         </button>
       </header>
 
-      {/* ── Center Stage: 3D Monolith Model & Pre-Order Allocation ── */}
+      {/* ── Center Stage: Sculpted Star Monolith & Pre-Order Allocation ── */}
       <main className="relative z-10 w-full max-w-4xl flex-1 flex flex-col items-center justify-center my-auto py-2 sm:py-4">
         
-        {/* The 3D Scene - responsive height with max-h-[35vh] so it never crowds out the CTA on laptop screens */}
-        <div className="w-full h-[190px] xs:h-[230px] sm:h-[270px] md:h-[310px] lg:h-[340px] max-h-[35vh] flex items-center justify-center flex-shrink-0">
-          <ComingSoon3DScene isDark={isDark} />
+        {/* Sculpted Star Emblem with elegant subtle levitation & atmospheric glow */}
+        <div className="relative w-full h-[200px] xs:h-[240px] sm:h-[280px] md:h-[320px] lg:h-[350px] max-h-[38vh] flex items-center justify-center flex-shrink-0 select-none py-2">
+          {/* Subtle radial back-light glow focused behind emblem center */}
+          <div
+            className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 sm:w-64 sm:h-64 rounded-full blur-[80px] pointer-events-none transition-all duration-700 ${
+              isDark ? 'bg-[#580D1A]/35' : 'bg-[#580D1A]/10'
+            }`}
+          />
+          <img
+            src="/images/brand-star.png"
+            alt="BEYOND HUMANS Sculpted Emblem"
+            className="relative z-10 w-auto h-full max-h-full object-contain filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.45)] transition-transform duration-700 animate-float"
+          />
         </div>
 
         {/* Editorial Content */}
