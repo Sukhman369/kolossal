@@ -21,8 +21,8 @@ const COLLECTION_INFO: Record<string, { title: string; subtitle: string; descrip
     description: 'Engineered for sub-zero climates with Japanese waterproof ripstop and 90/10 goose down insulation.',
   },
   hoodies: {
-    title: 'Heavyweight Hoodies',
-    subtitle: 'Heavyweight French Terry Architecture',
+    title: 'Hoodies',
+    subtitle: 'Customize Premium Fabric',
     description: 'Custom milled double-faced organic cotton with structural non-collapsing boxy drape and drop shoulders.',
   },
   pants: {

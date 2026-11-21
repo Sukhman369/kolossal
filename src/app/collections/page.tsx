@@ -42,8 +42,8 @@ const CURATED_STORIES = [
   },
   {
     handle: 'hoodies',
-    title: 'Heavyweight Hoodies',
-    subtitle: 'Heavyweight French Terry Architecture',
+    title: 'Hoodies',
+    subtitle: 'Customize Premium Fabric',
     description: 'Custom milled double-faced organic cotton with structural non-collapsing boxy drape and drop shoulders.',
     image: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=1200&auto=format&fit=crop',
     itemCount: '3 Styles',
