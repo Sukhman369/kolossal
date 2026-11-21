@@ -99,21 +99,7 @@ export default async function ReturnsAndExchangesPage() {
               At Beyond Humans, we want you to experience our architectural silhouettes with complete confidence. We offer <strong>100% complimentary doorstep size exchanges within 7 days of delivery</strong> across India. If the fit is not what you expected, or if your piece arrived flawed, our team arranges a seamless courier pickup and replacement.
             </p>
 
-            {/* Quick Info Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-8 pt-6 border-t border-snoov-border/60 text-xs font-mono">
-              <div>
-                <span className="text-snoov-muted block text-[10px] uppercase">POLICY TYPE</span>
-                <span className="text-snoov-charcoal font-semibold">Free Size Exchanges (7 Days)</span>
-              </div>
-              <div>
-                <span className="text-snoov-muted block text-[10px] uppercase">ELIGIBLE FOR</span>
-                <span className="text-snoov-charcoal font-semibold">Size Swaps &amp; Flawed Pieces</span>
-              </div>
-              <div>
-                <span className="text-snoov-muted block text-[10px] uppercase">DOORSTEP PICKUP</span>
-                <span className="text-snoov-green font-semibold">100% Complimentary</span>
-              </div>
-            </div>
+
           </div>
         </div>
       </section>
