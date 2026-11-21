@@ -251,7 +251,7 @@ export default function EarlyAccessPage() {
                     type="tel"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="98765 43210"
+                    placeholder="e.g. 98765 43210"
                     disabled={isLoading}
                     className={`flex-1 border rounded-xl px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-sans tracking-wide focus:outline-none transition-all duration-200 disabled:opacity-50 ${
                       isDark
