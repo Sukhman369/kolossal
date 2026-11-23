@@ -645,13 +645,13 @@ function CheckoutContent() {
                 step === 'details' ? 'text-[#580D1A] font-bold' : 'text-emerald-700 font-medium'
               }
             >
-              01 // Shipping Details
+              Shipping Details
             </span>
             <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
             <span
               className={step === 'payment' ? 'text-[#580D1A] font-bold' : 'text-neutral-400'}
             >
-              02 // PayU Payment & Allocation
+              PayU Payment & Allocation
             </span>
           </div>
 
