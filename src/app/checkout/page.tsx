@@ -563,12 +563,10 @@ function CheckoutContent() {
             </span>
           </div>
           <div className="flex justify-between border-b border-neutral-200 pb-3">
-            <span className="text-neutral-500">Carrier</span>
+            <span className="text-neutral-500">Shipping</span>
             <span className="text-neutral-950 font-medium">
               {country === 'India'
-                ? pincodeInfo?.serviceable === false
-                  ? 'India Post / Regional Surface'
-                  : 'Shree Tirupati Express Tracked'
+                ? 'Express Tracked Courier'
                 : 'DHL Express (DDP Tracked)'}
             </span>
           </div>
@@ -819,30 +817,6 @@ function CheckoutContent() {
                 </select>
               </div>
 
-              {/* Shipping Tier Indicator */}
-              <div className="p-4 rounded-xl border border-neutral-200 bg-white flex items-center justify-between text-xs font-mono shadow-xs">
-                <div className="flex items-center space-x-3">
-                  <Truck className="w-4 h-4 text-[#580D1A]" />
-                  <div>
-                    <span className="text-neutral-950 block font-semibold">
-                      {country === 'India'
-                        ? pincodeInfo?.serviceable === false
-                          ? 'India Post / Regional Surface Tracked'
-                          : 'Shree Tirupati Express Tracked (Direct Door)'
-                        : 'DHL Express Tracked (DDP)'}
-                    </span>
-                    <span className="text-neutral-500">
-                      {country === 'India' && pincodeInfo?.estimatedDelivery
-                        ? pincodeInfo.estimatedDelivery
-                        : '2-4 Business Days Express Dispatch'}
-                    </span>
-                  </div>
-                </div>
-                <span className="text-[#580D1A] font-bold">
-                  {shippingCost === 0 ? 'FREE' : formatPrice(shippingCost, cart.subtotal.currencyCode)}
-                </span>
-              </div>
-
               <button
                 type="submit"
                 disabled={isUpdatingCart}
@@ -870,12 +844,10 @@ function CheckoutContent() {
                   </span>
                 </div>
                 <div className="flex justify-between text-neutral-600">
-                  <span>Carrier</span>
+                  <span>Shipping</span>
                   <span className="text-neutral-950 font-medium">
                     {country === 'India'
-                      ? pincodeInfo?.serviceable === false
-                        ? 'India Post / Regional Surface'
-                        : 'Shree Tirupati Express Tracked (Direct Door)'
+                      ? 'Express Tracked Courier'
                       : 'DHL Express Tracked (DDP)'}
                   </span>
                 </div>
