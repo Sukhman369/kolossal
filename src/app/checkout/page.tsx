@@ -808,12 +808,7 @@ function CheckoutContent() {
                   onChange={(e) => setCountry(e.target.value)}
                   className="w-full bg-white border border-neutral-300 px-4 py-3.5 rounded-xl text-xs font-mono tracking-wider text-neutral-900 focus:outline-none focus:border-[#580D1A]"
                 >
-                  <option value="India">India (INR ₹ &bull; PayU Enabled)</option>
-                  <option value="United States">United States (USD)</option>
-                  <option value="United Kingdom">United Kingdom (GBP)</option>
-                  <option value="European Union">European Union (EUR)</option>
-                  <option value="Canada">Canada (CAD)</option>
-                  <option value="Australia">Australia (AUD)</option>
+                  <option value="India">India (INR ₹)</option>
                 </select>
               </div>
 
