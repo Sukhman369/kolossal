@@ -707,7 +707,7 @@ function CheckoutContent() {
                     pattern="[0-9]{10}"
                     maxLength={10}
                     required
-                    placeholder="10-digit mobile number"
+                    placeholder="10-DIGIT MOBILE NUMBER"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
                     className="w-full bg-neutral-50 border border-neutral-300 px-4 py-3.5 rounded-xl text-xs font-mono tracking-wider text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-[#580D1A]"
