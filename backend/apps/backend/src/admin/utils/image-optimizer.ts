@@ -216,3 +216,4 @@ export async function optimizeAndConvertToWebP(
     URL.revokeObjectURL(objectUrl)
   }
 }
+

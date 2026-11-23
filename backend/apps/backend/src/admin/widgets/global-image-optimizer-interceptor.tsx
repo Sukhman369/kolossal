@@ -261,3 +261,4 @@ export const config = defineWidgetConfig({
 })
 
 export default GlobalImageOptimizerInterceptor
+
