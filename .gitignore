@@ -48,4 +48,5 @@ docs/
 
 # graphify
 .graphifyignore
+graphify-out/
 
