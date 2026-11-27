@@ -1,6 +1,17 @@
 import { BlogPost } from './types';
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL || 'http://localhost:9000';
+const PUBLISHABLE_KEY = process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY || 'pk_d1d4eb809e191e41c5af08410e2e8b11214cdf8876e907fe3db4ed1cbd58c5d0';
+
+function getStoreHeaders(): HeadersInit {
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+  };
+  if (PUBLISHABLE_KEY) {
+    headers['x-publishable-api-key'] = PUBLISHABLE_KEY;
+  }
+  return headers;
+}
 
 function mapMedusaPostToBlogPost(raw: any): BlogPost {
   return {
@@ -46,9 +57,7 @@ export async function getLivePosts(): Promise<BlogPost[]> {
   try {
     const res = await fetch(`${BACKEND_URL}/store/blog`, {
       next: { revalidate: 30 }, // ISR: 30 seconds
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: getStoreHeaders(),
     });
 
     if (!res.ok) {
@@ -76,9 +85,7 @@ export async function getLivePostBySlug(slug: string): Promise<BlogPost | undefi
   try {
     const res = await fetch(`${BACKEND_URL}/store/blog/${slug}`, {
       next: { revalidate: 30 },
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: getStoreHeaders(),
     });
 
     if (!res.ok) {
