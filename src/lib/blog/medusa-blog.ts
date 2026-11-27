@@ -40,7 +40,7 @@ function mapMedusaPostToBlogPost(raw: any): BlogPost {
 
 /**
  * Fetch all published blog posts directly from Medusa backend.
- * Returns empty array if database has no articles (no ghost mock fallback).
+ * Returns empty array if database has no published articles.
  */
 export async function getLivePosts(): Promise<BlogPost[]> {
   try {
@@ -52,16 +52,19 @@ export async function getLivePosts(): Promise<BlogPost[]> {
     });
 
     if (!res.ok) {
+      console.error(`[Blog] /store/blog returned ${res.status} ${res.statusText} (URL: ${BACKEND_URL})`);
       return [];
     }
 
     const json = await res.json();
     if (!json.posts || !Array.isArray(json.posts)) {
+      console.error('[Blog] /store/blog response missing posts array:', json);
       return [];
     }
 
     return json.posts.map(mapMedusaPostToBlogPost);
-  } catch {
+  } catch (err) {
+    console.error(`[Blog] Failed to fetch posts from ${BACKEND_URL}/store/blog:`, err);
     return [];
   }
 }
@@ -79,16 +82,19 @@ export async function getLivePostBySlug(slug: string): Promise<BlogPost | undefi
     });
 
     if (!res.ok) {
+      console.error(`[Blog] /store/blog/${slug} returned ${res.status} ${res.statusText}`);
       return undefined;
     }
 
     const json = await res.json();
     if (!json.post) {
+      console.error(`[Blog] /store/blog/${slug} response missing post field:`, json);
       return undefined;
     }
 
     return mapMedusaPostToBlogPost(json.post);
-  } catch {
+  } catch (err) {
+    console.error(`[Blog] Failed to fetch post "${slug}":`, err);
     return undefined;
   }
 }

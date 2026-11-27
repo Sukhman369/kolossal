@@ -120,8 +120,10 @@ export class MedusaCommerceAdapter implements CommerceAdapter {
   }
 
   async getProducts(options?: { limit?: number; collection?: string }): Promise<Product[]> {
+    const isDev = process.env.NODE_ENV === 'development';
+
     if (!this.publishableApiKey) {
-      return MOCK_PRODUCTS.slice(0, options?.limit || 100);
+      return isDev ? MOCK_PRODUCTS.slice(0, options?.limit || 100) : [];
     }
 
     try {
@@ -139,20 +141,32 @@ export class MedusaCommerceAdapter implements CommerceAdapter {
 
       const response = await medusaSdk.store.product.list(queryParams);
 
+      // In production: never fall back to mock data — show real empty state
+      // In development: fall back to mocks so local dev works without a running backend
       if (!response?.products || response.products.length === 0) {
-        return MOCK_PRODUCTS.slice(0, options?.limit || 12);
+        return isDev ? MOCK_PRODUCTS.slice(0, options?.limit || 12) : [];
       }
 
       return response.products.map((p: any) => this.mapMedusaProduct(p));
-    } catch {
-      return MOCK_PRODUCTS.slice(0, options?.limit || 12);
+    } catch (err) {
+      if (isDev) {
+        console.warn('[Medusa Adapter] getProducts failed, using mock data:', err);
+        return MOCK_PRODUCTS.slice(0, options?.limit || 12);
+      }
+      console.error('[Medusa Adapter] getProducts failed in production:', err);
+      return [];
     }
   }
 
   async getProductByHandle(handle: string): Promise<Product | null> {
+    const isDev = process.env.NODE_ENV === 'development';
+
     if (!this.publishableApiKey) {
-      const products = await this.getProducts();
-      return products.find((p) => p.handle === handle) || null;
+      if (isDev) {
+        const products = await this.getProducts();
+        return products.find((p) => p.handle === handle) || null;
+      }
+      return null;
     }
 
     try {
@@ -175,9 +189,14 @@ export class MedusaCommerceAdapter implements CommerceAdapter {
       }
 
       return null;
-    } catch {
-      const products = await this.getProducts();
-      return products.find((p) => p.handle === handle) || null;
+    } catch (err) {
+      if (isDev) {
+        console.warn('[Medusa Adapter] getProductByHandle failed, using mock data:', err);
+        const products = await this.getProducts();
+        return products.find((p) => p.handle === handle) || null;
+      }
+      console.error('[Medusa Adapter] getProductByHandle failed in production:', err);
+      return null;
     }
   }
 

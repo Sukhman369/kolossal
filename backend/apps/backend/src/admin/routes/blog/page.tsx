@@ -513,7 +513,8 @@ const BlogAdminPage = () => {
 
                         <DropdownMenu.Item
                           onClick={() => {
-                            window.open(`http://localhost:3000/blog/${post.slug}`, "_blank")
+                            const siteUrl = (window as any).__MEDUSA_SITE_URL__ || "https://beyondhumansshop.com"
+                            window.open(`${siteUrl}/blog/${post.slug}`, "_blank")
                           }}
                         >
                           <ArrowUpRightOnBox className="mr-2 size-4" />
