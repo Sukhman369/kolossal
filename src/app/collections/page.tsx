@@ -31,6 +31,8 @@ export const metadata: Metadata = {
   },
 };
 
+export const revalidate = 30;
+
 const CURATED_STORIES = [
   {
     handle: 'outerwear',

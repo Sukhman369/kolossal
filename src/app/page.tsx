@@ -26,6 +26,8 @@ export const metadata: Metadata = {
   },
 };
 
+export const revalidate = 30;
+
 export default async function HomePage() {
   const products = await commerce.getProducts({ limit: 12 });
 
