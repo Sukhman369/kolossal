@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
+import Script from 'next/script';
 import { useSearchParams } from 'next/navigation';
 import { useCart } from '../../context/CartContext';
 import { formatPrice } from '../../lib/commerce';
@@ -69,7 +70,9 @@ function CheckoutContent() {
   } | null>(null);
 
   // Status & Progress State
+  const [paymentMethod, setPaymentMethod] = useState<'razorpay' | 'payu'>('razorpay');
   const [isUpdatingCart, setIsUpdatingCart] = useState(false);
+  const [isProcessingRazorpay, setIsProcessingRazorpay] = useState(false);
   const [isRedirectingPayU, setIsRedirectingPayU] = useState(false);
   const [isSimulatingOrder, setIsSimulatingOrder] = useState(false);
   const [paymentError, setPaymentError] = useState<string | null>(null);
@@ -386,6 +389,151 @@ function CheckoutContent() {
     }
   };
 
+  // ── Razorpay Standard Checkout Handler ──
+  const handlePayWithRazorpay = async () => {
+    setIsProcessingRazorpay(true);
+    setPaymentError(null);
+    setPayuNotConfiguredNotice(false);
+
+    try {
+      const razorpayKeyId = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
+      if (!razorpayKeyId) {
+        throw new Error('Razorpay public key is not configured.');
+      }
+
+      const RazorpayCtor = (window as unknown as {
+        Razorpay?: new (options: Record<string, unknown>) => {
+          open: () => void;
+          on: (event: string, cb: (resp: { error?: { description?: string } }) => void) => void;
+        };
+      }).Razorpay;
+
+      if (!RazorpayCtor) {
+        throw new Error('Razorpay checkout script is still loading. Please try again.');
+      }
+
+      const activeCartId = medusaCartId || cart.id;
+      const amountInPaise = Math.round(totalAmount * 100);
+
+      const orderRes = await fetch('/api/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          amount: amountInPaise,
+          currency: cart.subtotal.currencyCode || 'INR',
+          receipt: `bh_${Date.now()}`,
+        }),
+      });
+
+      const orderData = await orderRes.json();
+      if (!orderRes.ok || !orderData.order_id) {
+        throw new Error(orderData.error || 'Failed to create Razorpay order.');
+      }
+
+      const rzp = new RazorpayCtor({
+        key: razorpayKeyId,
+        amount: orderData.amount,
+        currency: orderData.currency,
+        name: 'BEYOND HUMANS',
+        description:
+          cart.items.map((i) => i.title).join(', ').slice(0, 120) || 'BEYOND HUMANS APPAREL',
+        order_id: orderData.order_id,
+        prefill: {
+          name: `${firstName} ${lastName}`.trim(),
+          email,
+          contact: phone || undefined,
+        },
+        theme: {
+          color: '#580D1A',
+        },
+        modal: {
+          ondismiss: () => {
+            setPaymentError('Payment was cancelled before completion. You can try again anytime.');
+            setIsProcessingRazorpay(false);
+          },
+        },
+        handler: async (response: {
+          razorpay_payment_id: string;
+          razorpay_order_id: string;
+          razorpay_signature: string;
+        }) => {
+          try {
+            const verifyRes = await fetch('/api/verify-payment', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+              }),
+            });
+
+            const verifyData = await verifyRes.json();
+            if (!verifyRes.ok || !verifyData.verified) {
+              throw new Error(verifyData.error || 'Payment signature verification failed.');
+            }
+
+            let confirmedOrderNumber = `BH-RZP-${response.razorpay_payment_id}`;
+            if (activeCartId && activeCartId.startsWith('cart_01')) {
+              try {
+                try {
+                  await medusaSdk.store.payment.initiatePaymentSession(
+                    { id: activeCartId } as any,
+                    { provider_id: 'pp_system_default' }
+                  );
+                } catch (payErr) {
+                  console.warn('Payment session initiation notice:', payErr);
+                }
+                const result = await medusaSdk.store.cart.complete(activeCartId);
+                if (result.type === 'order' && result.order) {
+                  const displayId = (result.order as any).display_id;
+                  confirmedOrderNumber = displayId ? `BH-MEDUSA-${displayId}` : result.order.id;
+                  setMedusaOrderId(result.order.id);
+                }
+              } catch (medusaErr) {
+                console.warn('Medusa order completion notice:', medusaErr);
+              }
+            }
+
+            setPayuTxnId(response.razorpay_order_id);
+            setPayuPaymentId(response.razorpay_payment_id);
+            setOrderNumber(confirmedOrderNumber);
+            trackPurchase({
+              orderId: confirmedOrderNumber,
+              value: totalAmount,
+              currency: cart.subtotal.currencyCode || 'INR',
+              numItems: cart.itemCount,
+            });
+            clearCart();
+            setStep('complete');
+          } catch (verifyErr: unknown) {
+            const msg =
+              verifyErr instanceof Error
+                ? verifyErr.message
+                : 'Payment verification failed. Please contact support.';
+            setPaymentError(msg);
+          } finally {
+            setIsProcessingRazorpay(false);
+          }
+        },
+      });
+
+      rzp.on('payment.failed', (resp: { error?: { description?: string } }) => {
+        setPaymentError(
+          resp?.error?.description || 'Payment failed in Razorpay. Please try another method.'
+        );
+        setIsProcessingRazorpay(false);
+      });
+
+      rzp.open();
+    } catch (err: unknown) {
+      console.error('Razorpay Checkout Error:', err);
+      const msg = err instanceof Error ? err.message : 'Could not initiate Razorpay payment.';
+      setPaymentError(msg);
+      setIsProcessingRazorpay(false);
+    }
+  };
+
   // ── PayU Gateway Redirection Handler ──
   const handlePayWithPayU = async () => {
     setIsRedirectingPayU(true);
@@ -619,6 +767,7 @@ function CheckoutContent() {
 
   return (
     <div className="pt-28 sm:pt-36 pb-20 sm:pb-32 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto min-h-screen">
+      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
       {/* Checkout Minimal Header */}
       <div className="flex items-center justify-between border-b border-neutral-200/80 pb-4 sm:pb-6 mb-8 sm:mb-12">
         <div className="flex items-center space-x-2 sm:space-x-3">
@@ -891,11 +1040,54 @@ function CheckoutContent() {
                     Payment Method
                   </h3>
                   <span className="text-[10px] font-mono font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded">
-                    PayU India Active
+                    {paymentMethod === 'razorpay' ? 'Razorpay Active' : 'PayU India Active'}
                   </span>
                 </div>
 
-                {/* PayU Hosted Card */}
+                {/* Gateway Tabs */}
+                <div className="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPaymentMethod('razorpay');
+                      setPaymentError(null);
+                    }}
+                    className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                      paymentMethod === 'razorpay'
+                        ? 'border-[#580D1A] bg-[#580D1A]/5 shadow-xs'
+                        : 'border-neutral-200 bg-white hover:border-neutral-300'
+                    }`}
+                  >
+                    <span className="text-xs font-mono font-bold block text-neutral-900">
+                      Razorpay Checkout
+                    </span>
+                    <span className="text-[10px] font-mono text-neutral-500">
+                      UPI, Cards, NetBanking, Wallets
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPaymentMethod('payu');
+                      setPaymentError(null);
+                    }}
+                    className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                      paymentMethod === 'payu'
+                        ? 'border-[#580D1A] bg-[#580D1A]/5 shadow-xs'
+                        : 'border-neutral-200 bg-white hover:border-neutral-300'
+                    }`}
+                  >
+                    <span className="text-xs font-mono font-bold block text-neutral-900">
+                      PayU India
+                    </span>
+                    <span className="text-[10px] font-mono text-neutral-500">
+                      Hosted Redirect Gateway
+                    </span>
+                  </button>
+                </div>
+
+                {/* Selected Gateway Card */}
                 <div className="border-2 border-[#580D1A] rounded-2xl p-5 sm:p-6 bg-white space-y-4 shadow-sm relative">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-neutral-200 pb-4 gap-2">
                     <div className="flex items-center space-x-3">
@@ -904,7 +1096,9 @@ function CheckoutContent() {
                       </div>
                       <div>
                         <span className="text-xs font-mono text-neutral-900 font-bold block">
-                          PayU Secure Checkout (India)
+                          {paymentMethod === 'razorpay'
+                            ? 'Razorpay Standard Checkout (India)'
+                            : 'PayU Secure Checkout (India)'}
                         </span>
                         <span className="text-[11px] font-mono text-neutral-500">
                           Instant UPI, QR, Credit/Debit Cards, NetBanking
@@ -944,29 +1138,51 @@ function CheckoutContent() {
                   </div>
 
                   <p className="text-[11px] font-mono text-neutral-500 pt-1 leading-relaxed">
-                    Upon clicking, you will be directed securely to PayU to authorize your payment of{' '}
+                    {paymentMethod === 'razorpay'
+                      ? 'Upon clicking, the secure Razorpay payment modal will open to authorize your payment of '
+                      : 'Upon clicking, you will be directed securely to PayU to authorize your payment of '}
                     <strong className="text-neutral-900">{formatPrice(totalAmount, cart.subtotal.currencyCode)}</strong>.
                   </p>
                 </div>
 
-                {/* Primary PayU Action Button */}
-                <button
-                  onClick={handlePayWithPayU}
-                  disabled={isRedirectingPayU || isSimulatingOrder}
-                  className="w-full py-4 bg-[#580D1A] text-white font-semibold text-xs uppercase tracking-[0.2em] rounded-full hover:bg-[#430913] transition-colors shadow-lg shadow-[#580D1A]/25 disabled:opacity-60 flex items-center justify-center space-x-2 cursor-pointer active:scale-98"
-                >
-                  {isRedirectingPayU ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Connecting to PayU Gateway...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Pay {formatPrice(totalAmount, cart.subtotal.currencyCode)} with PayU</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </>
-                  )}
-                </button>
+                {/* Primary Payment Action Button */}
+                {paymentMethod === 'razorpay' ? (
+                  <button
+                    onClick={handlePayWithRazorpay}
+                    disabled={isProcessingRazorpay || isSimulatingOrder}
+                    className="w-full py-4 bg-[#580D1A] text-white font-semibold text-xs uppercase tracking-[0.2em] rounded-full hover:bg-[#430913] transition-colors shadow-lg shadow-[#580D1A]/25 disabled:opacity-60 flex items-center justify-center space-x-2 cursor-pointer active:scale-98"
+                  >
+                    {isProcessingRazorpay ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Opening Razorpay Checkout...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Pay {formatPrice(totalAmount, cart.subtotal.currencyCode)} with Razorpay</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </>
+                    )}
+                  </button>
+                ) : (
+                  <button
+                    onClick={handlePayWithPayU}
+                    disabled={isRedirectingPayU || isSimulatingOrder}
+                    className="w-full py-4 bg-[#580D1A] text-white font-semibold text-xs uppercase tracking-[0.2em] rounded-full hover:bg-[#430913] transition-colors shadow-lg shadow-[#580D1A]/25 disabled:opacity-60 flex items-center justify-center space-x-2 cursor-pointer active:scale-98"
+                  >
+                    {isRedirectingPayU ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Connecting to PayU Gateway...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Pay {formatPrice(totalAmount, cart.subtotal.currencyCode)} with PayU</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </>
+                    )}
+                  </button>
+                )}
 
                 {/* Secondary Simulation Option (For quick developer testing) */}
                 <div className="pt-2 text-center">
