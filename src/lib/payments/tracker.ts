@@ -27,7 +27,7 @@ export interface PaymentAttempt {
   error?: string;
   mihpayid?: string;
   bankRefNum?: string;
-  gateway: 'payu';
+  gateway: 'razorpay' | 'payu';
   createdAt: string;
   updatedAt: string;
 }

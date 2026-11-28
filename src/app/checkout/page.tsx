@@ -3,7 +3,6 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import Script from 'next/script';
-import { useSearchParams } from 'next/navigation';
 import { useCart } from '../../context/CartContext';
 import { formatPrice } from '../../lib/commerce';
 import { medusaSdk } from '../../lib/commerce/medusa-client';
@@ -37,7 +36,6 @@ const COUNTRY_CODE_MAP: Record<string, string> = {
 
 function CheckoutContent() {
   const { cart, clearCart } = useCart();
-  const searchParams = useSearchParams();
 
   const [step, setStep] = useState<'details' | 'payment' | 'complete'>('details');
 
@@ -51,8 +49,8 @@ function CheckoutContent() {
   const [country, setCountry] = useState('India');
   const [postalCode, setPostalCode] = useState('');
   const [orderNumber, setOrderNumber] = useState('');
-  const [payuTxnId, setPayuTxnId] = useState<string | null>(null);
-  const [payuPaymentId, setPayuPaymentId] = useState<string | null>(null);
+  const [razorpayOrderId, setRazorpayOrderId] = useState<string | null>(null);
+  const [razorpayPaymentId, setRazorpayPaymentId] = useState<string | null>(null);
   const [medusaOrderId, setMedusaOrderId] = useState<string | null>(null);
   const [medusaCartId, setMedusaCartId] = useState<string | null>(null);
 
@@ -70,13 +68,10 @@ function CheckoutContent() {
   } | null>(null);
 
   // Status & Progress State
-  const [paymentMethod, setPaymentMethod] = useState<'razorpay' | 'payu'>('razorpay');
   const [isUpdatingCart, setIsUpdatingCart] = useState(false);
   const [isProcessingRazorpay, setIsProcessingRazorpay] = useState(false);
-  const [isRedirectingPayU, setIsRedirectingPayU] = useState(false);
   const [isSimulatingOrder, setIsSimulatingOrder] = useState(false);
   const [paymentError, setPaymentError] = useState<string | null>(null);
-  const [payuNotConfiguredNotice, setPayuNotConfiguredNotice] = useState(false);
 
   // Promotion & Coupon Code State
   const [promoCode, setPromoCode] = useState('');
@@ -99,32 +94,6 @@ function CheckoutContent() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  // Check URL search parameters on mount (PayU returns via callback)
-  useEffect(() => {
-    const status = searchParams.get('status');
-    const txnid = searchParams.get('txnid');
-    const mihpayid = searchParams.get('mihpayid');
-    const err = searchParams.get('error');
-
-    if (status === 'success' && txnid) {
-      const generatedOrderNumber = mihpayid ? `BH-PAYU-${mihpayid}` : txnid;
-      setPayuTxnId(txnid);
-      setPayuPaymentId(mihpayid || txnid);
-      setOrderNumber(generatedOrderNumber);
-      setStep('complete');
-      trackPurchase({
-        orderId: generatedOrderNumber,
-        value: cart.subtotal.amount,
-        currency: cart.subtotal.currencyCode || 'INR',
-        numItems: cart.itemCount,
-      });
-      clearCart();
-    } else if (status === 'failed') {
-      setPaymentError(err || 'Payment was unsuccessful or cancelled. Please try again.');
-      setStep('payment');
-    }
-  }, [searchParams, clearCart]);
 
   // Live Pincode Serviceability Check (Shree Tirupati Courier Network)
   useEffect(() => {
@@ -393,7 +362,6 @@ function CheckoutContent() {
   const handlePayWithRazorpay = async () => {
     setIsProcessingRazorpay(true);
     setPaymentError(null);
-    setPayuNotConfiguredNotice(false);
 
     try {
       const razorpayKeyId = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
@@ -495,8 +463,8 @@ function CheckoutContent() {
               }
             }
 
-            setPayuTxnId(response.razorpay_order_id);
-            setPayuPaymentId(response.razorpay_payment_id);
+            setRazorpayOrderId(response.razorpay_order_id);
+            setRazorpayPaymentId(response.razorpay_payment_id);
             setOrderNumber(confirmedOrderNumber);
             trackPurchase({
               orderId: confirmedOrderNumber,
@@ -531,73 +499,6 @@ function CheckoutContent() {
       const msg = err instanceof Error ? err.message : 'Could not initiate Razorpay payment.';
       setPaymentError(msg);
       setIsProcessingRazorpay(false);
-    }
-  };
-
-  // ── PayU Gateway Redirection Handler ──
-  const handlePayWithPayU = async () => {
-    setIsRedirectingPayU(true);
-    setPaymentError(null);
-    setPayuNotConfiguredNotice(false);
-
-    try {
-      const activeCartId = medusaCartId || cart.id;
-      const res = await fetch('/api/payu/initiate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          amount: totalAmount,
-          cartId: activeCartId,
-          email,
-          firstname: firstName,
-          lastname: lastName,
-          phone: phone || '9888898888',
-          address,
-          city,
-          postalCode,
-          country,
-          items: cart.items.map((i) => ({
-            title: i.title,
-            quantity: i.quantity,
-            size: i.size,
-            price: i.price.amount,
-          })),
-          productinfo: cart.items.map((i) => i.title).join(' ').replace(/[^a-zA-Z0-9\s]/g, '').slice(0, 50) || 'BEYOND HUMANS APPAREL',
-        }),
-      });
-
-      const data = await res.json();
-
-      if (!res.ok || !data.success) {
-        if (data.error === 'PAYU_NOT_CONFIGURED') {
-          setPayuNotConfiguredNotice(true);
-          setIsRedirectingPayU(false);
-          return;
-        }
-        throw new Error(data.error || 'Failed to initiate PayU payment.');
-      }
-
-      // Dynamically construct and submit the PayU POST form
-      const form = document.createElement('form');
-      form.method = 'POST';
-      form.action = data.actionUrl;
-
-      for (const [key, value] of Object.entries(data.params)) {
-        if (value !== undefined && value !== null) {
-          const input = document.createElement('input');
-          input.type = 'hidden';
-          input.name = key;
-          input.value = String(value);
-          form.appendChild(input);
-        }
-      }
-
-      document.body.appendChild(form);
-      form.submit();
-    } catch (err: any) {
-      console.error('PayU Initiate Error:', err);
-      setPaymentError(err?.message || 'Could not connect to PayU Gateway. Please try again.');
-      setIsRedirectingPayU(false);
     }
   };
 
@@ -695,11 +596,11 @@ function CheckoutContent() {
           <p className="text-xs sm:text-sm font-mono text-neutral-500">
             Order Reference: <span className="text-neutral-900 font-bold">{orderNumber}</span>
           </p>
-          {payuTxnId && (
+          {razorpayOrderId && (
             <p className="text-[11px] font-mono text-neutral-500">
-              PayU Transaction ID: <span className="font-semibold text-neutral-800">{payuTxnId}</span>
-              {payuPaymentId && payuPaymentId !== payuTxnId && (
-                <span> &bull; Payment ID: {payuPaymentId}</span>
+              Razorpay Order ID: <span className="font-semibold text-neutral-800">{razorpayOrderId}</span>
+              {razorpayPaymentId && (
+                <span> &bull; Payment ID: {razorpayPaymentId}</span>
               )}
             </p>
           )}
@@ -773,7 +674,7 @@ function CheckoutContent() {
         <div className="flex items-center space-x-2 sm:space-x-3">
           <Lock className="w-4 h-4 text-[#580D1A]" />
           <span className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.2em] sm:tracking-[0.25em] text-neutral-600 font-medium">
-            Encrypted Headless Checkout &bull; PayU 256-Bit SSL
+            Encrypted Headless Checkout &bull; Razorpay 256-Bit SSL
           </span>
         </div>
         <Link
@@ -800,7 +701,7 @@ function CheckoutContent() {
             <span
               className={step === 'payment' ? 'text-[#580D1A] font-bold' : 'text-neutral-400'}
             >
-              PayU Payment & Allocation
+              Payment & Allocation
             </span>
           </div>
 
@@ -845,7 +746,7 @@ function CheckoutContent() {
                   />
                 </div>
 
-                {/* Recipient Phone (Mandatory for PayU and courier dispatch) */}
+                {/* Recipient Phone (Mandatory for Razorpay and courier dispatch) */}
                 <div className="flex items-center space-x-2">
                   <div className="bg-neutral-100 border border-neutral-300 px-3.5 py-3.5 rounded-xl text-xs font-mono font-medium text-neutral-700 select-none">
                     +91
@@ -1012,27 +913,6 @@ function CheckoutContent() {
                 </div>
               )}
 
-              {/* PayU Not Yet Configured in .env Helper Banner */}
-              {payuNotConfiguredNotice && (
-                <div className="p-5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-xs font-mono space-y-2 shadow-xs">
-                  <div className="flex items-center space-x-2 font-bold text-amber-950">
-                    <AlertCircle className="w-4 h-4 text-amber-700" />
-                    <span>PayU Test Credentials Required</span>
-                  </div>
-                  <p className="text-[11px] leading-relaxed text-amber-800">
-                    The PayU payment integration is fully installed and active. To connect to the PayU Test Sandbox, please paste your test Key and Salt into <code className="bg-amber-100 px-1.5 py-0.5 rounded font-bold">.env.local</code>:
-                  </p>
-                  <pre className="p-2.5 rounded bg-amber-100/70 border border-amber-200 text-[10px] overflow-x-auto text-amber-950 font-semibold">
-                    PAYU_ENV=test{'\n'}
-                    PAYU_MERCHANT_KEY=your_test_key{'\n'}
-                    PAYU_MERCHANT_SALT=your_test_salt
-                  </pre>
-                  <p className="text-[11px] text-amber-700 pt-1">
-                    In the meantime, you can use the simulation button below to test the complete order workflow.
-                  </p>
-                </div>
-              )}
-
               {/* Payment Method Selector */}
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
@@ -1040,54 +920,11 @@ function CheckoutContent() {
                     Payment Method
                   </h3>
                   <span className="text-[10px] font-mono font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded">
-                    {paymentMethod === 'razorpay' ? 'Razorpay Active' : 'PayU India Active'}
+                    Razorpay Active
                   </span>
                 </div>
 
-                {/* Gateway Tabs */}
-                <div className="grid grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPaymentMethod('razorpay');
-                      setPaymentError(null);
-                    }}
-                    className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                      paymentMethod === 'razorpay'
-                        ? 'border-[#580D1A] bg-[#580D1A]/5 shadow-xs'
-                        : 'border-neutral-200 bg-white hover:border-neutral-300'
-                    }`}
-                  >
-                    <span className="text-xs font-mono font-bold block text-neutral-900">
-                      Razorpay Checkout
-                    </span>
-                    <span className="text-[10px] font-mono text-neutral-500">
-                      UPI, Cards, NetBanking, Wallets
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPaymentMethod('payu');
-                      setPaymentError(null);
-                    }}
-                    className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                      paymentMethod === 'payu'
-                        ? 'border-[#580D1A] bg-[#580D1A]/5 shadow-xs'
-                        : 'border-neutral-200 bg-white hover:border-neutral-300'
-                    }`}
-                  >
-                    <span className="text-xs font-mono font-bold block text-neutral-900">
-                      PayU India
-                    </span>
-                    <span className="text-[10px] font-mono text-neutral-500">
-                      Hosted Redirect Gateway
-                    </span>
-                  </button>
-                </div>
-
-                {/* Selected Gateway Card */}
+                {/* Razorpay Card */}
                 <div className="border-2 border-[#580D1A] rounded-2xl p-5 sm:p-6 bg-white space-y-4 shadow-sm relative">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-neutral-200 pb-4 gap-2">
                     <div className="flex items-center space-x-3">
@@ -1096,9 +933,7 @@ function CheckoutContent() {
                       </div>
                       <div>
                         <span className="text-xs font-mono text-neutral-900 font-bold block">
-                          {paymentMethod === 'razorpay'
-                            ? 'Razorpay Standard Checkout (India)'
-                            : 'PayU Secure Checkout (India)'}
+                          Razorpay Standard Checkout (India)
                         </span>
                         <span className="text-[11px] font-mono text-neutral-500">
                           Instant UPI, QR, Credit/Debit Cards, NetBanking
@@ -1106,7 +941,7 @@ function CheckoutContent() {
                       </div>
                     </div>
                     <span className="text-[10px] font-mono font-semibold text-[#580D1A] bg-[#580D1A]/10 px-2.5 py-1 rounded-full self-start sm:self-auto">
-                      TEST SANDBOX READY
+                      256-BIT SSL SECURE
                     </span>
                   </div>
 
@@ -1138,58 +973,36 @@ function CheckoutContent() {
                   </div>
 
                   <p className="text-[11px] font-mono text-neutral-500 pt-1 leading-relaxed">
-                    {paymentMethod === 'razorpay'
-                      ? 'Upon clicking, the secure Razorpay payment modal will open to authorize your payment of '
-                      : 'Upon clicking, you will be directed securely to PayU to authorize your payment of '}
+                    Upon clicking, the secure Razorpay payment modal will open to authorize your payment of{' '}
                     <strong className="text-neutral-900">{formatPrice(totalAmount, cart.subtotal.currencyCode)}</strong>.
                   </p>
                 </div>
 
-                {/* Primary Payment Action Button */}
-                {paymentMethod === 'razorpay' ? (
-                  <button
-                    onClick={handlePayWithRazorpay}
-                    disabled={isProcessingRazorpay || isSimulatingOrder}
-                    className="w-full py-4 bg-[#580D1A] text-white font-semibold text-xs uppercase tracking-[0.2em] rounded-full hover:bg-[#430913] transition-colors shadow-lg shadow-[#580D1A]/25 disabled:opacity-60 flex items-center justify-center space-x-2 cursor-pointer active:scale-98"
-                  >
-                    {isProcessingRazorpay ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Opening Razorpay Checkout...</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>Pay {formatPrice(totalAmount, cart.subtotal.currencyCode)} with Razorpay</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </>
-                    )}
-                  </button>
-                ) : (
-                  <button
-                    onClick={handlePayWithPayU}
-                    disabled={isRedirectingPayU || isSimulatingOrder}
-                    className="w-full py-4 bg-[#580D1A] text-white font-semibold text-xs uppercase tracking-[0.2em] rounded-full hover:bg-[#430913] transition-colors shadow-lg shadow-[#580D1A]/25 disabled:opacity-60 flex items-center justify-center space-x-2 cursor-pointer active:scale-98"
-                  >
-                    {isRedirectingPayU ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Connecting to PayU Gateway...</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>Pay {formatPrice(totalAmount, cart.subtotal.currencyCode)} with PayU</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </>
-                    )}
-                  </button>
-                )}
+                {/* Primary Razorpay Action Button */}
+                <button
+                  onClick={handlePayWithRazorpay}
+                  disabled={isProcessingRazorpay || isSimulatingOrder}
+                  className="w-full py-4 bg-[#580D1A] text-white font-semibold text-xs uppercase tracking-[0.2em] rounded-full hover:bg-[#430913] transition-colors shadow-lg shadow-[#580D1A]/25 disabled:opacity-60 flex items-center justify-center space-x-2 cursor-pointer active:scale-98"
+                >
+                  {isProcessingRazorpay ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Opening Razorpay Checkout...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Pay {formatPrice(totalAmount, cart.subtotal.currencyCode)} with Razorpay</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </>
+                  )}
+                </button>
 
                 {/* Secondary Simulation Option (For quick developer testing) */}
                 <div className="pt-2 text-center">
                   <button
                     type="button"
                     onClick={handleSimulateTestOrder}
-                    disabled={isRedirectingPayU || isSimulatingOrder}
+                    disabled={isProcessingRazorpay || isSimulatingOrder}
                     className="inline-flex items-center space-x-1.5 text-[11px] font-mono text-neutral-500 hover:text-neutral-900 underline underline-offset-4 transition-colors"
                   >
                     {isSimulatingOrder ? (
