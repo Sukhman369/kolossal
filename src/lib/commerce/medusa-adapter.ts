@@ -104,7 +104,8 @@ export class MedusaCommerceAdapter implements CommerceAdapter {
       };
     });
 
-    const subtotalAmount = cart.subtotal ?? cart.item_subtotal ?? items.reduce((sum, it) => sum + it.price.amount * it.quantity, 0);
+    const itemsSubtotal = items.reduce((sum, it) => sum + it.price.amount * it.quantity, 0);
+    const subtotalAmount = cart.item_subtotal ?? itemsSubtotal;
     const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
 
     return {
