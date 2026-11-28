@@ -44,9 +44,21 @@ async function fixUrls() {
     [backendUrl]
   );
 
+  const res3 = await client.query(
+    `UPDATE post
+     SET cover_image = jsonb_set(
+       cover_image,
+       '{url}',
+       to_jsonb(REPLACE(cover_image->>'url', 'http://localhost:9000', $1))
+     )
+     WHERE cover_image->>'url' LIKE 'http://localhost:9000%';`,
+    [backendUrl]
+  );
+
   console.log(`\nSuccessfully updated:`);
   console.log(`- ${res1.rowCount} product thumbnail(s)`);
   console.log(`- ${res2.rowCount} product image(s)`);
+  console.log(`- ${res3.rowCount} blog post cover image(s)`);
   console.log(`\nAll URLs are now live pointing to: ${backendUrl}/static/...`);
 
   await client.end();
