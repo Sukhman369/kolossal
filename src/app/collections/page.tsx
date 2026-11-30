@@ -109,9 +109,6 @@ export default async function CollectionsPage() {
       <section className="mb-20 sm:mb-28">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[#580D1A] block mb-1 font-semibold">
-              CURRENT ALLOCATION
-            </span>
             <h2 className="text-xl sm:text-2xl font-bold uppercase tracking-tight text-neutral-900">
               The Catalog
             </h2>
