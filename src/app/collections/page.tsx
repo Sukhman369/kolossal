@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Metadata } from 'next';
-import { ArrowUpRight, SlidersHorizontal, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { commerce } from '../../lib/commerce';
 import CollectionsProductGrid from '../../components/products/CollectionsProductGrid';
 
@@ -101,14 +101,6 @@ export default async function CollectionsPage() {
               Every garment and artifact engineered by Beyond Humans. Designed with architectural proportions,
               custom-milled textiles, and zero seasonal obsolescence.
             </p>
-          </div>
-
-          {/* Stats Badge */}
-          <div className="flex items-center space-x-3 text-xs font-mono">
-            <div className="flex items-center space-x-2 px-4 py-2.5 rounded-full border border-[#580D1A]/20 bg-[#580D1A]/5 text-[#580D1A] font-semibold shadow-xs">
-              <SlidersHorizontal className="w-3.5 h-3.5 text-[#580D1A]" />
-              <span>{products.length} Total Pieces Live</span>
-            </div>
           </div>
         </div>
       </div>
