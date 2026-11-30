@@ -113,9 +113,6 @@ export default async function CollectionsPage() {
               The Catalog
             </h2>
           </div>
-          <span className="text-xs font-mono text-neutral-500">
-            Live Medusa Catalog
-          </span>
         </div>
 
         <CollectionsProductGrid initialProducts={products} />
