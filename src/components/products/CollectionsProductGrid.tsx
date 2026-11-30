@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState, useMemo, useRef, useEffect } from 'react';
-import { Search, X, SlidersHorizontal, ArrowUpDown, RotateCcw, Check } from 'lucide-react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { X, SlidersHorizontal, ArrowUpDown, RotateCcw, Check } from 'lucide-react';
 import { Product } from '../../lib/commerce';
 import ProductCard from './ProductCard';
 
@@ -12,12 +12,10 @@ interface CollectionsProductGridProps {
 type SortOption = 'featured' | 'price-asc' | 'price-desc' | 'name-asc';
 
 export default function CollectionsProductGrid({ initialProducts }: CollectionsProductGridProps) {
-  const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedSize, setSelectedSize] = useState<string>('all');
   const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const inputRef = useRef<HTMLInputElement>(null);
 
   // Close drawer on ESC key
   useEffect(() => {
@@ -71,10 +69,8 @@ export default function CollectionsProductGrid({ initialProducts }: CollectionsP
     });
   }, [initialProducts]);
 
-  // Combined Search + Category + Size + Sort Filtering
+  // Combined Category + Size + Sort Filtering
   const filteredProducts = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
-
     const results = initialProducts.filter((p) => {
       if (selectedCategory !== 'all' && (p.category || 'Apparel').toLowerCase() !== selectedCategory.toLowerCase()) {
         return false;
@@ -82,20 +78,6 @@ export default function CollectionsProductGrid({ initialProducts }: CollectionsP
 
       if (selectedSize !== 'all' && !(p.sizes || []).some((s) => s.toLowerCase() === selectedSize.toLowerCase())) {
         return false;
-      }
-
-      if (query) {
-        const titleMatch = p.title?.toLowerCase().includes(query);
-        const subtitleMatch = p.subtitle?.toLowerCase().includes(query);
-        const categoryMatch = p.category?.toLowerCase().includes(query);
-        const descMatch = p.description?.toLowerCase().includes(query);
-        const tagMatch = p.tags?.some((t) => t.toLowerCase().includes(query));
-        const colorMatch = p.colors?.some((c) => c.toLowerCase().includes(query));
-        const badgeMatch = p.badge?.toLowerCase().includes(query);
-
-        if (!titleMatch && !subtitleMatch && !categoryMatch && !descMatch && !tagMatch && !colorMatch && !badgeMatch) {
-          return false;
-        }
       }
 
       return true;
@@ -107,59 +89,22 @@ export default function CollectionsProductGrid({ initialProducts }: CollectionsP
       if (sortBy === 'name-asc') return a.title.localeCompare(b.title);
       return 0;
     });
-  }, [initialProducts, searchQuery, selectedCategory, selectedSize, sortBy]);
+  }, [initialProducts, selectedCategory, selectedSize, sortBy]);
 
   const activeFilterCount = (selectedCategory !== 'all' ? 1 : 0) + (selectedSize !== 'all' ? 1 : 0);
-  const hasActiveFilters = searchQuery !== '' || activeFilterCount > 0 || sortBy !== 'featured';
+  const hasActiveFilters = activeFilterCount > 0 || sortBy !== 'featured';
 
   const handleClearAll = () => {
-    setSearchQuery('');
     setSelectedCategory('all');
     setSelectedSize('all');
     setSortBy('featured');
-    inputRef.current?.focus();
-  };
-
-  const handleClearSearch = () => {
-    setSearchQuery('');
-    inputRef.current?.focus();
   };
 
   return (
     <div className="w-full space-y-8">
-      {/* 1. Ultra-Compact Top Toolbar (Search Bar + Sort + Slide-out Filter Button) */}
+      {/* 1. Ultra-Compact Top Toolbar (Sort + Slide-out Filter Button) */}
       <div className="w-full space-y-3">
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          {/* Minimalist White Search Bar */}
-          <div className="relative flex-1 group rounded-2xl bg-white p-1.5 sm:p-2 border border-neutral-200/90 shadow-[0_2px_12px_rgba(0,0,0,0.03)] transition-all duration-300 hover:border-neutral-300 focus-within:border-[#580D1A] focus-within:ring-4 focus-within:ring-[#580D1A]/10">
-            <div className="flex items-center gap-3 px-3 py-1">
-              <div className="w-7 h-7 rounded-lg bg-[#580D1A]/5 border border-[#580D1A]/15 flex items-center justify-center text-[#580D1A] flex-shrink-0 group-focus-within:bg-[#580D1A]/10 transition-colors">
-                <Search className="w-3.5 h-3.5" />
-              </div>
-
-              <input
-                ref={inputRef}
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search archive... (e.g. Hoodie, Heavyweight, Down, Obsidian)"
-                className="w-full bg-transparent text-neutral-950 placeholder-neutral-400 text-xs sm:text-sm font-mono tracking-wide focus:outline-none focus:ring-0 selection:bg-[#580D1A] selection:text-white"
-              />
-
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={handleClearSearch}
-                  className="px-2 py-1 rounded-md bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] font-mono uppercase tracking-wider flex items-center gap-1 transition-colors flex-shrink-0"
-                  aria-label="Clear search"
-                >
-                  <span>Clear</span>
-                  <X className="w-3 h-3 text-[#580D1A]" />
-                </button>
-              )}
-            </div>
-          </div>
-
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
           {/* Right Controls: Sort Dropdown + Filter Drawer Toggle Button */}
           <div className="flex items-center gap-2.5 flex-shrink-0">
             {/* Sort Dropdown */}
@@ -225,15 +170,6 @@ export default function CollectionsProductGrid({ initialProducts }: CollectionsP
                 <span>Size: {selectedSize}</span>
                 <button type="button" onClick={() => setSelectedSize('all')} aria-label="Remove size filter">
                   <X className="w-3 h-3 hover:text-black" />
-                </button>
-              </span>
-            )}
-
-            {searchQuery && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-100 text-neutral-800 text-[11px] font-semibold border border-neutral-200">
-                <span>&ldquo;{searchQuery}&rdquo;</span>
-                <button type="button" onClick={handleClearSearch} aria-label="Remove search query">
-                  <X className="w-3 h-3 text-[#580D1A]" />
                 </button>
               </span>
             )}
@@ -421,7 +357,7 @@ export default function CollectionsProductGrid({ initialProducts }: CollectionsP
             No silhouettes match your current criteria
           </h3>
           <p className="text-xs sm:text-sm font-light text-neutral-500 max-w-md mx-auto leading-relaxed">
-            Try adjusting your category selection, clearing the size filter, or searching with broader keywords.
+            Try adjusting your category selection or clearing the size filter.
           </p>
           <div className="pt-2">
             <button
