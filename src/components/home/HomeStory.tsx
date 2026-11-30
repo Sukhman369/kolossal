@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Compass } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 export default function HomeStory() {
   const [inView, setInView] = useState(false);
@@ -49,13 +49,6 @@ export default function HomeStory() {
             {/* Left Column: Editorial Headline & Manifesto Excerpt */}
             <div className="lg:col-span-7 space-y-6 sm:space-y-8">
               <div className="space-y-3">
-                <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#580D1A]/10 border border-[#580D1A]/20">
-                  <Compass className="w-3.5 h-3.5 text-[#580D1A]" />
-                  <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.25em] text-[#580D1A] uppercase font-bold">
-                    ORIGINS &bull; IN-HOUSE WORKSHOP
-                  </span>
-                </div>
-
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight leading-[0.98] text-neutral-950">
                   LIMITED EDITIONS.
                   <br />
