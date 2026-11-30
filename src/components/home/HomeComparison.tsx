@@ -164,69 +164,17 @@ export default function HomeComparison() {
           </div>
         </div>
 
-        {/* Mobile View: Vertical Comparison Cards (Zero Scroll Trap, 100% Smooth Scrolling) */}
-        <div className="md:hidden space-y-4">
-          {COMPARISON_DATA.map((row, idx) => (
-            <div
-              key={row.dimension}
-              style={{
-                transitionDelay: inView ? `${Math.min(idx * 40, 280)}ms` : '0ms',
-              }}
-              className={`rounded-2xl border border-neutral-200/90 bg-[#FAF9F7] overflow-hidden p-4 space-y-3 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] shadow-xs ${
-                inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-              }`}
-            >
-              {/* Header */}
-              <div className="border-b border-neutral-200/80 pb-2.5">
-                <span className="text-[10px] font-mono font-bold text-[#580D1A] tracking-[0.2em] uppercase block">
-                  {String(idx + 1).padStart(2, '0')} // {row.dimension}
-                </span>
-                <span className="text-xs font-semibold text-neutral-900 block mt-0.5">
-                  {row.metric}
-                </span>
-              </div>
+        {/* Mobile Swipe Hint */}
+        <p className="md:hidden text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400">
+          Swipe horizontally to compare &rarr;
+        </p>
 
-              {/* Beyond Humans (Superior) */}
-              <div className="p-3.5 rounded-xl bg-white border border-[#580D1A]/25 shadow-xs space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono text-[#580D1A] font-bold tracking-widest uppercase">
-                    BEYOND HUMANS
-                  </span>
-                  <div className="w-4 h-4 rounded-full bg-[#580D1A]/10 text-[#580D1A] flex items-center justify-center">
-                    <Check className="w-3 h-3 stroke-[2.5]" />
-                  </div>
-                </div>
-                <h4 className="text-xs font-bold uppercase text-neutral-950">
-                  {row.beyondHumans.title}
-                </h4>
-                <p className="text-[11px] text-neutral-600 font-light leading-relaxed">
-                  {row.beyondHumans.detail}
-                </p>
-              </div>
-
-              {/* Standard Market (Inferior) */}
-              <div className="p-3.5 rounded-xl bg-neutral-100/70 border border-neutral-200/60 space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono text-neutral-500 font-medium tracking-wider uppercase">
-                    STANDARD MARKET
-                  </span>
-                  <div className="w-4 h-4 rounded-full bg-neutral-200 text-neutral-500 flex items-center justify-center">
-                    <X className="w-3 h-3 stroke-[2.5]" />
-                  </div>
-                </div>
-                <h4 className="text-xs font-medium uppercase text-neutral-700">
-                  {row.market.title}
-                </h4>
-                <p className="text-[11px] text-neutral-500 font-light leading-relaxed">
-                  {row.market.detail}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Desktop View: Full 12-Column Architectural Matrix */}
-        <div className="hidden md:block w-full rounded-2xl sm:rounded-3xl border border-neutral-200/90 overflow-hidden bg-[#FAF9F7] shadow-xs">
+        {/* Responsive 12-Column Architectural Matrix (Horizontally scrollable on mobile without blocking vertical scroll) */}
+        <div
+          className="w-full overflow-x-auto rounded-2xl sm:rounded-3xl border border-neutral-200/90 bg-[#FAF9F7] shadow-xs"
+          style={{ touchAction: 'pan-x pan-y' }}
+        >
+          <div className="min-w-[760px] md:min-w-0">
           {/* Table Header Row */}
           <div className="grid grid-cols-12 bg-white border-b border-neutral-200/90 text-xs font-mono uppercase tracking-[0.18em]">
             <div className="col-span-4 p-4 sm:p-6 text-neutral-500 font-semibold flex items-center">
@@ -301,6 +249,7 @@ export default function HomeComparison() {
                 </div>
               </div>
             ))}
+          </div>
           </div>
         </div>
 
