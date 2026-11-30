@@ -97,10 +97,6 @@ export default async function CollectionsPage() {
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-neutral-950">
               ALL COLLECTIONS
             </h1>
-            <p className="text-xs sm:text-sm font-light text-neutral-600 max-w-xl leading-relaxed">
-              Every garment and artifact engineered by Beyond Humans. Designed with architectural proportions,
-              custom-milled textiles, and zero seasonal obsolescence.
-            </p>
           </div>
         </div>
       </div>
