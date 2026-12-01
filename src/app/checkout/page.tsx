@@ -669,21 +669,6 @@ function CheckoutContent() {
   return (
     <div className="pt-28 sm:pt-36 pb-20 sm:pb-32 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto min-h-screen">
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
-      {/* Checkout Minimal Header */}
-      <div className="flex items-center justify-between border-b border-neutral-200/80 pb-4 sm:pb-6 mb-8 sm:mb-12">
-        <div className="flex items-center space-x-2 sm:space-x-3">
-          <Lock className="w-4 h-4 text-[#580D1A]" />
-          <span className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.2em] sm:tracking-[0.25em] text-neutral-600 font-medium">
-            Encrypted Headless Checkout &bull; Razorpay 256-Bit SSL
-          </span>
-        </div>
-        <Link
-          href="/"
-          className="text-xs font-mono uppercase tracking-wider text-[#580D1A] hover:underline underline-offset-4 font-medium transition-colors"
-        >
-          Back to Store
-        </Link>
-      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
         {/* Left Column: Form Workflow (7 cols) */}
