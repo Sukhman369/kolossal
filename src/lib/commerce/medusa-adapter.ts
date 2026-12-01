@@ -30,13 +30,18 @@ export class MedusaCommerceAdapter implements CommerceAdapter {
     const rawPrice = firstVariant?.calculated_price?.calculated_amount ?? firstVariant?.prices?.[0]?.amount ?? 5490;
     const currency = (firstVariant?.calculated_price?.currency_code || firstVariant?.prices?.[0]?.currency_code || 'INR').toUpperCase();
 
-    // Dynamically derive sizes and colors from Medusa product options & variants
+    // Dynamically derive sizes and colors from active variants first (so deleted variants never linger in UI)
     const sizeOption = (p.options || []).find((o: any) => o.title?.toLowerCase() === 'size');
     const colorOption = (p.options || []).find((o: any) => o.title?.toLowerCase() === 'color');
-    const derivedSizes = (sizeOption?.values?.map((v: any) => v.value) || 
-      Array.from(new Set(p.variants?.flatMap((v: any) => v.options?.filter((o: any) => (o.option?.title || o.title)?.toLowerCase() === 'size').map((o: any) => o.value)) || []))) as string[];
-    const derivedColors = (colorOption?.values?.map((v: any) => v.value) || 
-      Array.from(new Set(p.variants?.flatMap((v: any) => v.options?.filter((o: any) => (o.option?.title || o.title)?.toLowerCase() === 'color').map((o: any) => o.value)) || []))) as string[];
+    const variantSizes = Array.from(
+      new Set(p.variants?.flatMap((v: any) => v.options?.filter((o: any) => (o.option?.title || o.title)?.toLowerCase() === 'size').map((o: any) => o.value)) || [])
+    ) as string[];
+    const variantColors = Array.from(
+      new Set(p.variants?.flatMap((v: any) => v.options?.filter((o: any) => (o.option?.title || o.title)?.toLowerCase() === 'color').map((o: any) => o.value)) || [])
+    ) as string[];
+
+    const derivedSizes = variantSizes.length > 0 ? variantSizes : (sizeOption?.values?.map((v: any) => v.value) || []) as string[];
+    const derivedColors = variantColors.length > 0 ? variantColors : (colorOption?.values?.map((v: any) => v.value) || []) as string[];
 
     const finalSizes = (p.metadata?.sizes as string[]) || (derivedSizes.length > 0 ? derivedSizes : ['S', 'M', 'L', 'XL']);
     const finalColors = (p.metadata?.colors as string[]) || (derivedColors.length > 0 ? derivedColors : undefined);
