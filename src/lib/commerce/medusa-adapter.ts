@@ -34,9 +34,9 @@ export class MedusaCommerceAdapter implements CommerceAdapter {
     const sizeOption = (p.options || []).find((o: any) => o.title?.toLowerCase() === 'size');
     const colorOption = (p.options || []).find((o: any) => o.title?.toLowerCase() === 'color');
     const derivedSizes = (sizeOption?.values?.map((v: any) => v.value) || 
-      Array.from(new Set(p.variants?.flatMap((v: any) => v.options?.filter((o: any) => o.title?.toLowerCase() === 'size').map((o: any) => o.value)) || []))) as string[];
+      Array.from(new Set(p.variants?.flatMap((v: any) => v.options?.filter((o: any) => (o.option?.title || o.title)?.toLowerCase() === 'size').map((o: any) => o.value)) || []))) as string[];
     const derivedColors = (colorOption?.values?.map((v: any) => v.value) || 
-      Array.from(new Set(p.variants?.flatMap((v: any) => v.options?.filter((o: any) => o.title?.toLowerCase() === 'color').map((o: any) => o.value)) || []))) as string[];
+      Array.from(new Set(p.variants?.flatMap((v: any) => v.options?.filter((o: any) => (o.option?.title || o.title)?.toLowerCase() === 'color').map((o: any) => o.value)) || []))) as string[];
 
     const finalSizes = (p.metadata?.sizes as string[]) || (derivedSizes.length > 0 ? derivedSizes : ['S', 'M', 'L', 'XL']);
     const finalColors = (p.metadata?.colors as string[]) || (derivedColors.length > 0 ? derivedColors : undefined);
@@ -74,7 +74,7 @@ export class MedusaCommerceAdapter implements CommerceAdapter {
           currencyCode: currency,
         },
         selectedOptions: (v.options || []).map((opt: any) => ({
-          name: opt.title || 'Option',
+          name: opt.option?.title || opt.title || 'Option',
           value: opt.value || '',
         })),
       })),
@@ -98,7 +98,7 @@ export class MedusaCommerceAdapter implements CommerceAdapter {
           amount: unitPrice,
           currencyCode,
         },
-        image: item.thumbnail || item.variant?.product?.thumbnail,
+        image: item.thumbnail || item.variant?.product?.thumbnail || item.variant?.product?.images?.[0]?.url || item.metadata?.image,
         size: item.metadata?.size || item.variant?.title,
         color: item.metadata?.color,
       };
@@ -135,9 +135,9 @@ export class MedusaCommerceAdapter implements CommerceAdapter {
 
       if (region_id) {
         queryParams.region_id = region_id;
-        queryParams.fields = '*variants,*variants.calculated_price,*images,*categories,*collection,*options,*options.values';
+        queryParams.fields = '*variants,*variants.calculated_price,*variants.options,*variants.options.option,*images,*categories,*collection,*options,*options.values';
       } else {
-        queryParams.fields = '*variants,*images,*categories,*collection,*options,*options.values';
+        queryParams.fields = '*variants,*variants.options,*variants.options.option,*images,*categories,*collection,*options,*options.values';
       }
 
       const response = await medusaSdk.store.product.list(queryParams);
@@ -178,9 +178,9 @@ export class MedusaCommerceAdapter implements CommerceAdapter {
 
       if (region_id) {
         queryParams.region_id = region_id;
-        queryParams.fields = '*variants,*variants.calculated_price,*images,*categories,*collection';
+        queryParams.fields = '*variants,*variants.calculated_price,*variants.options,*variants.options.option,*images,*categories,*collection,*options,*options.values';
       } else {
-        queryParams.fields = '*variants,*images,*categories,*collection';
+        queryParams.fields = '*variants,*variants.options,*variants.options.option,*images,*categories,*collection,*options,*options.values';
       }
 
       const response = await medusaSdk.store.product.list(queryParams);
@@ -239,6 +239,7 @@ export class MedusaCommerceAdapter implements CommerceAdapter {
             metadata: {
               size: item.size,
               color: item.color,
+              image: item.image,
             },
           });
           if (cart) {

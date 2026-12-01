@@ -40,15 +40,46 @@ export default function ProductDetailView({
   };
 
   const handleAddToBag = async () => {
-    const selectedVariant = product.variants[0];
+    const hasColors = Boolean(product.colors && product.colors.length > 0);
+    const hasSizes = Boolean(product.sizes && product.sizes.length > 0);
+
+    const selectedVariant =
+      product.variants.find((v) => {
+        const opts = v.selectedOptions || [];
+        if (opts.length > 0) {
+          const colorMatch =
+            !hasColors ||
+            opts.some(
+              (o) =>
+                o.name.toLowerCase() === 'color' &&
+                o.value.toLowerCase() === selectedColor.toLowerCase()
+            );
+          const sizeMatch =
+            !hasSizes ||
+            opts.some(
+              (o) =>
+                o.name.toLowerCase() === 'size' &&
+                o.value.toLowerCase() === selectedSize.toLowerCase()
+            );
+          if (colorMatch && sizeMatch) return true;
+        }
+
+        // Fallback: match variant title (e.g. "White / L")
+        const titleLower = (v.title || '').toLowerCase();
+        const titleColorMatch = !hasColors || titleLower.includes(selectedColor.toLowerCase());
+        const titleSizeMatch =
+          !hasSizes ||
+          titleLower.split('/').some((part) => part.trim() === selectedSize.toLowerCase());
+        return titleColorMatch && titleSizeMatch;
+      }) || product.variants[0];
 
     await addItem({
       productId: product.id,
       variantId: selectedVariant?.id || `${product.id}_${selectedSize}`,
       title: product.title,
-      variantTitle: `${selectedColor} / ${selectedSize}`,
+      variantTitle: selectedVariant?.title || `${selectedColor} / ${selectedSize}`,
       quantity,
-      price: product.price,
+      price: selectedVariant?.price || product.price,
       image: product.images[selectedImageIndex]?.url || product.images[0]?.url,
       size: selectedSize,
       color: selectedColor,
