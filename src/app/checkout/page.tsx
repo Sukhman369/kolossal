@@ -9,18 +9,11 @@ import { medusaSdk } from '../../lib/commerce/medusa-client';
 import { trackInitiateCheckout, trackPurchase } from '../../lib/analytics/meta-pixel';
 import {
   CheckCircle2,
-  Lock,
   Truck,
-  CreditCard,
-  ChevronRight,
   Loader2,
   AlertCircle,
   FileText,
-  Smartphone,
-  ShieldCheck,
-  Building2,
   ArrowRight,
-  RefreshCw,
   Tag,
   X,
 } from 'lucide-react';
@@ -37,7 +30,7 @@ const COUNTRY_CODE_MAP: Record<string, string> = {
 function CheckoutContent() {
   const { cart, clearCart } = useCart();
 
-  const [step, setStep] = useState<'details' | 'payment' | 'complete'>('details');
+  const [step, setStep] = useState<'details' | 'complete'>('details');
 
   // Form State
   const [email, setEmail] = useState('');
@@ -70,7 +63,6 @@ function CheckoutContent() {
   // Status & Progress State
   const [isUpdatingCart, setIsUpdatingCart] = useState(false);
   const [isProcessingRazorpay, setIsProcessingRazorpay] = useState(false);
-  const [isSimulatingOrder, setIsSimulatingOrder] = useState(false);
   const [paymentError, setPaymentError] = useState<string | null>(null);
 
   // Promotion & Coupon Code State
@@ -259,8 +251,9 @@ function CheckoutContent() {
     setPaymentError(null);
     setIsUpdatingCart(true);
 
+    let activeCartId = medusaCartId || cart.id;
+
     try {
-      let activeCartId = medusaCartId || cart.id;
       const isPlaceholder =
         !activeCartId ||
         activeCartId.startsWith('medusa_cart_local_') ||
@@ -348,18 +341,17 @@ function CheckoutContent() {
       } catch (shipErr) {
         console.warn('Shipping option query notice:', shipErr);
       }
-
-      setStep('payment');
     } catch (err: unknown) {
       console.warn('Medusa cart setup notice:', err);
-      setStep('payment');
     } finally {
       setIsUpdatingCart(false);
     }
+
+    await handlePayWithRazorpay(activeCartId);
   };
 
   // ── Razorpay Standard Checkout Handler ──
-  const handlePayWithRazorpay = async () => {
+  const handlePayWithRazorpay = async (resolvedCartId?: string) => {
     setIsProcessingRazorpay(true);
     setPaymentError(null);
 
@@ -380,7 +372,7 @@ function CheckoutContent() {
         throw new Error('Razorpay checkout script is still loading. Please try again.');
       }
 
-      const activeCartId = medusaCartId || cart.id;
+      const activeCartId = resolvedCartId || medusaCartId || cart.id;
       const amountInPaise = Math.round(totalAmount * 100);
 
       const orderRes = await fetch('/api/create-order', {
@@ -502,61 +494,6 @@ function CheckoutContent() {
     }
   };
 
-  // ── Fallback Test Simulation Handler ──
-  const handleSimulateTestOrder = async () => {
-    setIsSimulatingOrder(true);
-    setPaymentError(null);
-
-    const activeCartId = medusaCartId || cart.id;
-    const isRealMedusaCart = activeCartId && activeCartId.startsWith('cart_01');
-
-    if (isRealMedusaCart) {
-      try {
-        try {
-          await medusaSdk.store.payment.initiatePaymentSession(
-            { id: activeCartId } as any,
-            { provider_id: 'pp_system_default' }
-          );
-        } catch (payErr) {
-          console.warn('Payment session initiation notice:', payErr);
-        }
-
-        const result = await medusaSdk.store.cart.complete(activeCartId);
-        if (result.type === 'order' && result.order) {
-          const displayId = (result.order as any).display_id;
-          const confirmedId = displayId ? `BH-MEDUSA-${displayId}` : result.order.id;
-          setOrderNumber(confirmedId);
-          setMedusaOrderId(result.order.id);
-          trackPurchase({
-            orderId: confirmedId,
-            value: cart.subtotal.amount,
-            currency: cart.subtotal.currencyCode || 'INR',
-            numItems: cart.itemCount,
-          });
-          clearCart();
-          setStep('complete');
-          setIsSimulatingOrder(false);
-          return;
-        }
-      } catch (err) {
-        console.error('Medusa order completion notice:', err);
-      }
-    }
-
-    // Direct simulated confirmation
-    const randomOrder = `BH-${Math.floor(100000 + Math.random() * 900000)}-EXP`;
-    setOrderNumber(randomOrder);
-    trackPurchase({
-      orderId: randomOrder,
-      value: cart.subtotal.amount,
-      currency: cart.subtotal.currencyCode || 'INR',
-      numItems: cart.itemCount,
-    });
-    clearCart();
-    setStep('complete');
-    setIsSimulatingOrder(false);
-  };
-
   if (cart.items.length === 0 && step !== 'complete') {
     return (
       <div className="pt-32 sm:pt-40 pb-20 px-4 max-w-lg mx-auto text-center space-y-6 min-h-[70vh] flex flex-col justify-center items-center">
@@ -673,25 +610,13 @@ function CheckoutContent() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
         {/* Left Column: Form Workflow (7 cols) */}
         <div className="lg:col-span-7 space-y-8">
-          {/* Step Breadcrumbs */}
           <div className="flex items-center space-x-4 text-xs font-mono">
-            <span
-              className={
-                step === 'details' ? 'text-[#580D1A] font-bold' : 'text-emerald-700 font-medium'
-              }
-            >
-              Shipping Details
-            </span>
-            <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
-            <span
-              className={step === 'payment' ? 'text-[#580D1A] font-bold' : 'text-neutral-400'}
-            >
-              Payment & Allocation
+            <span className="text-[#580D1A] font-bold">
+              Shipping & Payment
             </span>
           </div>
 
-          {step === 'details' ? (
-            <form onSubmit={handleProceedToPayment} className="space-y-6">
+          <form onSubmit={handleProceedToPayment} className="space-y-6">
               {/* Contact Information */}
               <div className="space-y-4">
                 <h3 className="text-sm font-semibold uppercase tracking-wider text-neutral-950">
@@ -845,48 +770,6 @@ function CheckoutContent() {
 
               </div>
 
-              <button
-                type="submit"
-                disabled={isUpdatingCart}
-                className="w-full py-4 bg-[#580D1A] text-white font-semibold text-xs uppercase tracking-[0.2em] rounded-full hover:bg-[#430913] transition-colors shadow-md hover:shadow-lg disabled:opacity-60 flex items-center justify-center space-x-2"
-              >
-                {isUpdatingCart ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Synchronizing Address...</span>
-                  </>
-                ) : (
-                  <span>Continue to Payment</span>
-                )}
-              </button>
-            </form>
-          ) : (
-            /* Step 2: Payment View */
-            <div className="space-y-6">
-              {/* Shipping summary pill */}
-              <div className="p-4 rounded-xl border border-neutral-200 bg-white space-y-2 text-xs font-mono shadow-xs">
-                <div className="flex justify-between text-neutral-600">
-                  <span>Ship To</span>
-                  <span className="text-neutral-950 font-medium">
-                    {firstName} {lastName}, {address}, {city} ({phone || 'No phone'})
-                  </span>
-                </div>
-                <div className="flex justify-between text-neutral-600">
-                  <span>Shipping</span>
-                  <span className="text-neutral-950 font-medium">
-                    {country === 'India'
-                      ? 'Express Tracked Courier'
-                      : 'DHL Express Tracked (DDP)'}
-                  </span>
-                </div>
-                <button
-                  onClick={() => setStep('details')}
-                  className="text-[#580D1A] hover:underline pt-1 font-medium text-left"
-                >
-                  Edit Information
-                </button>
-              </div>
-
               {/* Payment Error Banner (if returned with failure) */}
               {paymentError && (
                 <div className="p-4 rounded-xl border border-rose-300 bg-rose-50 text-rose-800 text-xs font-mono flex items-start space-x-3 shadow-xs">
@@ -898,114 +781,29 @@ function CheckoutContent() {
                 </div>
               )}
 
-              {/* Payment Method Selector */}
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-semibold uppercase tracking-wider text-neutral-950">
-                    Payment Method
-                  </h3>
-                  <span className="text-[10px] font-mono font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded">
-                    Razorpay Active
-                  </span>
-                </div>
-
-                {/* Razorpay Card */}
-                <div className="border-2 border-[#580D1A] rounded-2xl p-5 sm:p-6 bg-white space-y-4 shadow-sm relative">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-neutral-200 pb-4 gap-2">
-                    <div className="flex items-center space-x-3">
-                      <div className="w-8 h-8 rounded-full bg-[#580D1A]/10 flex items-center justify-center text-[#580D1A]">
-                        <ShieldCheck className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <span className="text-xs font-mono text-neutral-900 font-bold block">
-                          Razorpay Standard Checkout (India)
-                        </span>
-                        <span className="text-[11px] font-mono text-neutral-500">
-                          Instant UPI, QR, Credit/Debit Cards, NetBanking
-                        </span>
-                      </div>
-                    </div>
-                    <span className="text-[10px] font-mono font-semibold text-[#580D1A] bg-[#580D1A]/10 px-2.5 py-1 rounded-full self-start sm:self-auto">
-                      256-BIT SSL SECURE
-                    </span>
-                  </div>
-
-                  {/* Payment Capabilities Grid */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
-                    <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200/80 text-center space-y-1">
-                      <Smartphone className="w-4 h-4 mx-auto text-[#580D1A]" />
-                      <span className="text-[10px] font-mono font-bold block text-neutral-800">UPI / QR</span>
-                      <span className="text-[9px] font-mono text-neutral-500 block">GPay, PhonePe, Paytm</span>
-                    </div>
-
-                    <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200/80 text-center space-y-1">
-                      <CreditCard className="w-4 h-4 mx-auto text-[#580D1A]" />
-                      <span className="text-[10px] font-mono font-bold block text-neutral-800">Cards</span>
-                      <span className="text-[9px] font-mono text-neutral-500 block">RuPay, Visa, Master</span>
-                    </div>
-
-                    <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200/80 text-center space-y-1">
-                      <Building2 className="w-4 h-4 mx-auto text-[#580D1A]" />
-                      <span className="text-[10px] font-mono font-bold block text-neutral-800">NetBanking</span>
-                      <span className="text-[9px] font-mono text-neutral-500 block">50+ Indian Banks</span>
-                    </div>
-
-                    <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200/80 text-center space-y-1">
-                      <Lock className="w-4 h-4 mx-auto text-[#580D1A]" />
-                      <span className="text-[10px] font-mono font-bold block text-neutral-800">256-Bit SSL</span>
-                      <span className="text-[9px] font-mono text-neutral-500 block">PCI-DSS Level 1</span>
-                    </div>
-                  </div>
-
-                  <p className="text-[11px] font-mono text-neutral-500 pt-1 leading-relaxed">
-                    Upon clicking, the secure Razorpay payment modal will open to authorize your payment of{' '}
-                    <strong className="text-neutral-900">{formatPrice(totalAmount, cart.subtotal.currencyCode)}</strong>.
-                  </p>
-                </div>
-
-                {/* Primary Razorpay Action Button */}
-                <button
-                  onClick={handlePayWithRazorpay}
-                  disabled={isProcessingRazorpay || isSimulatingOrder}
-                  className="w-full py-4 bg-[#580D1A] text-white font-semibold text-xs uppercase tracking-[0.2em] rounded-full hover:bg-[#430913] transition-colors shadow-lg shadow-[#580D1A]/25 disabled:opacity-60 flex items-center justify-center space-x-2 cursor-pointer active:scale-98"
-                >
-                  {isProcessingRazorpay ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Opening Razorpay Checkout...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Pay {formatPrice(totalAmount, cart.subtotal.currencyCode)} with Razorpay</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </>
-                  )}
-                </button>
-
-                {/* Secondary Simulation Option (For quick developer testing) */}
-                <div className="pt-2 text-center">
-                  <button
-                    type="button"
-                    onClick={handleSimulateTestOrder}
-                    disabled={isProcessingRazorpay || isSimulatingOrder}
-                    className="inline-flex items-center space-x-1.5 text-[11px] font-mono text-neutral-500 hover:text-neutral-900 underline underline-offset-4 transition-colors"
-                  >
-                    {isSimulatingOrder ? (
-                      <>
-                        <Loader2 className="w-3 h-3 animate-spin" />
-                        <span>Confirming Simulation...</span>
-                      </>
-                    ) : (
-                      <>
-                        <RefreshCw className="w-3 h-3" />
-                        <span>Simulate Instant Test Approval (Offline Mode)</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
+              <button
+                type="submit"
+                disabled={isUpdatingCart || isProcessingRazorpay}
+                className="w-full py-4 bg-[#580D1A] text-white font-semibold text-xs uppercase tracking-[0.2em] rounded-full hover:bg-[#430913] transition-colors shadow-lg shadow-[#580D1A]/25 disabled:opacity-60 flex items-center justify-center space-x-2 cursor-pointer active:scale-98"
+              >
+                {isUpdatingCart ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Preparing Checkout...</span>
+                  </>
+                ) : isProcessingRazorpay ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Opening Razorpay Checkout...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Pay {formatPrice(totalAmount, cart.subtotal.currencyCode)} with Razorpay</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
+              </button>
+            </form>
         </div>
 
         {/* Right Column: Order Items Summary (5 cols) */}
