@@ -31,6 +31,7 @@ export default function ProductDetailView({
   const [selectedColor, setSelectedColor] = useState<string>(product.colors?.[0] || 'Core');
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
+  const isPreOrder = product.badge?.toUpperCase() === 'PRE-ORDER';
 
   // Accordion state
   const [openSection, setOpenSection] = useState<string | null>('fabric');
@@ -272,15 +273,24 @@ export default function ProductDetailView({
                 {added ? (
                   <>
                     <Check className="w-4 h-4 text-emerald-300" />
-                    <span>Added to Bag</span>
+                    <span>{isPreOrder ? 'Pre-Order Added' : 'Added to Bag'}</span>
                   </>
                 ) : (
                   <>
-                    <span>Add to Bag &bull; {formatPrice(product.price.amount * quantity, product.price.currencyCode)}</span>
+                    <span>
+                      {isPreOrder ? 'Pre-Order' : 'Add to Bag'} &bull;{' '}
+                      {formatPrice(product.price.amount * quantity, product.price.currencyCode)}
+                    </span>
                   </>
                 )}
               </button>
             </div>
+
+            {isPreOrder && (
+              <p className="text-[11px] font-mono text-[#580D1A] bg-[#580D1A]/5 border border-[#580D1A]/20 rounded-xl px-3.5 py-2">
+                Pre-Order Allocation &bull; Made to order in small batches at our Chandigarh atelier.
+              </p>
+            )}
 
             {/* Micro Guarantees */}
             <div className="flex items-center space-x-2 pt-2 text-[11px] font-mono text-neutral-600">
