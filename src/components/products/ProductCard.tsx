@@ -81,7 +81,7 @@ export default function ProductCard({ product }: { product: Product }) {
             ) : (
               <>
                 <Plus className="w-3.5 h-3.5" />
-                <span>Quick Add &bull; {formatPrice(product.price.amount, product.price.currencyCode)}</span>
+                <span>{product.badge?.toUpperCase() === 'PRE-ORDER' ? 'Pre-Order' : 'Quick Add'} &bull; {formatPrice(product.price.amount, product.price.currencyCode)}</span>
               </>
             )}
           </button>

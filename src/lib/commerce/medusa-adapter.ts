@@ -140,9 +140,9 @@ export class MedusaCommerceAdapter implements CommerceAdapter {
 
       if (region_id) {
         queryParams.region_id = region_id;
-        queryParams.fields = '*variants,*variants.calculated_price,*variants.options,*variants.options.option,*images,*categories,*collection,*options,*options.values';
+        queryParams.fields = '+metadata,*variants,*variants.calculated_price,*variants.options,*variants.options.option,*images,*categories,*collection,*options,*options.values';
       } else {
-        queryParams.fields = '*variants,*variants.options,*variants.options.option,*images,*categories,*collection,*options,*options.values';
+        queryParams.fields = '+metadata,*variants,*variants.options,*variants.options.option,*images,*categories,*collection,*options,*options.values';
       }
 
       const response = await medusaSdk.store.product.list(queryParams);
@@ -183,9 +183,9 @@ export class MedusaCommerceAdapter implements CommerceAdapter {
 
       if (region_id) {
         queryParams.region_id = region_id;
-        queryParams.fields = '*variants,*variants.calculated_price,*variants.options,*variants.options.option,*images,*categories,*collection,*options,*options.values';
+        queryParams.fields = '+metadata,*variants,*variants.calculated_price,*variants.options,*variants.options.option,*images,*categories,*collection,*options,*options.values';
       } else {
-        queryParams.fields = '*variants,*variants.options,*variants.options.option,*images,*categories,*collection,*options,*options.values';
+        queryParams.fields = '+metadata,*variants,*variants.options,*variants.options.option,*images,*categories,*collection,*options,*options.values';
       }
 
       const response = await medusaSdk.store.product.list(queryParams);
