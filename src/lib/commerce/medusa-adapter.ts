@@ -73,7 +73,7 @@ export class MedusaCommerceAdapter implements CommerceAdapter {
       variants: (p.variants || []).map((v: any) => ({
         id: v.id,
         title: v.title,
-        availableForSale: !v.inventory_quantity || v.inventory_quantity > 0,
+        availableForSale: Boolean(v.allow_backorder) || v.manage_inventory === false || v.inventory_quantity === undefined || v.inventory_quantity > 0,
         price: {
           amount: v.calculated_price?.calculated_amount ?? v.prices?.[0]?.amount ?? rawPrice,
           currencyCode: currency,
