@@ -7,9 +7,7 @@ import {
   CheckCircle2,
   AlertCircle,
   Loader2,
-  ShieldCheck,
   RotateCcw,
-  Sparkles,
 } from 'lucide-react';
 
 interface PincodeData {
@@ -269,18 +267,6 @@ export default function PincodeDeliveryChecker() {
               </div>
             </div>
           )}
-
-          {/* Delivery Perks Grid */}
-          <div className="grid grid-cols-2 gap-2 pt-1 text-[10px] text-neutral-600">
-            <div className="flex items-center space-x-1.5">
-              <Sparkles className="w-3 h-3 text-[#580D1A]" />
-              <span>Free over ₹2,999</span>
-            </div>
-            <div className="flex items-center space-x-1.5">
-              <ShieldCheck className="w-3 h-3 text-[#580D1A]" />
-              <span>100% Insured Transit</span>
-            </div>
-          </div>
         </div>
       )}
     </div>
