@@ -420,7 +420,7 @@ export default function ProductDetailView({
                     <li>Complimentary express delivery across India on all orders.</li>
                     <li>
                       {isPreOrder
-                        ? 'Pre-Order items are crafted to order in small batches at our Chandigarh workshop.'
+                        ? 'Pre-Order items have a 14–20 day delivery timeline as each piece is crafted to order in small batches at our Chandigarh workshop.'
                         : 'In-stock orders dispatch within 24–48 business hours with live courier tracking.'}
                     </li>
                     <li>7-day easy size exchange on unworn garments with original tags intact.</li>
