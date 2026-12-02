@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Product } from '../../lib/commerce/types';
 import ProductCard from './ProductCard';
 
@@ -63,25 +63,6 @@ function matchCategory(product: Product, targetCategory: string): boolean {
 export default function FeaturedDrop({ products }: { products: Product[] }) {
   const [activeCategory, setActiveCategory] = useState('ALL');
   const [isCrossfading, setIsCrossfading] = useState(false);
-  const [inView, setInView] = useState(false);
-  const sectionRef = React.useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
 
   const handleCategoryChange = (cat: string) => {
     if (cat === activeCategory) return;
@@ -98,7 +79,6 @@ export default function FeaturedDrop({ products }: { products: Product[] }) {
 
   return (
     <section
-      ref={sectionRef}
       id="featured-drop"
       className="pt-6 sm:pt-8 md:pt-10 pb-16 sm:pb-24 md:pb-28 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto bg-white"
     >
@@ -127,18 +107,8 @@ export default function FeaturedDrop({ products }: { products: Product[] }) {
       >
         {filteredProducts.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-8">
-            {filteredProducts.map((product, idx) => (
-              <div
-                key={product.id}
-                style={{
-                  transitionDelay: inView ? `${Math.min(idx * 75, 450)}ms` : '0ms',
-                }}
-                className={`transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  inView
-                    ? 'opacity-100 translate-y-0'
-                    : 'opacity-0 translate-y-8'
-                }`}
-              >
+            {filteredProducts.map((product) => (
+              <div key={product.id}>
                 <ProductCard product={product} />
               </div>
             ))}
