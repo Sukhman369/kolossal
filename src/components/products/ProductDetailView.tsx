@@ -108,7 +108,7 @@ export default function ProductDetailView({
   ];
 
   return (
-    <div className="pt-28 sm:pt-36 pb-20 sm:pb-32 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
+    <div className="pt-34 sm:pt-36 pb-20 sm:pb-32 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
       {/* Breadcrumbs */}
       <nav className="flex items-center space-x-2 text-[11px] font-mono uppercase tracking-[0.2em] text-neutral-500 mb-6 sm:mb-10">
         <Link href="/" className="hover:text-[#580D1A] transition-colors">Home</Link>
