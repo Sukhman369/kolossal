@@ -231,7 +231,6 @@ export default function Navbar() {
             <nav aria-label="Mobile Primary Navigation" className="divide-y divide-neutral-200/80 border-y border-neutral-200/80">
               {[
                 { label: 'All Collections', href: '/collections' },
-                { label: 'Drop 02', href: '/coming-soon', badge: 'Coming Soon' },
                 { label: 'Lookbook', href: '/lookbook' },
                 { label: 'Blogs', href: '/blog' },
                 { label: 'About', href: '/about' },
@@ -245,14 +244,7 @@ export default function Navbar() {
                     isActive(item.href) ? 'text-[#580D1A]' : 'text-neutral-900 hover:text-[#580D1A]'
                   }`}
                 >
-                  <span className="flex items-center gap-2.5">
-                    <span>{item.label}</span>
-                    {item.badge && (
-                      <span className="px-2 py-0.5 rounded-full bg-[#580D1A]/10 text-[#580D1A] text-[9px] font-mono tracking-widest uppercase">
-                        {item.badge}
-                      </span>
-                    )}
-                  </span>
+                  <span>{item.label}</span>
                   <ChevronRight className="w-4 h-4 text-neutral-400" />
                 </Link>
               ))}
@@ -301,8 +293,7 @@ export default function Navbar() {
           </div>
 
           {/* Bottom Mobile Footer */}
-          <div className="pt-6 mt-8 border-t border-neutral-200/80 flex items-center justify-between text-[10px] font-mono tracking-wider uppercase text-neutral-400">
-            <span>India &bull; INR (₹)</span>
+          <div className="pt-6 mt-8 border-t border-neutral-200/80 flex items-center justify-end text-[10px] font-mono tracking-wider uppercase text-neutral-400">
             <span>&copy; {new Date().getFullYear()} BEYOND HUMANS</span>
           </div>
         </div>
