@@ -25,7 +25,6 @@ export default function ProductDetailView({
   relatedProducts,
 }: ProductDetailViewProps) {
   const { addItem, isAdding } = useCart();
-  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [selectedSize, setSelectedSize] = useState<string>(product.sizes?.[0] || 'M');
   const [selectedColor, setSelectedColor] = useState<string>(product.colors?.[0] || 'Core');
   const [quantity, setQuantity] = useState(1);
@@ -95,7 +94,7 @@ export default function ProductDetailView({
       variantTitle: selectedVariant?.title || `${selectedColor} / ${selectedSize}`,
       quantity,
       price: selectedVariant?.price || product.price,
-      image: product.images[selectedImageIndex]?.url || product.images[0]?.url,
+      image: product.images[0]?.url,
       size: selectedSize,
       color: selectedColor,
     });
@@ -121,43 +120,51 @@ export default function ProductDetailView({
 
       {/* Main PDP Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
-        {/* Left Column: Image Gallery (7 cols) */}
-        <div className="lg:col-span-7 flex flex-col-reverse md:flex-row gap-4 sm:gap-5">
-          {/* Thumbnails */}
-          {images.length > 1 && (
-            <div className="flex md:flex-col gap-2.5 sm:gap-3.5 overflow-x-auto md:overflow-y-auto max-h-[640px] flex-shrink-0 pb-2 md:pb-0 overscroll-x-contain">
-              {images.map((img, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setSelectedImageIndex(idx)}
-                  className={`w-14 h-18 sm:w-16 sm:h-20 md:w-20 md:h-24 rounded-xl overflow-hidden border transition-all duration-300 flex-shrink-0 relative ${
-                    selectedImageIndex === idx
-                      ? 'border-[#580D1A] ring-2 ring-[#580D1A]/30 shadow-md'
-                      : 'border-neutral-200 opacity-60 hover:opacity-100'
-                  }`}
-                >
-                  <img
-                    src={img.url}
-                    alt={img.altText || `View ${idx + 1}`}
-                    className="w-full h-full object-cover object-center"
-                  />
-                </button>
-              ))}
-            </div>
-          )}
-
-          {/* Main Selected Image */}
-          <div className="flex-1 relative aspect-[3/4] rounded-2xl overflow-hidden bg-white border border-neutral-200/90 shadow-xl">
-            {product.badge && (
-              <div className="absolute top-4 left-4 z-10 px-3.5 py-1 rounded-full bg-[#580D1A] text-white text-[10px] font-mono uppercase tracking-[0.2em] shadow-md font-semibold">
-                {product.badge}
+        {/* Left Column: Vertical Editorial Image Stack on Desktop, Swipeable Carousel on Mobile (7 cols) */}
+        <div className="lg:col-span-7">
+          {/* Mobile / Tablet: Horizontal Snap Carousel */}
+          <div
+            className="flex lg:hidden overflow-x-auto snap-x snap-mandatory gap-3 pb-2"
+            style={{ touchAction: 'pan-x pan-y' }}
+          >
+            {images.map((img, idx) => (
+              <div
+                key={idx}
+                className="relative w-full flex-shrink-0 snap-center aspect-[3/4] rounded-2xl overflow-hidden bg-white border border-neutral-200/90 shadow-lg"
+              >
+                {idx === 0 && product.badge && (
+                  <div className="absolute top-4 left-4 z-10 px-3.5 py-1 rounded-full bg-[#580D1A] text-white text-[10px] font-mono uppercase tracking-[0.2em] shadow-md font-semibold">
+                    {product.badge}
+                  </div>
+                )}
+                <img
+                  src={img.url}
+                  alt={img.altText || `${product.title} view ${idx + 1}`}
+                  className="w-full h-full object-cover object-center"
+                />
               </div>
-            )}
-            <img
-              src={images[selectedImageIndex]?.url}
-              alt={images[selectedImageIndex]?.altText || product.title}
-              className="w-full h-full object-cover object-center"
-            />
+            ))}
+          </div>
+
+          {/* Desktop: Vertical Scrollable Image Stack */}
+          <div className="hidden lg:flex lg:flex-col lg:gap-6">
+            {images.map((img, idx) => (
+              <div
+                key={idx}
+                className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden bg-white border border-neutral-200/90 shadow-xl"
+              >
+                {idx === 0 && product.badge && (
+                  <div className="absolute top-4 left-4 z-10 px-3.5 py-1 rounded-full bg-[#580D1A] text-white text-[10px] font-mono uppercase tracking-[0.2em] shadow-md font-semibold">
+                    {product.badge}
+                  </div>
+                )}
+                <img
+                  src={img.url}
+                  alt={img.altText || `${product.title} view ${idx + 1}`}
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+            ))}
           </div>
         </div>
 
