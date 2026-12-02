@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ShoppingBag, Menu, X } from 'lucide-react';
+import { ShoppingBag, Menu, X, ChevronRight } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 
 export default function Navbar() {
@@ -222,130 +222,88 @@ export default function Navbar() {
       </div>
 
       {/* =========================================================================
-          MOBILE DRAWER MENU (Smooth Slide-In overlay)
+          MOBILE DRAWER MENU (Clean Editorial Slide-In Overlay)
          ========================================================================= */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-30 bg-[#FAF9F7]/98 backdrop-blur-2xl flex flex-col justify-between px-6 sm:px-8 space-y-8 lg:hidden pt-28 pb-10 overflow-y-auto overscroll-contain animate-in fade-in duration-200">
-          <div className="space-y-6">
-            {/* Catalogue Links */}
-            <div className="space-y-3">
-              <span className="text-[10px] font-mono tracking-widest text-[#580D1A] uppercase font-semibold">
-                01 / CATALOGUE
-              </span>
-              <div className="flex flex-col space-y-2.5 text-sm uppercase tracking-[0.2em] font-semibold text-neutral-900">
+        <div className="fixed inset-0 z-30 bg-[#FAF9F7] flex flex-col justify-between px-6 sm:px-8 lg:hidden pt-28 pb-8 overflow-y-auto overscroll-contain animate-in fade-in duration-200">
+          <div className="space-y-8">
+            {/* Primary Navigation */}
+            <nav aria-label="Mobile Primary Navigation" className="divide-y divide-neutral-200/80 border-y border-neutral-200/80">
+              {[
+                { label: 'All Collections', href: '/collections' },
+                { label: 'Drop 02', href: '/coming-soon', badge: 'Coming Soon' },
+                { label: 'Lookbook', href: '/lookbook' },
+                { label: 'Blogs', href: '/blog' },
+                { label: 'About', href: '/about' },
+                { label: 'Contact', href: '/contact' },
+              ].map((item) => (
                 <Link
-                  href="/collections"
+                  key={item.href}
+                  href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`hover:text-[#580D1A] transition-colors ${isActive('/collections') ? 'text-[#580D1A]' : ''}`}
+                  className={`py-3.5 flex items-center justify-between text-sm uppercase tracking-[0.18em] font-semibold transition-colors ${
+                    isActive(item.href) ? 'text-[#580D1A]' : 'text-neutral-900 hover:text-[#580D1A]'
+                  }`}
                 >
-                  All Collections
+                  <span className="flex items-center gap-2.5">
+                    <span>{item.label}</span>
+                    {item.badge && (
+                      <span className="px-2 py-0.5 rounded-full bg-[#580D1A]/10 text-[#580D1A] text-[9px] font-mono tracking-widest uppercase">
+                        {item.badge}
+                      </span>
+                    )}
+                  </span>
+                  <ChevronRight className="w-4 h-4 text-neutral-400" />
                 </Link>
+              ))}
+            </nav>
+
+            {/* Quick Category Pills */}
+            <div className="grid grid-cols-2 gap-2.5">
+              {[
+                { label: 'Tees', href: '/collections/tees' },
+                { label: 'Shirts', href: '/collections/shirts' },
+                { label: 'Hoodies', href: '/collections/hoodies' },
+                { label: 'Sweatshirts', href: '/collections/sweatshirts' },
+              ].map((cat) => (
                 <Link
-                  href="/coming-soon"
+                  key={cat.href}
+                  href={cat.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-[#580D1A] font-semibold flex items-center gap-2 hover:text-[#3a0811]"
+                  className="px-4 py-3 rounded-xl bg-white border border-neutral-200/90 hover:border-[#580D1A]/40 text-xs font-mono uppercase tracking-[0.16em] font-medium text-neutral-800 hover:text-[#580D1A] text-center transition-colors shadow-2xs"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#580D1A] animate-pulse" />
-                  <span>Drop 02 (Coming Soon)</span>
+                  {cat.label}
                 </Link>
-                <Link
-                  href="/collections/outerwear"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="hover:text-[#580D1A] transition-colors"
-                >
-                  Outerwear & Trench
-                </Link>
-                <Link
-                  href="/collections/hoodies"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="hover:text-[#580D1A] transition-colors"
-                >
-                  Fine Knitwear & Hoodies
-                </Link>
-              </div>
+              ))}
             </div>
 
-            {/* Editorial & Story */}
-            <div className="space-y-3">
-              <span className="text-[10px] font-mono tracking-widest text-[#580D1A] uppercase font-semibold">
-                02 / EDITORIAL & CULTURE
-              </span>
-              <div className="flex flex-col space-y-2 text-xs uppercase tracking-[0.18em] font-medium text-neutral-800">
+            {/* Client Care & Utility Links */}
+            <div className="grid grid-cols-2 gap-x-6 gap-y-3 pt-2 text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-600">
+              {[
+                { label: 'Track Order', href: '/track-order' },
+                { label: 'Size Guide', href: '/size-guide' },
+                { label: 'Shipping & Delivery', href: '/shipping' },
+                { label: 'Returns & Exchange', href: '/returns' },
+                { label: 'Garment Care', href: '/garment-care' },
+                { label: 'Creator Circle', href: '/creators' },
+                { label: 'FAQ', href: '/faq' },
+              ].map((util) => (
                 <Link
-                  href="/blog"
+                  key={util.href}
+                  href={util.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`hover:text-[#580D1A] transition-colors ${isActive('/blog') ? 'text-[#580D1A] font-semibold' : ''}`}
+                  className="py-1 hover:text-[#580D1A] transition-colors"
                 >
-                  Blogs
+                  {util.label}
                 </Link>
-                <Link
-                  href="/lookbook"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`hover:text-[#580D1A] transition-colors ${isActive('/lookbook') ? 'text-[#580D1A]' : ''}`}
-                >
-                  Seasonal Lookbook
-                </Link>
-                <Link
-                  href="/about"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`hover:text-[#580D1A] transition-colors ${isActive('/about') ? 'text-[#580D1A]' : ''}`}
-                >
-                  Our Story & Manifesto
-                </Link>
-                <Link
-                  href="/creators"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`hover:text-[#580D1A] transition-colors flex items-center gap-1.5 ${isActive('/creators') ? 'text-[#580D1A] font-semibold' : ''}`}
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#580D1A]" />
-                  <span>Creator & Affiliate Circle</span>
-                </Link>
-                <Link
-                  href="/contact"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`hover:text-[#580D1A] transition-colors ${isActive('/contact') ? 'text-[#580D1A]' : ''}`}
-                >
-                  Customer Support
-                </Link>
-              </div>
-            </div>
-
-            {/* Client Care & Info */}
-            <div className="space-y-3">
-              <span className="text-[10px] font-mono tracking-widest text-[#580D1A] uppercase font-semibold">
-                03 / CLIENT CARE
-              </span>
-              <div className="flex flex-col space-y-2 text-xs uppercase tracking-[0.18em] font-medium text-neutral-700">
-                <Link href="/size-guide" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#580D1A]">
-                  Size Guide
-                </Link>
-                <Link href="/shipping" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#580D1A]">
-                  Shipping & Delivery
-                </Link>
-                <Link href="/returns" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#580D1A]">
-                  Exchange & Returns
-                </Link>
-                <Link href="/garment-care" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#580D1A]">
-                  Garment Care
-                </Link>
-                <Link href="/faq" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#580D1A]">
-                  FAQ
-                </Link>
-                <Link href="/track-order" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#580D1A]">
-                  Track Order
-                </Link>
-              </div>
+              ))}
             </div>
           </div>
 
           {/* Bottom Mobile Footer */}
-          <div className="pt-6 border-t border-neutral-200/80 flex items-center justify-between text-xs font-mono text-neutral-500">
-            <span className="text-[10px] tracking-wider uppercase text-neutral-400">
-              India // INR (₹)
-            </span>
-            <span className="text-[10px] tracking-wider uppercase text-neutral-400">
-              &copy; {new Date().getFullYear()} BEYOND HUMANS ARCHIVE
-            </span>
+          <div className="pt-6 mt-8 border-t border-neutral-200/80 flex items-center justify-between text-[10px] font-mono tracking-wider uppercase text-neutral-400">
+            <span>India &bull; INR (₹)</span>
+            <span>&copy; {new Date().getFullYear()} BEYOND HUMANS</span>
           </div>
         </div>
       )}
