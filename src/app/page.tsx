@@ -7,6 +7,7 @@ import HomeReviews from '../components/home/HomeReviews';
 import HomeFAQ from '../components/home/HomeFAQ';
 import HomeStory from '../components/home/HomeStory';
 import { commerce } from '../lib/commerce';
+import { getLiveBanners } from '../lib/banners/medusa-banners';
 
 export const metadata: Metadata = {
   title: {
@@ -29,12 +30,15 @@ export const metadata: Metadata = {
 export const revalidate = 30;
 
 export default async function HomePage() {
-  const products = await commerce.getProducts({ limit: 12 });
+  const [products, banners] = await Promise.all([
+    commerce.getProducts({ limit: 12 }),
+    getLiveBanners(),
+  ]);
 
   return (
     <div className="w-full bg-white">
-      {/* Editorial Brand Hero Banner */}
-      <HeroBrandBanner />
+      {/* Editorial Brand Hero Banner / Dynamic Admin Carousel */}
+      <HeroBrandBanner banners={banners} />
 
       {/* Curated Drop Catalog Grid */}
       <FeaturedDrop products={products} />
