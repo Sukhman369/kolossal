@@ -238,21 +238,6 @@ export default function ProductDetailView({
                   </button>
                 ))}
               </div>
-
-              {/* Model Fit Specification & Measurements Callout */}
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] font-mono text-neutral-600 bg-neutral-100/70 p-2.5 rounded-xl border border-neutral-200/70">
-                <span className="flex items-center gap-1.5 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#580D1A]" />
-                  <span>Model is 5&apos;10&quot; (178 cm), 72 kg — wears size M</span>
-                </span>
-                <Link
-                  href="/size-guide"
-                  className="text-[#580D1A] font-semibold hover:underline flex items-center gap-1 shrink-0"
-                >
-                  <Ruler className="w-3 h-3" />
-                  <span>Garment Measurements</span>
-                </Link>
-              </div>
             </div>
           )}
 
@@ -389,14 +374,6 @@ export default function ProductDetailView({
                         <p>Small-batch garment crafted in our Chandigarh workshop.</p>
                       )}
                     </div>
-                  </div>
-
-                  {/* Size & Fit */}
-                  <div className="space-y-1.5 border-t border-neutral-100 pt-5">
-                    <h4 className="text-xs font-bold text-neutral-950">Size &amp; Fit</h4>
-                    <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                      Model is 5&apos;10&quot; (178 cm) and wears a size M for a relaxed fit.
-                    </p>
                   </div>
                 </div>
               )}
