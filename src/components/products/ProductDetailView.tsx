@@ -269,21 +269,25 @@ export default function ProductDetailView({
 
           {/* Quantity & Add to Bag */}
           <div className="space-y-4 pt-2">
-            <div className="flex gap-4">
+            <div className="flex items-center gap-2.5 sm:gap-3">
               {/* Quantity Selector */}
-              <div className="inline-flex items-center border border-neutral-300 rounded-full bg-white px-3 py-2 shadow-xs">
+              <div className="inline-flex h-11 shrink-0 items-center border border-neutral-300 rounded-full bg-white px-2 shadow-xs">
                 <button
+                  type="button"
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="p-1 text-neutral-500 hover:text-[#580D1A] transition-colors"
+                  aria-label="Decrease quantity"
+                  className="w-7 h-7 flex items-center justify-center rounded-full text-neutral-500 hover:text-[#580D1A] hover:bg-neutral-100 transition-colors cursor-pointer"
                 >
                   <Minus className="w-3.5 h-3.5" />
                 </button>
-                <span className="px-3 text-xs font-mono font-semibold text-neutral-900">
+                <span className="w-7 text-center text-xs font-mono font-semibold text-neutral-900 select-none">
                   {quantity}
                 </span>
                 <button
+                  type="button"
                   onClick={() => setQuantity(quantity + 1)}
-                  className="p-1 text-neutral-500 hover:text-[#580D1A] transition-colors"
+                  aria-label="Increase quantity"
+                  className="w-7 h-7 flex items-center justify-center rounded-full text-neutral-500 hover:text-[#580D1A] hover:bg-neutral-100 transition-colors cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                 </button>
@@ -293,7 +297,7 @@ export default function ProductDetailView({
               <button
                 onClick={handleAddToBag}
                 disabled={isAdding}
-                className="flex-1 py-4 px-6 bg-[#580D1A] text-white font-semibold text-xs uppercase tracking-[0.2em] rounded-full transition-all duration-300 hover:bg-[#430913] hover:shadow-lg hover:shadow-[#580D1A]/25 active:scale-98 flex items-center justify-center space-x-2"
+                className="flex-1 h-11 px-4 sm:px-6 bg-[#580D1A] text-white font-semibold text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] rounded-full transition-all duration-300 hover:bg-[#430913] hover:shadow-lg hover:shadow-[#580D1A]/25 active:scale-98 flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
               >
                 {added ? (
                   <>
