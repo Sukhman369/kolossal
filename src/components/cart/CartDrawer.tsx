@@ -37,22 +37,6 @@ export default function CartDrawer() {
             </button>
           </div>
 
-          {/* Free Shipping & Discount Privileges Banner */}
-          <div className="px-5 py-3.5 bg-[#580D1A]/5 border-b border-[#580D1A]/15 space-y-1.5">
-            <div className="flex items-center justify-between text-[11px] font-mono tracking-wider">
-              <span className="text-[#580D1A] font-bold flex items-center gap-1.5">
-                <span>✓</span> COMPLIMENTARY EXPRESS DELIVERY
-              </span>
-              <span className="text-[10px] uppercase text-neutral-500 font-semibold">ALL PRODUCTS</span>
-            </div>
-            <div className="text-[10px] font-mono text-neutral-600 flex items-center justify-between">
-              <span>SPECIAL PROMO:</span>
-              <span className="text-[#580D1A] font-bold tracking-widest bg-[#580D1A]/10 px-2 py-0.5 rounded">
-                ARCHIVE10 (10% OFF)
-              </span>
-            </div>
-          </div>
-
           {/* Line Items List */}
           <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 sm:space-y-6">
             {cart.items.length === 0 ? (
