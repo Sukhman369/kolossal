@@ -321,9 +321,9 @@ export default function ProductDetailView({
               </button>
               {openSection === 'fabric' && (
                 <div className="pb-5 space-y-2 text-xs text-neutral-600 leading-relaxed font-light">
-                  <p>• Custom heavyweight double-faced combed organic cotton French Terry.</p>
-                  <p>• Pre-shrunk via Japanese low-tension washing to preserve drape for life.</p>
-                  <p>• Finished with reinforced tonal bar-tacks and blind hem stitching.</p>
+                  {product.description && <p>&bull; {product.description}</p>}
+                  <p>&bull; Cut and finished in small batches at our Chandigarh workshop.</p>
+                  <p>&bull; Engineered for structured drape and everyday durability.</p>
                 </div>
               )}
             </div>
