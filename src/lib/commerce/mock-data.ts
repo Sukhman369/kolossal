@@ -6,7 +6,7 @@ export const MOCK_PRODUCTS: Product[] = [
     handle: 'beyond-humans-monolith-heavyweight-hoodie',
     title: 'Monolith Heavyweight Hoodie',
     subtitle: 'Heavyweight Double-Faced French Terry',
-    description: 'Constructed from custom-milled organic cotton with architectural boxy drape, dropped shoulders, seamless cuffs, and subtle debossed tonal branding at the nape.',
+    description: 'Relaxed-fit cotton hoodie with dropped shoulders and clean minimal detailing.',
     price: { amount: 5490, currencyCode: 'INR' },
     compareAtPrice: { amount: 6490, currencyCode: 'INR' },
     badge: 'HEAVYWEIGHT',
