@@ -15,7 +15,6 @@ import {
   IconButton,
   Drawer,
   toast,
-  Toaster,
 } from "@medusajs/ui"
 import {
   Newspaper,
@@ -117,7 +116,12 @@ const BlogAdminPage = () => {
         const data = await response.json()
         if (data.files && data.files[0]?.url) {
           setFormCoverImage(data.files[0].url)
-          toast.success("Image Uploaded", { description: "Cover image uploaded successfully." })
+          toast.success("Image Uploaded", {
+            id: "blog-upload",
+            position: "top-right",
+            duration: 3000,
+            description: "Cover image uploaded successfully.",
+          })
           return
         }
       }
@@ -332,8 +336,6 @@ const BlogAdminPage = () => {
 
   return (
     <div className="flex flex-col gap-y-4 p-8 max-w-7xl mx-auto">
-      <Toaster />
-      
       {/* ── Header ── */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>

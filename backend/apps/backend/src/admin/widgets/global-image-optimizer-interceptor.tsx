@@ -51,6 +51,9 @@ const GlobalImageOptimizerInterceptor = () => {
         target.value = ""
 
         toast.error("Unsupported Image Format", {
+          id: "image-optimizer",
+          position: "top-right",
+          duration: 4000,
           description: `"${invalidFile.name}" is not accepted. Product images must strictly be in WEBP, JPEG, JPG, or PNG format.`,
         })
         return
@@ -73,6 +76,8 @@ const GlobalImageOptimizerInterceptor = () => {
       event.preventDefault()
 
       toast.info("Processing Image Upload", {
+        id: "image-optimizer",
+        position: "top-right",
         description: "Validating format and optimizing to high-fidelity WebP...",
       })
 
@@ -98,6 +103,9 @@ const GlobalImageOptimizerInterceptor = () => {
         const percentSaved = Math.round((totalSaved / totalOriginal) * 100)
 
         toast.success("Images Ready", {
+          id: "image-optimizer",
+          position: "top-right",
+          duration: 3000,
           description: `Converted ${results.length} image(s) to WebP (${formatBytes(totalOriginal)} → ${formatBytes(totalOptimized)}, -${percentSaved}% size, 0% quality loss).`,
         })
 
@@ -106,6 +114,9 @@ const GlobalImageOptimizerInterceptor = () => {
       } catch (err: any) {
         console.error("Failed to optimize image:", err)
         toast.error("Image Optimization Error", {
+          id: "image-optimizer",
+          position: "top-right",
+          duration: 4000,
           description: err.message || "Failed to process image.",
         })
       }
@@ -131,6 +142,9 @@ const GlobalImageOptimizerInterceptor = () => {
         event.preventDefault()
 
         toast.error("Unsupported Image Format", {
+          id: "image-optimizer",
+          position: "top-right",
+          duration: 4000,
           description: `"${invalidFile.name}" is not accepted. Product images must strictly be in WEBP, JPEG, JPG, or PNG format.`,
         })
         return
@@ -151,6 +165,8 @@ const GlobalImageOptimizerInterceptor = () => {
       const target = event.target as HTMLElement | null
 
       toast.info("Processing Dropped Images", {
+        id: "image-optimizer",
+        position: "top-right",
         description: "Validating format and optimizing to high-fidelity WebP...",
       })
 
@@ -172,6 +188,9 @@ const GlobalImageOptimizerInterceptor = () => {
         const percentSaved = Math.round((totalSaved / totalOriginal) * 100)
 
         toast.success("Dropped Images Ready", {
+          id: "image-optimizer",
+          position: "top-right",
+          duration: 3000,
           description: `Converted ${results.length} image(s) to WebP (${formatBytes(totalOriginal)} → ${formatBytes(totalOptimized)}, -${percentSaved}% size, 0% quality loss).`,
         })
 
@@ -187,6 +206,9 @@ const GlobalImageOptimizerInterceptor = () => {
       } catch (err: any) {
         console.error("Failed to optimize dropped images:", err)
         toast.error("Image Optimization Error", {
+          id: "image-optimizer",
+          position: "top-right",
+          duration: 4000,
           description: err.message || "Failed to process dropped image.",
         })
       }

@@ -13,7 +13,6 @@ import {
   IconButton,
   Drawer,
   toast,
-  Toaster,
 } from "@medusajs/ui"
 import {
   Photo,
@@ -82,12 +81,22 @@ const BannersAdminPage = () => {
       const data = await response.json()
       if (data.files && data.files[0]?.url) {
         onSuccessUrl(data.files[0].url)
-        toast.success("Banner Uploaded", { description: "Image uploaded successfully." })
+        toast.success("Banner Uploaded", {
+          id: "banner-upload",
+          position: "top-right",
+          duration: 3000,
+          description: "Image uploaded successfully.",
+        })
       } else {
         throw new Error("No file URL returned")
       }
     } catch {
-      toast.error("Upload Error", { description: "Could not upload banner image. Please try again or paste a URL." })
+      toast.error("Upload Error", {
+        id: "banner-upload",
+        position: "top-right",
+        duration: 4000,
+        description: "Could not upload banner image. Please try again or paste a URL.",
+      })
     } finally {
       setUploading(false)
     }
@@ -205,8 +214,6 @@ const BannersAdminPage = () => {
 
   return (
     <div className="flex flex-col gap-y-4 p-8 max-w-7xl mx-auto">
-      <Toaster />
-
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
