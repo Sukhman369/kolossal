@@ -29,6 +29,7 @@ export default function ProductDetailView({
   const [selectedColor, setSelectedColor] = useState<string>(product.colors?.[0] || 'Core');
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
+  const [mobileScrollProgress, setMobileScrollProgress] = useState(0);
   const isPreOrder = product.badge?.toUpperCase() === 'PRE-ORDER';
 
   // Product info tab state
@@ -124,8 +125,15 @@ export default function ProductDetailView({
         <div className="lg:col-span-7">
           {/* Mobile / Tablet: Horizontal Snap Carousel */}
           <div
-            className="flex lg:hidden overflow-x-auto snap-x snap-mandatory gap-3 pb-2"
+            className="flex lg:hidden overflow-x-auto snap-x snap-mandatory gap-3 pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
             style={{ touchAction: 'pan-x pan-y' }}
+            onScroll={(e) => {
+              const el = e.currentTarget;
+              const maxScroll = el.scrollWidth - el.clientWidth;
+              if (maxScroll > 0) {
+                setMobileScrollProgress(el.scrollLeft / maxScroll);
+              }
+            }}
           >
             {images.map((img, idx) => (
               <div
@@ -145,6 +153,17 @@ export default function ProductDetailView({
               </div>
             ))}
           </div>
+          {images.length > 1 && (
+            <div className="lg:hidden mt-2.5 h-[2px] w-full bg-neutral-200 rounded-full overflow-hidden">
+              <div
+                className="h-full bg-[#580D1A] rounded-full transition-all duration-150"
+                style={{
+                  width: `${100 / images.length}%`,
+                  transform: `translateX(${mobileScrollProgress * (images.length - 1) * 100}%)`,
+                }}
+              />
+            </div>
+          )}
 
           {/* Desktop: Vertical Scrollable Image Stack */}
           <div className="hidden lg:flex lg:flex-col lg:gap-6">
