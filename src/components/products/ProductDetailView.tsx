@@ -13,7 +13,6 @@ import {
   Check,
   Truck,
   Ruler,
-  ChevronDown
 } from 'lucide-react';
 
 interface ProductDetailViewProps {
@@ -33,12 +32,27 @@ export default function ProductDetailView({
   const [added, setAdded] = useState(false);
   const isPreOrder = product.badge?.toUpperCase() === 'PRE-ORDER';
 
-  // Accordion state
-  const [openSection, setOpenSection] = useState<string | null>('fabric');
+  // Product info tab state
+  const [activeTab, setActiveTab] = useState<'details' | 'washcare' | 'shipping'>('details');
 
-  const toggleSection = (section: string) => {
-    setOpenSection(openSection === section ? null : section);
-  };
+  const combinedSpecText = `${product.subtitle || ''} ${product.description || ''}`;
+  const gsmMatch = combinedSpecText.match(/(\d+\s*GSM)/i);
+  const fabricWeight = gsmMatch ? gsmMatch[1].toUpperCase() : combinedSpecText.toLowerCase().includes('linen') ? 'Lightweight Linen' : 'Standard';
+  const fabricBase = combinedSpecText.toLowerCase().includes('fleece')
+    ? `100% Cotton Fleece${gsmMatch ? ` | ${gsmMatch[1].toUpperCase()}` : ''}`
+    : combinedSpecText.toLowerCase().includes('linen')
+    ? '100% Pure Linen'
+    : combinedSpecText.toLowerCase().includes('cotton')
+    ? `100% Pure Cotton${gsmMatch ? ` | ${gsmMatch[1].toUpperCase()}` : ''}`
+    : product.subtitle || 'Premium Textile';
+
+  const printMethods: string[] = [];
+  if (/embroidery/i.test(combinedSpecText)) printMethods.push('Embroidery');
+  if (/patchwork/i.test(combinedSpecText)) printMethods.push('Patchwork');
+  if (/dtg/i.test(combinedSpecText)) printMethods.push('DTG Print');
+  if (/dtf/i.test(combinedSpecText)) printMethods.push('DTF Print');
+  if (/screen\s*print/i.test(combinedSpecText)) printMethods.push('Screen Print');
+  const printingLabel = printMethods.length > 0 ? printMethods.join(' + ') : 'Atelier Finish';
 
   const handleAddToBag = async () => {
     const hasColors = Boolean(product.colors && product.colors.length > 0);
@@ -304,70 +318,113 @@ export default function ProductDetailView({
             </div>
           </div>
 
-          {/* Detailed Accordions */}
-          <div className="border-t border-neutral-200 divide-y divide-neutral-200 pt-4">
-            {/* Fabric & Technical Specs */}
-            <div>
-              <button
-                onClick={() => toggleSection('fabric')}
-                className="w-full py-4 flex items-center justify-between text-left text-xs uppercase font-mono tracking-wider text-neutral-950 font-semibold"
-              >
-                <span>Material Architecture & Craft</span>
-                <ChevronDown
-                  className={`w-4 h-4 text-neutral-500 transition-transform duration-300 ${
-                    openSection === 'fabric' ? 'rotate-180 text-[#580D1A]' : ''
-                  }`}
-                />
-              </button>
-              {openSection === 'fabric' && (
-                <div className="pb-5 space-y-2 text-xs text-neutral-600 leading-relaxed font-light">
-                  {product.description && <p>&bull; {product.description}</p>}
-                  <p>&bull; Cut and finished in small batches at our Chandigarh workshop.</p>
-                  <p>&bull; Engineered for structured drape and everyday durability.</p>
-                </div>
-              )}
+          {/* Product Information Tabs (Details & Description | Washcare | Shipping) */}
+          <div className="rounded-2xl border border-neutral-200/90 bg-white overflow-hidden shadow-xs">
+            {/* Tab Bar */}
+            <div className="grid grid-cols-3 border-b border-neutral-200 bg-neutral-50/70">
+              {(
+                [
+                  { id: 'details', label: 'Details & Description' },
+                  { id: 'washcare', label: 'Washcare' },
+                  { id: 'shipping', label: 'Shipping' },
+                ] as const
+              ).map((tab) => {
+                const isActiveTab = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`py-3.5 px-2 text-xs sm:text-[13px] font-medium transition-colors relative cursor-pointer ${
+                      isActiveTab
+                        ? 'text-neutral-950 font-semibold'
+                        : 'text-neutral-500 hover:text-neutral-800'
+                    }`}
+                  >
+                    {tab.label}
+                    {isActiveTab && (
+                      <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#580D1A]" />
+                    )}
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Sizing & Model Fit */}
-            <div>
-              <button
-                onClick={() => toggleSection('fit')}
-                className="w-full py-4 flex items-center justify-between text-left text-xs uppercase font-mono tracking-wider text-neutral-950 font-semibold"
-              >
-                <span>Pattern, Fit & Size Exchanges</span>
-                <ChevronDown
-                  className={`w-4 h-4 text-neutral-500 transition-transform duration-300 ${
-                    openSection === 'fit' ? 'rotate-180 text-[#580D1A]' : ''
-                  }`}
-                />
-              </button>
-              {openSection === 'fit' && (
-                <div className="pb-5 space-y-2 text-xs text-neutral-600 leading-relaxed font-light">
-                  <p>• <strong>Model Reference:</strong> Model is 5&apos;10&quot; (178 cm), 72 kg, wearing size M.</p>
-                  <p>• For a closer silhouette, size down one measurement; for true relaxed drape, order your regular size.</p>
+            {/* Tab Content */}
+            <div className="p-5 sm:p-6">
+              {activeTab === 'details' && (
+                <div className="space-y-6 text-sm text-neutral-700">
+                  {/* Spec Grid: Fabrics, Fabric Weight, Printing */}
+                  <div className="grid grid-cols-2 gap-x-6 gap-y-5">
+                    <div className="space-y-1">
+                      <h4 className="text-xs font-bold text-neutral-950">Fabrics</h4>
+                      <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                        {fabricBase}
+                      </p>
+                    </div>
+                    <div className="space-y-1">
+                      <h4 className="text-xs font-bold text-neutral-950">Fabric Weight</h4>
+                      <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                        {fabricWeight}
+                      </p>
+                    </div>
+                    <div className="space-y-1 col-span-2">
+                      <h4 className="text-xs font-bold text-neutral-950">Printing</h4>
+                      <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                        {printingLabel}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Product Details */}
+                  <div className="space-y-2 border-t border-neutral-100 pt-5">
+                    <h4 className="text-xs font-bold text-neutral-950">Product Details</h4>
+                    <div className="space-y-2.5 text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                      {product.description ? (
+                        product.description
+                          .split(/\n\n+/)
+                          .filter(Boolean)
+                          .map((para, i) => <p key={i}>{para}</p>)
+                      ) : (
+                        <p>Small-batch garment crafted in our Chandigarh workshop.</p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Size & Fit */}
+                  <div className="space-y-1.5 border-t border-neutral-100 pt-5">
+                    <h4 className="text-xs font-bold text-neutral-950">Size &amp; Fit</h4>
+                    <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                      Model is 5&apos;10&quot; (178 cm) and wears a size M for a relaxed fit.
+                    </p>
+                  </div>
                 </div>
               )}
-            </div>
 
-            {/* Shipping & Customs */}
-            <div>
-              <button
-                onClick={() => toggleSection('shipping')}
-                className="w-full py-4 flex items-center justify-between text-left text-xs uppercase font-mono tracking-wider text-neutral-950 font-semibold"
-              >
-                <span>Worldwide Delivery & DDP</span>
-                <ChevronDown
-                  className={`w-4 h-4 text-neutral-500 transition-transform duration-300 ${
-                    openSection === 'shipping' ? 'rotate-180 text-[#580D1A]' : ''
-                  }`}
-                />
-              </button>
-              {openSection === 'shipping' && (
-                <div className="pb-5 space-y-2 text-xs text-neutral-600 leading-relaxed font-light">
-                  <p>• Domestic India orders dispatched via Shree Tirupati Courier Express direct network (2–4 business days) with end-to-end milestone tracking.</p>
-                  <p>• International shipments dispatched via DHL Express (DDP) within 24 hours of drop allocation.</p>
-                  <p>• Duties Delivered Paid (DDP) — no unexpected import fees at customs.</p>
-                  <p>• Recyclable matte archival garment packaging.</p>
+              {activeTab === 'washcare' && (
+                <div className="space-y-3 text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                  <h4 className="text-xs font-bold text-neutral-950">Garment Care Instructions</h4>
+                  <ul className="space-y-2 list-disc pl-4">
+                    <li>Machine wash cold (30°C) inside out on a gentle cycle.</li>
+                    <li>Use mild liquid detergent; do not bleach or dry clean.</li>
+                    <li>Dry flat in shade — avoid tumble drying to preserve fit and print.</li>
+                    <li>Steam or iron on low heat inside out; never iron directly on prints or embroidery.</li>
+                  </ul>
+                </div>
+              )}
+
+              {activeTab === 'shipping' && (
+                <div className="space-y-3 text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                  <h4 className="text-xs font-bold text-neutral-950">Delivery &amp; Exchanges</h4>
+                  <ul className="space-y-2 list-disc pl-4">
+                    <li>Complimentary express delivery across India on all orders.</li>
+                    <li>
+                      {isPreOrder
+                        ? 'Pre-Order items are crafted to order in small batches at our Chandigarh workshop.'
+                        : 'In-stock orders dispatch within 24–48 business hours with live courier tracking.'}
+                    </li>
+                    <li>7-day easy size exchange on unworn garments with original tags intact.</li>
+                  </ul>
                 </div>
               )}
             </div>
