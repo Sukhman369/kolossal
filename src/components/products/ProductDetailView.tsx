@@ -338,7 +338,7 @@ export default function ProductDetailView({
             <div className="grid grid-cols-3 border-b border-neutral-200 bg-neutral-50/70">
               {(
                 [
-                  { id: 'details', label: 'Details & Description' },
+                  { id: 'details', label: 'Description' },
                   { id: 'washcare', label: 'Washcare' },
                   { id: 'shipping', label: 'Shipping' },
                 ] as const
