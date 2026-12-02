@@ -20,6 +20,9 @@ module.exports = defineConfig({
       resolve: "./src/modules/blog",
     },
     {
+      resolve: "./src/modules/banner",
+    },
+    {
       resolve: "@medusajs/medusa/file",
       options: {
         providers: [
