@@ -37,7 +37,6 @@ export default function ProductDetailView({
 
   const combinedSpecText = `${product.subtitle || ''} ${product.description || ''}`;
   const gsmMatch = combinedSpecText.match(/(\d+\s*GSM)/i);
-  const fabricWeight = gsmMatch ? gsmMatch[1].toUpperCase() : combinedSpecText.toLowerCase().includes('linen') ? 'Lightweight Linen' : 'Standard';
   const fabricBase = combinedSpecText.toLowerCase().includes('fleece')
     ? `100% Cotton Fleece${gsmMatch ? ` | ${gsmMatch[1].toUpperCase()}` : ''}`
     : combinedSpecText.toLowerCase().includes('linen')
@@ -369,7 +368,7 @@ export default function ProductDetailView({
             <div className="p-5 sm:p-6">
               {activeTab === 'details' && (
                 <div className="space-y-6 text-sm text-neutral-700">
-                  {/* Spec Grid: Fabrics, Fabric Weight, Printing */}
+                  {/* Spec Grid: Fabrics & Printing */}
                   <div className="grid grid-cols-2 gap-x-6 gap-y-5">
                     <div className="space-y-1">
                       <h4 className="text-xs font-bold text-neutral-950">Fabrics</h4>
@@ -378,12 +377,6 @@ export default function ProductDetailView({
                       </p>
                     </div>
                     <div className="space-y-1">
-                      <h4 className="text-xs font-bold text-neutral-950">Fabric Weight</h4>
-                      <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                        {fabricWeight}
-                      </p>
-                    </div>
-                    <div className="space-y-1 col-span-2">
                       <h4 className="text-xs font-bold text-neutral-950">Printing</h4>
                       <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
                         {printingLabel}
