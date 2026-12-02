@@ -115,11 +115,8 @@ export default function HomeFAQ() {
           }`}
         >
           <div className="lg:col-span-8 space-y-3">
-            <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.25em] sm:tracking-[0.3em] text-[#580D1A] uppercase font-semibold block">
-              QUESTIONS & PROTOCOLS
-            </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight uppercase leading-[0.98] text-neutral-950">
-              FREQUENTLY ASKED
+              FREQUENTLY ASKED QUESTIONS
             </h2>
           </div>
 
