@@ -70,7 +70,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     try {
       const updated = await commerce.addToCart(cart.id, item);
       saveCart(updated);
-      setIsOpen(true);
       trackAddToCart({
         id: item.variantId || item.title,
         title: item.title,

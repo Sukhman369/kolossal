@@ -9,7 +9,7 @@ import { useCart } from '../../context/CartContext';
 export default function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === '/';
-  const { cart, openCart } = useCart();
+  const { cart } = useCart();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -202,12 +202,12 @@ export default function Navbar() {
 
             {/* Actions: Cart Trigger */}
             <div className="flex items-center space-x-4 sm:space-x-5">
-              {/* Shopping Bag Trigger */}
-              <button
-                type="button"
-                onClick={openCart}
+              {/* Shopping Bag Link (Full /cart page) */}
+              <Link
+                href="/cart"
+                onClick={() => setMobileMenuOpen(false)}
                 className="relative p-2 -mr-2 text-neutral-900 hover:text-[#580D1A] transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#580D1A]"
-                aria-label={`Open shopping cart with ${cart.itemCount} items`}
+                aria-label={`View shopping bag with ${cart.itemCount} items`}
               >
                 <ShoppingBag className="w-5 h-5 transition-transform duration-200 group-hover:scale-110" />
                 {cart.itemCount > 0 && (
@@ -215,7 +215,7 @@ export default function Navbar() {
                     {cart.itemCount}
                   </span>
                 )}
-              </button>
+              </Link>
             </div>
           </div>
         </div>
