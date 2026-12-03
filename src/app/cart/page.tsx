@@ -10,8 +10,6 @@ import {
   Minus,
   ArrowRight,
   ShieldCheck,
-  Truck,
-  RotateCcw,
   Tag,
   ChevronRight
 } from 'lucide-react';
@@ -149,22 +147,6 @@ export default function CartPage() {
                   </div>
                 </div>
               ))}
-            </div>
-
-            {/* Service Guarantees */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 text-xs font-mono text-neutral-600">
-              <div className="flex items-center space-x-2.5 p-3.5 rounded-xl bg-white border border-neutral-200 shadow-xs">
-                <Truck className="w-4 h-4 text-[#580D1A]" />
-                <span>DHL Express Tracked</span>
-              </div>
-              <div className="flex items-center space-x-2.5 p-3.5 rounded-xl bg-white border border-neutral-200 shadow-xs">
-                <RotateCcw className="w-4 h-4 text-[#580D1A]" />
-                <span>30-Day Hassle Returns</span>
-              </div>
-              <div className="flex items-center space-x-2.5 p-3.5 rounded-xl bg-white border border-neutral-200 shadow-xs">
-                <ShieldCheck className="w-4 h-4 text-[#580D1A]" />
-                <span>Duties Delivered Paid</span>
-              </div>
             </div>
           </div>
 
