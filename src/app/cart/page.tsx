@@ -9,7 +9,6 @@ import {
   Plus,
   Minus,
   ArrowRight,
-  ShieldCheck,
   Tag,
   ChevronRight
 } from 'lucide-react';
@@ -233,11 +232,6 @@ export default function CartPage() {
                 <ArrowRight className="w-4 h-4 inline ml-1" />
               </Link>
             )}
-
-            <div className="flex items-center justify-center space-x-2 text-[10px] font-mono text-neutral-500 uppercase text-center pt-2">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#580D1A]" />
-              <span>Apple Pay &bull; Google Pay &bull; Credit Cards Accepted</span>
-            </div>
           </div>
         </div>
       )}
