@@ -25,7 +25,18 @@ export default function ProductDetailView({
   relatedProducts,
 }: ProductDetailViewProps) {
   const { addItem, isAdding } = useCart();
-  const [selectedSize, setSelectedSize] = useState<string>(product.sizes?.[0] || 'M');
+  const orderedSizes = React.useMemo(() => {
+    const order = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '2XL', '3XL', 'OS'];
+    return [...(product.sizes || [])].sort((a, b) => {
+      const idxA = order.indexOf(a.toUpperCase());
+      const idxB = order.indexOf(b.toUpperCase());
+      if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+      if (idxA !== -1) return -1;
+      if (idxB !== -1) return 1;
+      return a.localeCompare(b);
+    });
+  }, [product.sizes]);
+  const [selectedSize, setSelectedSize] = useState<string>(orderedSizes[0] || 'M');
   const [selectedColor, setSelectedColor] = useState<string>(product.colors?.[0] || 'Core');
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
@@ -248,12 +259,12 @@ export default function ProductDetailView({
                   <span>Size Matrix</span>
                 </Link>
               </div>
-              <div className="grid grid-cols-4 gap-2.5">
-                {product.sizes.map((size) => (
+              <div className={`grid gap-2 sm:gap-2.5 ${orderedSizes.length >= 5 ? 'grid-cols-5' : 'grid-cols-4'}`}>
+                {orderedSizes.map((size) => (
                   <button
                     key={size}
                     onClick={() => setSelectedSize(size)}
-                    className={`py-3 rounded-xl text-xs font-mono uppercase tracking-wider border transition-all duration-200 ${
+                    className={`py-2.5 sm:py-3 rounded-xl text-xs font-mono uppercase tracking-wider border transition-all duration-200 cursor-pointer ${
                       selectedSize === size
                         ? 'border-[#580D1A] bg-[#580D1A] text-white font-bold shadow-md shadow-[#580D1A]/20'
                         : 'border-neutral-200 bg-white text-neutral-700 hover:border-[#580D1A]/50'
