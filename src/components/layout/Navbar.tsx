@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ShoppingBag, Menu, X, ChevronRight } from 'lucide-react';
+import { ShoppingBag, Menu, X, ChevronRight, ChevronDown } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 
 export default function Navbar() {
@@ -13,6 +13,7 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openMobileGroup, setOpenMobileGroup] = useState<'collections' | 'care' | null>(null);
 
   // Scroll detection - header hides on scroll and reappears when reaching the top
   useEffect(() => {
@@ -225,72 +226,116 @@ export default function Navbar() {
           MOBILE DRAWER MENU (Clean Editorial Slide-In Overlay)
          ========================================================================= */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-30 bg-[#FAF9F7] flex flex-col justify-between px-6 sm:px-8 lg:hidden pt-28 pb-8 overflow-y-auto overscroll-contain animate-in fade-in duration-200">
-          <div className="space-y-8">
-            {/* Primary Navigation */}
-            <nav aria-label="Mobile Primary Navigation" className="divide-y divide-neutral-200/80 border-y border-neutral-200/80">
-              {[
-                { label: 'All Collections', href: '/collections' },
-                { label: 'Lookbook', href: '/lookbook' },
-                { label: 'Blogs', href: '/blog' },
-                { label: 'About', href: '/about' },
-                { label: 'Contact', href: '/contact' },
-              ].map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`py-3.5 flex items-center justify-between text-sm uppercase tracking-[0.18em] font-semibold transition-colors ${
-                    isActive(item.href) ? 'text-[#580D1A]' : 'text-neutral-900 hover:text-[#580D1A]'
+        <div className="fixed inset-0 z-30 bg-[#FAF9F7] flex flex-col justify-between px-6 sm:px-8 lg:hidden pt-32 pb-8 overflow-y-auto overscroll-contain animate-in fade-in duration-200">
+          <nav aria-label="Mobile Navigation" className="divide-y divide-neutral-200/80 border-y border-neutral-200/80">
+            {/* Collections Dropdown */}
+            <div>
+              <button
+                type="button"
+                onClick={() =>
+                  setOpenMobileGroup(openMobileGroup === 'collections' ? null : 'collections')
+                }
+                className={`w-full py-4 flex items-center justify-between text-sm uppercase tracking-[0.18em] font-semibold transition-colors cursor-pointer ${
+                  pathname.startsWith('/collections')
+                    ? 'text-[#580D1A]'
+                    : 'text-neutral-900 hover:text-[#580D1A]'
+                }`}
+              >
+                <span>Collections</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-neutral-400 transition-transform duration-200 ${
+                    openMobileGroup === 'collections' ? 'rotate-180 text-[#580D1A]' : ''
                   }`}
-                >
-                  <span>{item.label}</span>
-                  <ChevronRight className="w-4 h-4 text-neutral-400" />
-                </Link>
-              ))}
-            </nav>
-
-            {/* Quick Category Pills */}
-            <div className="grid grid-cols-2 gap-2.5">
-              {[
-                { label: 'Tees', href: '/collections/tees' },
-                { label: 'Shirts', href: '/collections/shirts' },
-                { label: 'Hoodies', href: '/collections/hoodies' },
-                { label: 'Sweatshirts', href: '/collections/sweatshirts' },
-              ].map((cat) => (
-                <Link
-                  key={cat.href}
-                  href={cat.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-4 py-3 rounded-xl bg-white border border-neutral-200/90 hover:border-[#580D1A]/40 text-xs font-mono uppercase tracking-[0.16em] font-medium text-neutral-800 hover:text-[#580D1A] text-center transition-colors shadow-2xs"
-                >
-                  {cat.label}
-                </Link>
-              ))}
+                />
+              </button>
+              {openMobileGroup === 'collections' && (
+                <div className="pb-4 pl-3 flex flex-col space-y-2.5 text-xs font-mono uppercase tracking-[0.16em] text-neutral-600">
+                  {[
+                    { label: 'All Collections', href: '/collections' },
+                    { label: 'Tees', href: '/collections/tees' },
+                    { label: 'Shirts', href: '/collections/shirts' },
+                    { label: 'Hoodies', href: '/collections/hoodies' },
+                    { label: 'Sweatshirts', href: '/collections/sweatshirts' },
+                  ].map((sub) => (
+                    <Link
+                      key={sub.href}
+                      href={sub.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`py-1 transition-colors ${
+                        isActive(sub.href)
+                          ? 'text-[#580D1A] font-semibold'
+                          : 'hover:text-[#580D1A]'
+                      }`}
+                    >
+                      {sub.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
             </div>
 
-            {/* Client Care & Utility Links */}
-            <div className="grid grid-cols-2 gap-x-6 gap-y-3 pt-2 text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-600">
-              {[
-                { label: 'Track Order', href: '/track-order' },
-                { label: 'Size Guide', href: '/size-guide' },
-                { label: 'Shipping & Delivery', href: '/shipping' },
-                { label: 'Returns & Exchange', href: '/returns' },
-                { label: 'Garment Care', href: '/garment-care' },
-                { label: 'Creator Circle', href: '/creators' },
-                { label: 'FAQ', href: '/faq' },
-              ].map((util) => (
-                <Link
-                  key={util.href}
-                  href={util.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="py-1 hover:text-[#580D1A] transition-colors"
-                >
-                  {util.label}
-                </Link>
-              ))}
+            {/* Direct Editorial Links */}
+            {[
+              { label: 'Lookbook', href: '/lookbook' },
+              { label: 'Blogs', href: '/blog' },
+              { label: 'About', href: '/about' },
+              { label: 'Contact', href: '/contact' },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`py-4 flex items-center justify-between text-sm uppercase tracking-[0.18em] font-semibold transition-colors ${
+                  isActive(item.href) ? 'text-[#580D1A]' : 'text-neutral-900 hover:text-[#580D1A]'
+                }`}
+              >
+                <span>{item.label}</span>
+                <ChevronRight className="w-4 h-4 text-neutral-400" />
+              </Link>
+            ))}
+
+            {/* Client Care Dropdown */}
+            <div>
+              <button
+                type="button"
+                onClick={() => setOpenMobileGroup(openMobileGroup === 'care' ? null : 'care')}
+                className="w-full py-4 flex items-center justify-between text-sm uppercase tracking-[0.18em] font-semibold text-neutral-900 hover:text-[#580D1A] transition-colors cursor-pointer"
+              >
+                <span>Client Care</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-neutral-400 transition-transform duration-200 ${
+                    openMobileGroup === 'care' ? 'rotate-180 text-[#580D1A]' : ''
+                  }`}
+                />
+              </button>
+              {openMobileGroup === 'care' && (
+                <div className="pb-4 pl-3 flex flex-col space-y-2.5 text-xs font-mono uppercase tracking-[0.16em] text-neutral-600">
+                  {[
+                    { label: 'Track Order', href: '/track-order' },
+                    { label: 'Size Guide', href: '/size-guide' },
+                    { label: 'Shipping & Delivery', href: '/shipping' },
+                    { label: 'Returns & Exchange', href: '/returns' },
+                    { label: 'Garment Care', href: '/garment-care' },
+                    { label: 'Creator Circle', href: '/creators' },
+                    { label: 'FAQ', href: '/faq' },
+                  ].map((util) => (
+                    <Link
+                      key={util.href}
+                      href={util.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`py-1 transition-colors ${
+                        isActive(util.href)
+                          ? 'text-[#580D1A] font-semibold'
+                          : 'hover:text-[#580D1A]'
+                      }`}
+                    >
+                      {util.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
             </div>
-          </div>
+          </nav>
 
           {/* Bottom Mobile Footer */}
           <div className="pt-6 mt-8 border-t border-neutral-200/80 flex items-center justify-end text-[10px] font-mono tracking-wider uppercase text-neutral-400">
