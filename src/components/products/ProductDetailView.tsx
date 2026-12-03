@@ -137,7 +137,7 @@ export default function ProductDetailView({
             {images.map((img, idx) => (
               <div
                 key={idx}
-                className="relative w-full flex-shrink-0 snap-center aspect-[3/4] rounded-2xl overflow-hidden bg-white border border-neutral-200/90 shadow-lg"
+                className="relative w-full flex-shrink-0 snap-center aspect-[4/5] rounded-2xl overflow-hidden bg-white"
               >
                 {idx === 0 && product.badge && (
                   <div className="absolute top-4 left-4 z-10 px-3.5 py-1 rounded-full bg-[#580D1A] text-white text-[10px] font-mono uppercase tracking-[0.2em] shadow-md font-semibold">
@@ -147,7 +147,7 @@ export default function ProductDetailView({
                 <img
                   src={img.url}
                   alt={img.altText || `${product.title} view ${idx + 1}`}
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-contain object-center"
                 />
               </div>
             ))}
@@ -164,12 +164,12 @@ export default function ProductDetailView({
             </div>
           )}
 
-          {/* Desktop: Vertical Scrollable Image Stack */}
+          {/* Desktop: Vertical Scrollable Image Stack (Full uncropped natural framing) */}
           <div className="hidden lg:flex lg:flex-col lg:gap-6">
             {images.map((img, idx) => (
               <div
                 key={idx}
-                className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden bg-white border border-neutral-200/90 shadow-xl"
+                className="relative w-full rounded-2xl overflow-hidden bg-white"
               >
                 {idx === 0 && product.badge && (
                   <div className="absolute top-4 left-4 z-10 px-3.5 py-1 rounded-full bg-[#580D1A] text-white text-[10px] font-mono uppercase tracking-[0.2em] shadow-md font-semibold">
@@ -179,7 +179,7 @@ export default function ProductDetailView({
                 <img
                   src={img.url}
                   alt={img.altText || `${product.title} view ${idx + 1}`}
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-auto block"
                 />
               </div>
             ))}

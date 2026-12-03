@@ -34,10 +34,10 @@ export default function ProductCard({ product }: { product: Product }) {
 
   return (
     <div className="group relative flex flex-col space-y-2 sm:space-y-3 select-none">
-      {/* Product Image Frame (Clean studio card matching mockup) */}
+      {/* Product Image Frame (Full-bleed 4:5 edge-to-edge) */}
       <Link
         href={`/products/${product.handle}`}
-        className="relative aspect-[4/5] w-full overflow-hidden rounded-xl sm:rounded-2xl bg-[#FAF9F7] border border-neutral-200/90 transition-all duration-500 ease-out group-hover:border-[#580D1A]/50 group-hover:shadow-[0_16px_36px_rgba(88,13,26,0.08)] sm:group-hover:-translate-y-1.5 flex items-center justify-center p-3 sm:p-8 block"
+        className="relative aspect-[4/5] w-full overflow-hidden rounded-xl sm:rounded-2xl bg-neutral-100 transition-all duration-500 ease-out group-hover:shadow-[0_16px_36px_rgba(88,13,26,0.08)] sm:group-hover:-translate-y-1.5 block"
       >
         {/* Badge */}
         {product.badge && (
@@ -50,7 +50,7 @@ export default function ProductCard({ product }: { product: Product }) {
         <img
           src={product.images[0]?.url}
           alt={product.images[0]?.altText || product.title}
-          className={`h-full w-full object-contain object-center transition-all duration-700 ease-out group-hover:scale-105 ${
+          className={`h-full w-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-105 ${
             product.images[1] ? 'group-hover:opacity-0' : ''
           }`}
           loading="lazy"
@@ -61,7 +61,7 @@ export default function ProductCard({ product }: { product: Product }) {
           <img
             src={product.images[1]?.url}
             alt={product.images[1]?.altText || `${product.title} back view`}
-            className="absolute inset-0 h-full w-full object-contain object-center opacity-0 transition-all duration-700 ease-out group-hover:opacity-100 group-hover:scale-105 p-6 sm:p-8"
+            className="absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-all duration-700 ease-out group-hover:opacity-100 group-hover:scale-105"
             loading="lazy"
           />
         )}
