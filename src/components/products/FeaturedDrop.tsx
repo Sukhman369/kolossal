@@ -106,7 +106,7 @@ export default function FeaturedDrop({ products }: { products: Product[] }) {
         }`}
       >
         {filteredProducts.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 lg:gap-8">
             {filteredProducts.map((product) => (
               <div key={product.id}>
                 <ProductCard product={product} />

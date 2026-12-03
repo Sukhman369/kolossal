@@ -33,15 +33,15 @@ export default function ProductCard({ product }: { product: Product }) {
   };
 
   return (
-    <div className="group relative flex flex-col space-y-3 select-none">
+    <div className="group relative flex flex-col space-y-2 sm:space-y-3 select-none">
       {/* Product Image Frame (Clean studio card matching mockup) */}
       <Link
         href={`/products/${product.handle}`}
-        className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#FAF9F7] border border-neutral-200/90 transition-all duration-500 ease-out group-hover:border-[#580D1A]/50 group-hover:shadow-[0_16px_36px_rgba(88,13,26,0.08)] group-hover:-translate-y-1.5 flex items-center justify-center p-6 sm:p-8 block"
+        className="relative aspect-[4/5] w-full overflow-hidden rounded-xl sm:rounded-2xl bg-[#FAF9F7] border border-neutral-200/90 transition-all duration-500 ease-out group-hover:border-[#580D1A]/50 group-hover:shadow-[0_16px_36px_rgba(88,13,26,0.08)] sm:group-hover:-translate-y-1.5 flex items-center justify-center p-3 sm:p-8 block"
       >
         {/* Badge */}
         {product.badge && (
-          <div className="absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-full bg-[#580D1A] text-white text-[9px] font-mono uppercase tracking-[0.2em] font-semibold shadow-xs">
+          <div className="absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 z-10 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-[#580D1A] text-white text-[8px] sm:text-[9px] font-mono uppercase tracking-[0.16em] sm:tracking-[0.2em] font-semibold shadow-xs">
             {product.badge}
           </div>
         )}
@@ -66,8 +66,8 @@ export default function ProductCard({ product }: { product: Product }) {
           />
         )}
 
-        {/* Hover Quick Add Overlay */}
-        <div className="absolute inset-x-3.5 bottom-3.5 z-10 opacity-0 group-hover:opacity-100 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] translate-y-3 group-hover:translate-y-0">
+        {/* Hover Quick Add Overlay (Desktop) */}
+        <div className="hidden sm:block absolute inset-x-3.5 bottom-3.5 z-10 opacity-0 group-hover:opacity-100 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] translate-y-3 group-hover:translate-y-0">
           <button
             onClick={handleQuickAdd}
             disabled={isAdding}
@@ -88,9 +88,31 @@ export default function ProductCard({ product }: { product: Product }) {
         </div>
       </Link>
 
-      {/* Product Details (Title on Left, Price on Right) */}
-      <div className="flex flex-col space-y-1 px-1">
-        <div className="flex justify-between items-baseline gap-2">
+      {/* Product Details */}
+      <div className="flex flex-col space-y-1 px-0.5 sm:px-1">
+        {/* Mobile Compact Layout (Title, Price & + Quick Add matching 2-col reference) */}
+        <div className="flex sm:hidden items-start justify-between gap-2">
+          <Link href={`/products/${product.handle}`} className="min-w-0 flex-1">
+            <h3 className="text-[11px] uppercase tracking-[0.08em] font-semibold text-neutral-900 truncate">
+              {product.title}
+            </h3>
+            <span className="text-[11px] font-mono text-neutral-600 block mt-0.5">
+              {formatPrice(product.price.amount, product.price.currencyCode)}
+            </span>
+          </Link>
+          <button
+            type="button"
+            onClick={handleQuickAdd}
+            disabled={isAdding}
+            aria-label={`Quick add ${product.title}`}
+            className="w-7 h-7 shrink-0 flex items-center justify-center rounded-full text-neutral-700 hover:text-[#580D1A] hover:bg-neutral-100 transition-colors cursor-pointer"
+          >
+            {added ? <Check className="w-3.5 h-3.5 text-[#580D1A]" /> : <Plus className="w-3.5 h-3.5" />}
+          </button>
+        </div>
+
+        {/* Desktop Layout (Title on Left, Price on Right + Subtitle + Sizes) */}
+        <div className="hidden sm:flex justify-between items-baseline gap-2">
           <Link href={`/products/${product.handle}`} className="truncate">
             <h3 className="text-xs uppercase tracking-[0.16em] font-semibold text-neutral-900 group-hover:text-[#580D1A] transition-colors truncate">
               {product.title}
@@ -102,13 +124,13 @@ export default function ProductCard({ product }: { product: Product }) {
         </div>
 
         {product.subtitle && (
-          <p className="text-[11px] font-mono text-neutral-500 tracking-wide">
+          <p className="hidden sm:block text-[11px] font-mono text-neutral-500 tracking-wide">
             {product.subtitle}
           </p>
         )}
 
-        {/* Available Sizes / Colors Preview */}
-        <div className="flex items-center justify-between pt-1.5 text-[10px] font-mono text-neutral-500">
+        {/* Available Sizes / Colors Preview (Desktop) */}
+        <div className="hidden sm:flex items-center justify-between pt-1.5 text-[10px] font-mono text-neutral-500">
           <div className="flex items-center space-x-1.5">
             {product.sizes?.map((size) => (
               <button
