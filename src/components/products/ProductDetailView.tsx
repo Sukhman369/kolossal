@@ -325,12 +325,6 @@ export default function ProductDetailView({
               </button>
             </div>
 
-            {isPreOrder && (
-              <p className="text-[11px] font-mono text-[#580D1A] bg-[#580D1A]/5 border border-[#580D1A]/20 rounded-xl px-3.5 py-2">
-                Pre-Order Allocation &bull; Made to order in small batches at our Chandigarh atelier.
-              </p>
-            )}
-
             {/* Micro Guarantees */}
             <div className="flex items-center space-x-2 pt-2 text-[11px] font-mono text-neutral-600">
               <Truck className="w-3.5 h-3.5 text-[#580D1A]" />
@@ -431,7 +425,7 @@ export default function ProductDetailView({
                     <li>Complimentary express delivery across India on all orders.</li>
                     <li>
                       {isPreOrder
-                        ? 'Pre-Order items have a 14–20 day delivery timeline as each piece is crafted to order in small batches at our Chandigarh workshop.'
+                        ? 'Pre-Order items have a 14–20 day delivery timeline.'
                         : 'In-stock orders dispatch within 24–48 business hours with live courier tracking.'}
                     </li>
                   </ul>
