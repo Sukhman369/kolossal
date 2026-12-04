@@ -262,30 +262,38 @@ export default function Navbar() {
                   }`}
                 />
               </button>
-              {openMobileGroup === 'shop' && (
-                <div className="pb-4 pl-3 flex flex-col space-y-2.5 text-xs font-mono uppercase tracking-[0.16em] text-neutral-600">
-                  {[
-                    { label: 'All', href: '/collections' },
-                    { label: 'Tees', href: '/collections/tees' },
-                    { label: 'Shirts', href: '/collections/shirts' },
-                    { label: 'Hoodies', href: '/collections/hoodies' },
-                    { label: 'Sweatshirts', href: '/collections/sweatshirts' },
-                  ].map((sub) => (
-                    <Link
-                      key={sub.href}
-                      href={sub.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`py-1 transition-colors ${
-                        isActive(sub.href)
-                          ? 'text-[#580D1A] font-semibold'
-                          : 'hover:text-[#580D1A]'
-                      }`}
-                    >
-                      {sub.label}
-                    </Link>
-                  ))}
+              <div
+                className={`grid transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  openMobileGroup === 'shop'
+                    ? 'grid-rows-[1fr] opacity-100'
+                    : 'grid-rows-[0fr] opacity-0'
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <div className="pb-4 pl-3 flex flex-col space-y-2.5 text-xs font-mono uppercase tracking-[0.16em] text-neutral-600">
+                    {[
+                      { label: 'All', href: '/collections' },
+                      { label: 'Tees', href: '/collections/tees' },
+                      { label: 'Shirts', href: '/collections/shirts' },
+                      { label: 'Hoodies', href: '/collections/hoodies' },
+                      { label: 'Sweatshirts', href: '/collections/sweatshirts' },
+                    ].map((sub) => (
+                      <Link
+                        key={sub.href}
+                        href={sub.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`py-1 transition-colors ${
+                          isActive(sub.href)
+                            ? 'text-[#580D1A] font-semibold'
+                            : 'hover:text-[#580D1A]'
+                        }`}
+                      >
+                        {sub.label}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-              )}
+              </div>
             </div>
 
             {/* Collections Dropdown (Dedicated section for seasonal collections) */}
@@ -299,22 +307,30 @@ export default function Navbar() {
               >
                 <span>Collections</span>
                 <ChevronDown
-                  className={`w-4 h-4 text-neutral-400 transition-transform duration-200 ${
+                  className={`w-4 h-4 text-neutral-400 transition-transform duration-300 ${
                     openMobileGroup === 'collections' ? 'rotate-180 text-[#580D1A]' : ''
                   }`}
                 />
               </button>
-              {openMobileGroup === 'collections' && (
-                <div className="pb-4 pl-3 flex flex-col space-y-2.5 text-xs font-mono uppercase tracking-[0.16em] text-neutral-600">
-                  <Link
-                    href="/collections"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="py-1 hover:text-[#580D1A] transition-colors"
-                  >
-                    Kolossal
-                  </Link>
+              <div
+                className={`grid transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  openMobileGroup === 'collections'
+                    ? 'grid-rows-[1fr] opacity-100'
+                    : 'grid-rows-[0fr] opacity-0'
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <div className="pb-4 pl-3 flex flex-col space-y-2.5 text-xs font-mono uppercase tracking-[0.16em] text-neutral-600">
+                    <Link
+                      href="/collections"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="py-1 hover:text-[#580D1A] transition-colors"
+                    >
+                      Kolossal
+                    </Link>
+                  </div>
                 </div>
-              )}
+              </div>
             </div>
 
             {/* Direct Editorial Links */}
@@ -351,32 +367,40 @@ export default function Navbar() {
                   }`}
                 />
               </button>
-              {openMobileGroup === 'care' && (
-                <div className="pb-4 pl-3 flex flex-col space-y-2.5 text-xs font-mono uppercase tracking-[0.16em] text-neutral-600">
-                  {[
-                    { label: 'Track Order', href: '/track-order' },
-                    { label: 'Size Guide', href: '/size-guide' },
-                    { label: 'Shipping & Delivery', href: '/shipping' },
-                    { label: 'Returns & Exchange', href: '/returns' },
-                    { label: 'Garment Care', href: '/garment-care' },
-                    { label: 'Creator Circle', href: '/creators' },
-                    { label: 'FAQ', href: '/faq' },
-                  ].map((util) => (
-                    <Link
-                      key={util.href}
-                      href={util.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`py-1 transition-colors ${
-                        isActive(util.href)
-                          ? 'text-[#580D1A] font-semibold'
-                          : 'hover:text-[#580D1A]'
-                      }`}
-                    >
-                      {util.label}
-                    </Link>
-                  ))}
+              <div
+                className={`grid transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  openMobileGroup === 'care'
+                    ? 'grid-rows-[1fr] opacity-100'
+                    : 'grid-rows-[0fr] opacity-0'
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <div className="pb-4 pl-3 flex flex-col space-y-2.5 text-xs font-mono uppercase tracking-[0.16em] text-neutral-600">
+                    {[
+                      { label: 'Track Order', href: '/track-order' },
+                      { label: 'Size Guide', href: '/size-guide' },
+                      { label: 'Shipping & Delivery', href: '/shipping' },
+                      { label: 'Returns & Exchange', href: '/returns' },
+                      { label: 'Garment Care', href: '/garment-care' },
+                      { label: 'Creator Circle', href: '/creators' },
+                      { label: 'FAQ', href: '/faq' },
+                    ].map((util) => (
+                      <Link
+                        key={util.href}
+                        href={util.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`py-1 transition-colors ${
+                          isActive(util.href)
+                            ? 'text-[#580D1A] font-semibold'
+                            : 'hover:text-[#580D1A]'
+                        }`}
+                      >
+                        {util.label}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-              )}
+              </div>
             </div>
           </nav>
 
