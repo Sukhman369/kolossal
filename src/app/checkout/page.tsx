@@ -64,6 +64,7 @@ function CheckoutContent() {
   const [isUpdatingCart, setIsUpdatingCart] = useState(false);
   const [isProcessingRazorpay, setIsProcessingRazorpay] = useState(false);
   const [paymentError, setPaymentError] = useState<string | null>(null);
+  const [orderSyncWarning, setOrderSyncWarning] = useState<string | null>(null);
 
   // Promotion & Coupon Code State
   const [promoCode, setPromoCode] = useState('');
@@ -418,41 +419,33 @@ function CheckoutContent() {
           razorpay_signature: string;
         }) => {
           try {
-            const verifyRes = await fetch('/api/verify-payment', {
+            const completeRes = await fetch('/api/orders/complete', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
+                cartId: activeCartId,
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_signature: response.razorpay_signature,
               }),
             });
 
-            const verifyData = await verifyRes.json();
-            if (!verifyRes.ok || !verifyData.verified) {
-              throw new Error(verifyData.error || 'Payment signature verification failed.');
+            const completeData = await completeRes.json();
+            if (!completeRes.ok || !completeData.verified) {
+              throw new Error(completeData.error || 'Payment signature verification failed.');
             }
 
-            let confirmedOrderNumber = `BH-RZP-${response.razorpay_payment_id}`;
-            if (activeCartId && activeCartId.startsWith('cart_01')) {
-              try {
-                try {
-                  await medusaSdk.store.payment.initiatePaymentSession(
-                    { id: activeCartId } as any,
-                    { provider_id: 'pp_system_default' }
-                  );
-                } catch (payErr) {
-                  console.warn('Payment session initiation notice:', payErr);
-                }
-                const result = await medusaSdk.store.cart.complete(activeCartId);
-                if (result.type === 'order' && result.order) {
-                  const displayId = (result.order as any).display_id;
-                  confirmedOrderNumber = displayId ? `BH-MEDUSA-${displayId}` : result.order.id;
-                  setMedusaOrderId(result.order.id);
-                }
-              } catch (medusaErr) {
-                console.warn('Medusa order completion notice:', medusaErr);
-              }
+            const confirmedOrderNumber =
+              completeData.orderNumber || `BH-RZP-${response.razorpay_payment_id}`;
+            if (completeData.orderId) {
+              setMedusaOrderId(completeData.orderId);
+            }
+            if (!completeData.medusaCompleted) {
+              setOrderSyncWarning(
+                'Your payment was received and verified. Our fulfillment team has been notified to finalize your order sync—please keep your Payment ID for reference.'
+              );
+            } else {
+              setOrderSyncWarning(null);
             }
 
             setRazorpayOrderId(response.razorpay_order_id);
@@ -539,6 +532,11 @@ function CheckoutContent() {
               {razorpayPaymentId && (
                 <span> &bull; Payment ID: {razorpayPaymentId}</span>
               )}
+            </p>
+          )}
+          {orderSyncWarning && (
+            <p className="text-xs font-mono text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 max-w-lg mx-auto">
+              {orderSyncWarning}
             </p>
           )}
         </div>
