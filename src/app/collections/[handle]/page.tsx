@@ -198,9 +198,6 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-neutral-950">
             {info.title}
           </h1>
-          <p className="text-xs sm:text-sm font-light text-neutral-600 max-w-xl leading-relaxed">
-            {info.description}
-          </p>
         </div>
 
         {/* Total styles count and filter indicator */}
