@@ -6,6 +6,13 @@ import { usePathname } from 'next/navigation';
 import { ShoppingBag, Menu, X, ChevronRight, ChevronDown } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 
+const SUBPAGE_TICKER_ITEMS = [
+  'COMPLIMENTARY EXPRESS DELIVERY ON ALL ORDERS',
+  'USE CODE KOLOSSAL10 FOR 10% OFF ON YOUR ORDER',
+  'KOLOSSAL COLLECTION LIVE',
+  'LIMITED NUMBERED SMALL-BATCH RUNS',
+];
+
 export default function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === '/';
@@ -68,12 +75,19 @@ export default function Navbar() {
           isHeaderVisible ? 'translate-y-0' : '-translate-y-full'
         }`}
       >
-        {/* Top Announcement Bar (Subpages only; on homepage it acts as a transition banner beneath the hero) */}
+        {/* Top Announcement Bar (Subpages only; rotating marquee matching homepage) */}
         {!isHome && (
-          <div className="w-full h-7 sm:h-9 bg-[#580D1A] text-[#FAF9F7] flex items-center justify-center px-4 shadow-sm select-none">
-            <p className="text-[9px] sm:text-[10px] md:text-[11px] font-mono tracking-[0.18em] sm:tracking-[0.25em] uppercase font-medium truncate sm:whitespace-normal">
-              COMPLIMENTARY SHIPPING ON ALL ORDERS &bull; USE CODE ARCHIVE10 FOR 10% OFF
-            </p>
+          <div className="w-full h-7 sm:h-9 bg-[#580D1A] text-[#FAF9F7] flex items-center overflow-hidden shadow-sm select-none relative">
+            <div className="animate-marquee flex items-center whitespace-nowrap">
+              {[...SUBPAGE_TICKER_ITEMS, ...SUBPAGE_TICKER_ITEMS].map((text, idx) => (
+                <div key={idx} className="flex items-center space-x-6 sm:space-x-8 px-3 sm:px-4">
+                  <span className="text-[9px] sm:text-[10px] md:text-[11px] font-mono tracking-[0.18em] sm:tracking-[0.25em] uppercase font-medium">
+                    {text}
+                  </span>
+                  <span className="text-[#FAF9F7]/40 text-xs font-bold select-none">&bull;</span>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
