@@ -20,7 +20,7 @@ export default function Footer() {
                 </span>
               </Link>
               <p className="mt-4 text-xs text-snoov-muted leading-relaxed font-sans max-w-sm">
-                A conscious luxury streetwear brand focused on intentional cuts, tactile organic textiles, and enduring silhouette design.
+                A conscious streetwear brand focused on intentional cuts, tactile organic textiles, and enduring silhouette design.
               </p>
             </div>
           </div>
