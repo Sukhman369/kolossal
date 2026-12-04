@@ -195,9 +195,6 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
       {/* Hero Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-neutral-200/80 pb-8 sm:pb-12 mb-8 sm:mb-14 gap-6">
         <div className="space-y-2">
-          <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#580D1A] font-semibold">
-            {info.subtitle}
-          </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-neutral-950">
             {info.title}
           </h1>
