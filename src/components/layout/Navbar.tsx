@@ -20,7 +20,7 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [openMobileGroup, setOpenMobileGroup] = useState<'collections' | 'care' | null>(null);
+  const [openMobileGroup, setOpenMobileGroup] = useState<'shop' | 'collections' | 'care' | null>(null);
 
   // Scroll detection - header hides on scroll and reappears when reaching the top
   useEffect(() => {
@@ -242,12 +242,12 @@ export default function Navbar() {
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-30 bg-[#FAF9F7] flex flex-col justify-between px-6 sm:px-8 lg:hidden pt-26 pb-8 overflow-y-auto overscroll-contain animate-in fade-in duration-200">
           <nav aria-label="Mobile Navigation" className="divide-y divide-neutral-200/80 border-y border-neutral-200/80">
-            {/* Collections Dropdown */}
+            {/* Shop Dropdown */}
             <div>
               <button
                 type="button"
                 onClick={() =>
-                  setOpenMobileGroup(openMobileGroup === 'collections' ? null : 'collections')
+                  setOpenMobileGroup(openMobileGroup === 'shop' ? null : 'shop')
                 }
                 className={`w-full py-4 flex items-center justify-between text-sm uppercase tracking-[0.18em] font-semibold transition-colors cursor-pointer ${
                   pathname.startsWith('/collections')
@@ -255,17 +255,17 @@ export default function Navbar() {
                     : 'text-neutral-900 hover:text-[#580D1A]'
                 }`}
               >
-                <span>Collections</span>
+                <span>Shop</span>
                 <ChevronDown
                   className={`w-4 h-4 text-neutral-400 transition-transform duration-200 ${
-                    openMobileGroup === 'collections' ? 'rotate-180 text-[#580D1A]' : ''
+                    openMobileGroup === 'shop' ? 'rotate-180 text-[#580D1A]' : ''
                   }`}
                 />
               </button>
-              {openMobileGroup === 'collections' && (
+              {openMobileGroup === 'shop' && (
                 <div className="pb-4 pl-3 flex flex-col space-y-2.5 text-xs font-mono uppercase tracking-[0.16em] text-neutral-600">
                   {[
-                    { label: 'All Collections', href: '/collections' },
+                    { label: 'All', href: '/collections' },
                     { label: 'Tees', href: '/collections/tees' },
                     { label: 'Shirts', href: '/collections/shirts' },
                     { label: 'Hoodies', href: '/collections/hoodies' },
@@ -284,6 +284,35 @@ export default function Navbar() {
                       {sub.label}
                     </Link>
                   ))}
+                </div>
+              )}
+            </div>
+
+            {/* Collections Dropdown (Dedicated section for seasonal collections) */}
+            <div>
+              <button
+                type="button"
+                onClick={() =>
+                  setOpenMobileGroup(openMobileGroup === 'collections' ? null : 'collections')
+                }
+                className="w-full py-4 flex items-center justify-between text-sm uppercase tracking-[0.18em] font-semibold text-neutral-900 hover:text-[#580D1A] transition-colors cursor-pointer"
+              >
+                <span>Collections</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-neutral-400 transition-transform duration-200 ${
+                    openMobileGroup === 'collections' ? 'rotate-180 text-[#580D1A]' : ''
+                  }`}
+                />
+              </button>
+              {openMobileGroup === 'collections' && (
+                <div className="pb-4 pl-3 flex flex-col space-y-2.5 text-xs font-mono uppercase tracking-[0.16em] text-neutral-600">
+                  <Link
+                    href="/collections"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="py-1 hover:text-[#580D1A] transition-colors"
+                  >
+                    Kolossal
+                  </Link>
                 </div>
               )}
             </div>
