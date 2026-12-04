@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { commerce, Product } from '../../../lib/commerce';
 import ProductCard from '../../../components/products/ProductCard';
-import { ChevronRight, SlidersHorizontal } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 
 interface CollectionPageProps {
   params: Promise<{ handle: string }>;
@@ -198,14 +198,6 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-neutral-950">
             {info.title}
           </h1>
-        </div>
-
-        {/* Total styles count and filter indicator */}
-        <div className="flex items-center space-x-4 text-xs font-mono text-neutral-600">
-          <div className="flex items-center space-x-1.5 px-4 py-2 rounded-full border border-[#580D1A]/20 bg-[#580D1A]/5 text-[#580D1A] font-semibold shadow-xs">
-            <SlidersHorizontal className="w-3.5 h-3.5 text-[#580D1A]" />
-            <span>{products.length} {products.length === 1 ? 'Style' : 'Styles'} Available</span>
-          </div>
         </div>
       </div>
 
