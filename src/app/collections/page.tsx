@@ -35,11 +35,19 @@ export const revalidate = 30;
 
 const CURATED_STORIES = [
   {
-    handle: 'outerwear',
-    title: 'Outerwear',
-    subtitle: 'High-Volume Down & Technical Wool',
-    description: 'Engineered for sub-zero climates with Japanese waterproof ripstop and 90/10 goose down insulation.',
-    image: 'https://images.unsplash.com/photo-1548883354-7622d03aca27?q=80&w=1200&auto=format&fit=crop',
+    handle: 'tees',
+    title: 'Tees',
+    subtitle: 'Heavyweight Ring-Spun Cotton',
+    description: 'High-density ribbed collars and reinforced boxy drape that maintains architectural form.',
+    image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=1200&auto=format&fit=crop',
+    itemCount: '2 Styles',
+  },
+  {
+    handle: 'shirts',
+    title: 'Shirts',
+    subtitle: 'Structured Tailored Silhouettes',
+    description: 'Architectural shirting cut from crisp heavyweight weaves with clean proportions.',
+    image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?q=80&w=1200&auto=format&fit=crop',
     itemCount: '2 Styles',
   },
   {
@@ -48,31 +56,15 @@ const CURATED_STORIES = [
     subtitle: 'Customize Premium Fabric',
     description: 'Custom milled double-faced organic cotton with structural non-collapsing boxy drape and drop shoulders.',
     image: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=1200&auto=format&fit=crop',
-    itemCount: '3 Styles',
-  },
-  {
-    handle: 'pants',
-    title: 'Cargo & Relaxed Pants',
-    subtitle: 'Origami Cargo & Gabardine Pleats',
-    description: 'Double-pleated waistbands with 3D articulated bellows and adjustable bungee conversion cuffs.',
-    image: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?q=80&w=1200&auto=format&fit=crop',
     itemCount: '2 Styles',
   },
   {
-    handle: 'tees',
-    title: 'Sculpted Tees',
-    subtitle: 'Heavyweight Ring-Spun Cotton',
-    description: 'High-density ribbed collars and reinforced boxy drape that maintains architectural form.',
-    image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=1200&auto=format&fit=crop',
-    itemCount: '3 Styles',
-  },
-  {
-    handle: 'accessories',
-    title: 'Hardware & Jewelry',
-    subtitle: 'Solid 925 Sterling Silver',
-    description: 'Industrial curb chains and oxidized monogram signet rings hand-finished in our in-house workshop to meet our exacting quality standards.',
-    image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1200&auto=format&fit=crop',
-    itemCount: '1 Style',
+    handle: 'sweatshirts',
+    title: 'Sweatshirts',
+    subtitle: 'Heavyweight Loopback Fleece',
+    description: 'Dense organic fleece engineered with relaxed drop shoulders and structured ribbed trim.',
+    image: 'https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?q=80&w=1200&auto=format&fit=crop',
+    itemCount: '2 Styles',
   },
 ];
 

@@ -13,32 +13,27 @@ const COLLECTION_INFO: Record<string, { title: string; subtitle: string; descrip
   all: {
     title: 'All Styles',
     subtitle: 'Drop 001 Complete Archive',
-    description: 'The full architectural collection: heavyweight hoodies, heavyweight outerwear, pleated trousers, and sterling silver.',
+    description: 'The full architectural collection: heavyweight tees, structured shirts, hoodies, and sweatshirts.',
   },
-  outerwear: {
-    title: 'Outerwear',
-    subtitle: 'High-Volume Down & Technical Wool',
-    description: 'Engineered for sub-zero climates with Japanese waterproof ripstop and 90/10 goose down insulation.',
+  tees: {
+    title: 'Tees',
+    subtitle: 'Heavyweight Combed Ring-Spun Cotton',
+    description: 'High-density ribbed collars and reinforced boxy drape that maintains architectural form.',
+  },
+  shirts: {
+    title: 'Shirts',
+    subtitle: 'Structured Tailored Silhouettes',
+    description: 'Architectural shirting cut from crisp heavyweight weaves with clean proportions.',
   },
   hoodies: {
     title: 'Hoodies',
     subtitle: 'Customize Premium Fabric',
     description: 'Custom milled double-faced organic cotton with structural non-collapsing boxy drape and drop shoulders.',
   },
-  pants: {
-    title: 'Cargo & Relaxed Pants',
-    subtitle: 'Origami Cargo & Gabardine Pleats',
-    description: 'Double-pleated waistbands with 3D articulated bellows and adjustable bungee conversion cuffs.',
-  },
-  tees: {
-    title: 'Sculpted Tees',
-    subtitle: 'Heavyweight Combed Ring-Spun Cotton',
-    description: 'High-density ribbed collars and reinforced boxy drape that maintains architectural form.',
-  },
-  accessories: {
-    title: 'Hardware & Jewelry',
-    subtitle: 'Solid 925 Sterling Silver',
-    description: 'Industrial curb chains and oxidized monogram signet rings hand-finished in our in-house workshop to meet our exacting quality standards.',
+  sweatshirts: {
+    title: 'Sweatshirts',
+    subtitle: 'Heavyweight Loopback Fleece',
+    description: 'Dense organic fleece engineered with relaxed drop shoulders and structured ribbed trim.',
   },
 };
 
