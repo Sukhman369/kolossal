@@ -91,8 +91,8 @@ export default async function CollectionsPage() {
   return (
     <div className="pt-28 sm:pt-36 pb-20 sm:pb-32 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto min-h-screen">
       {/* Header */}
-      <div className="border-b border-neutral-200/80 pb-8 sm:pb-12 mb-8 sm:mb-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div className="border-b border-neutral-200/80 pb-4 sm:pb-6 mb-5 sm:mb-7">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-neutral-950">
               ALL COLLECTIONS
@@ -101,9 +101,9 @@ export default async function CollectionsPage() {
         </div>
       </div>
 
-      {/* Main Live Products Grid with Real-Time Search Bar */}
-      <section className="mb-20 sm:mb-28">
-        <div className="flex items-center justify-between mb-8">
+      {/* Main Live Products Grid */}
+      <section className="mb-16 sm:mb-24">
+        <div className="flex items-center justify-between mb-4 sm:mb-6">
           <div>
             <h2 className="text-xl sm:text-2xl font-bold uppercase tracking-tight text-neutral-900">
               The Catalog

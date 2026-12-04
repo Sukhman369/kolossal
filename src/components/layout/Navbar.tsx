@@ -70,7 +70,7 @@ export default function Navbar() {
       >
         {/* Top Announcement Bar (Subpages only; on homepage it acts as a transition banner beneath the hero) */}
         {!isHome && (
-          <div className="w-full h-8 sm:h-9 bg-[#580D1A] text-[#FAF9F7] flex items-center justify-center px-4 shadow-sm select-none">
+          <div className="w-full h-7 sm:h-9 bg-[#580D1A] text-[#FAF9F7] flex items-center justify-center px-4 shadow-sm select-none">
             <p className="text-[9px] sm:text-[10px] md:text-[11px] font-mono tracking-[0.18em] sm:tracking-[0.25em] uppercase font-medium truncate sm:whitespace-normal">
               COMPLIMENTARY SHIPPING ON ALL ORDERS &bull; USE CODE ARCHIVE10 FOR 10% OFF
             </p>
@@ -81,11 +81,11 @@ export default function Navbar() {
         <header
           className={`w-full transition-all duration-300 ${
             isScrolled
-              ? 'bg-[#FAF9F7]/95 backdrop-blur-md border-b border-neutral-200/80 shadow-xs py-2 sm:py-2.5'
-              : 'bg-[#FAF9F7]/85 backdrop-blur-sm border-b border-neutral-200/40 py-3 sm:py-3.5'
+              ? 'bg-[#FAF9F7]/95 backdrop-blur-md border-b border-neutral-200/80 shadow-xs py-1.5 sm:py-2.5'
+              : 'bg-[#FAF9F7]/85 backdrop-blur-sm border-b border-neutral-200/40 py-2 sm:py-3.5'
           }`}
         >
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between h-14 sm:h-16">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between h-11 sm:h-16">
           {/* =========================================================================
               LEFT COLUMN: Mobile Menu Trigger + Desktop Left Navigation
              ========================================================================= */}
@@ -226,7 +226,7 @@ export default function Navbar() {
           MOBILE DRAWER MENU (Clean Editorial Slide-In Overlay)
          ========================================================================= */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-30 bg-[#FAF9F7] flex flex-col justify-between px-6 sm:px-8 lg:hidden pt-32 pb-8 overflow-y-auto overscroll-contain animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-30 bg-[#FAF9F7] flex flex-col justify-between px-6 sm:px-8 lg:hidden pt-26 pb-8 overflow-y-auto overscroll-contain animate-in fade-in duration-200">
           <nav aria-label="Mobile Navigation" className="divide-y divide-neutral-200/80 border-y border-neutral-200/80">
             {/* Collections Dropdown */}
             <div>
