@@ -33,7 +33,7 @@ export default function ComingSoonPage() {
         {/* Editorial Content */}
         <div className="text-center space-y-2 sm:space-y-2.5 max-w-md px-4 mt-1 sm:mt-2">
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-light tracking-tight leading-tight text-neutral-950">
-            Pre-Order Allocation
+            Sign Up to Get Extra 10% Off
           </h1>
           <p className="text-xs sm:text-sm font-light leading-relaxed max-w-sm mx-auto text-neutral-600">
             Sign up for early access and be among the chosen ones to experience something &ldquo;Beyond ordinary, Beyond limits&rdquo;
@@ -46,7 +46,6 @@ export default function ComingSoonPage() {
             href="/early"
             className="group relative inline-flex items-center space-x-3 px-7 sm:px-10 py-3 sm:py-3.5 rounded-full transition-all duration-500 font-medium text-xs sm:text-sm uppercase tracking-[0.2em] active:scale-95 shadow-xl bg-[#580D1A] hover:bg-[#3A0811] text-white border border-[#580D1A]/40 shadow-[0_4px_20px_rgba(88,13,26,0.25)] hover:shadow-[0_0_35px_rgba(88,13,26,0.4)]"
           >
-            <span className="w-1.5 h-1.5 rounded-full animate-pulse bg-white/80" />
             <span>Pre-Order Registration</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
