@@ -175,15 +175,26 @@ function CheckoutContent() {
         if (res?.cart) {
           const medusaDiscount =
             res.cart.discount_total ||
-            (res.cart.subtotal && res.cart.total ? res.cart.subtotal - res.cart.total : 0) ||
+            (res.cart.subtotal && res.cart.total ? Math.max(0, res.cart.subtotal - res.cart.total) : 0) ||
             0;
+          const hasPromo =
+            Array.isArray(res.cart.promotions) &&
+            res.cart.promotions.some(
+              (p: any) => String(p.code || '').toUpperCase() === cleanCode
+            );
 
-          setAppliedPromo({
-            code: cleanCode,
-            discountAmount: medusaDiscount > 0 ? medusaDiscount : Math.round(cart.subtotal.amount * 0.1),
-            description: `Promotion Applied (${cleanCode})`,
-          });
-          setPromoCode('');
+          if (medusaDiscount > 0 || hasPromo) {
+            setAppliedPromo({
+              code: cleanCode,
+              discountAmount: medusaDiscount,
+              description: `Promotion Applied (${cleanCode})`,
+            });
+            setPromoCode('');
+            setPromoLoading(false);
+            return;
+          }
+
+          setPromoError(`Code "${cleanCode}" is not active or invalid.`);
           setPromoLoading(false);
           return;
         }
