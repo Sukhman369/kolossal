@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useCart } from '../../context/CartContext';
 import { formatPrice } from '../../lib/commerce';
@@ -25,6 +25,32 @@ export default function CartPage() {
   } | null>(null);
   const [promoLoading, setPromoLoading] = useState(false);
   const [promoError, setPromoError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!cart.id || !cart.id.startsWith('cart_01')) return;
+    let cancelled = false;
+    medusaSdk.client
+      .fetch<{ cart: any }>(`/store/carts/${cart.id}`)
+      .then((res) => {
+        if (cancelled || !res?.cart) return;
+        const promo = res.cart.promotions?.[0];
+        const medusaDiscount =
+          res.cart.discount_total ||
+          (res.cart.subtotal && res.cart.total
+            ? Math.max(0, res.cart.subtotal - res.cart.total)
+            : 0);
+        if (promo?.code && medusaDiscount > 0) {
+          setAppliedPromo({
+            code: String(promo.code).toUpperCase(),
+            discountAmount: medusaDiscount,
+          });
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [cart.id, cart.subtotal.amount]);
 
   const shippingFee = 0; // Complimentary express delivery on all orders
   const discountAmount = appliedPromo?.discountAmount || 0;

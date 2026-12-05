@@ -76,6 +76,36 @@ function CheckoutContent() {
   const [promoLoading, setPromoLoading] = useState(false);
   const [promoError, setPromoError] = useState<string | null>(null);
 
+  // Hydrate any promo code already applied on the Medusa cart (e.g. from /cart)
+  useEffect(() => {
+    const activeCartId = medusaCartId || cart.id;
+    if (!activeCartId || !activeCartId.startsWith('cart_01')) return;
+    let cancelled = false;
+    medusaSdk.client
+      .fetch<{ cart: any }>(`/store/carts/${activeCartId}`)
+      .then((res) => {
+        if (cancelled || !res?.cart) return;
+        const promo = res.cart.promotions?.[0];
+        const medusaDiscount =
+          res.cart.discount_total ||
+          (res.cart.subtotal && res.cart.total
+            ? Math.max(0, res.cart.subtotal - res.cart.total)
+            : 0);
+        if (promo?.code && medusaDiscount > 0) {
+          const code = String(promo.code).toUpperCase();
+          setAppliedPromo({
+            code,
+            discountAmount: medusaDiscount,
+            description: `Promotion Applied (${code})`,
+          });
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [medusaCartId, cart.id, cart.subtotal.amount]);
+
   // Track InitiateCheckout on checkout mount
   useEffect(() => {
     if (cart.itemCount > 0) {
