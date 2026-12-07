@@ -49,7 +49,7 @@ export interface PaymentAttemptRecord {
   error?: string
   mihpayid?: string
   bankRefNum?: string
-  gateway: "payu"
+  gateway: "razorpay"
   createdAt: string
   updatedAt: string
 }
@@ -137,7 +137,7 @@ const PaymentsPage = () => {
 
     const headers = [
       "Txn ID",
-      "PayU ID",
+      "Gateway Ref ID",
       "Status",
       "Amount (INR)",
       "Customer Name",
@@ -228,7 +228,7 @@ const PaymentsPage = () => {
               </Badge>
             </div>
             <Text size="small" className="text-ui-fg-subtle mt-1">
-              Real-time checkout sessions, PayU transactions, and abandoned carts before completion.
+              Real-time checkout sessions, Razorpay transactions, and abandoned carts before completion.
             </Text>
           </div>
 
@@ -387,7 +387,7 @@ const PaymentsPage = () => {
                           {renderStatusBadge(item.status, item.error)}
                           {item.mihpayid && (
                             <Text size="xsmall" className="font-mono text-ui-fg-subtle truncate max-w-[120px]">
-                              PayU: {item.mihpayid}
+                              Ref: {item.mihpayid}
                             </Text>
                           )}
                         </div>
@@ -478,7 +478,7 @@ const PaymentsPage = () => {
                             </Text>
                           ) : item.status === "initiated" ? (
                             <Text size="xsmall" className="text-ui-fg-subtle italic">
-                              Awaiting PayU response / Dropoff
+                              Awaiting Razorpay response / Dropoff
                             </Text>
                           ) : (
                             <Text size="xsmall" className="text-ui-tag-green-text">
