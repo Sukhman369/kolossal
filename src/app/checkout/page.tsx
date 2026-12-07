@@ -837,7 +837,7 @@ function CheckoutContent() {
                   </>
                 ) : (
                   <>
-                    <span>Pay {formatPrice(totalAmount, cart.subtotal.currencyCode)} with Razorpay</span>
+                    <span>Pay {formatPrice(totalAmount, cart.subtotal.currencyCode)}</span>
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}
