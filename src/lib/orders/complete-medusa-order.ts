@@ -104,16 +104,23 @@ export async function completeMedusaOrder({
 
       const cart = cartRes.data.cart;
 
-      // 2. Ensure a shipping method is attached
+      // 2. Ensure a shipping method is attached (prefer ₹0 free shipping option)
       if (!cart.shipping_methods || cart.shipping_methods.length === 0) {
         const shipOptsRes = await medusaStoreFetch(
           `/store/shipping-options?cart_id=${encodeURIComponent(cartId)}`
         );
-        const firstOption = shipOptsRes.data?.shipping_options?.[0];
-        if (firstOption?.id) {
+        const options = Array.isArray(shipOptsRes.data?.shipping_options)
+          ? shipOptsRes.data.shipping_options
+          : [];
+        const freeOption =
+          options.find(
+            (opt: { amount?: number; name?: string }) =>
+              Number(opt.amount ?? 0) === 0 || /free/i.test(opt.name || '')
+          ) || options[0];
+        if (freeOption?.id) {
           await medusaStoreFetch(`/store/carts/${cartId}/shipping-methods`, {
             method: 'POST',
-            body: JSON.stringify({ option_id: firstOption.id }),
+            body: JSON.stringify({ option_id: freeOption.id }),
           });
         }
       }
