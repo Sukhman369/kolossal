@@ -346,9 +346,21 @@ function CheckoutContent() {
 
       setMedusaCartId(activeCartId);
 
+      // Re-apply promo code if the user applied one while on a local placeholder cart
+      if (isPlaceholder && appliedPromo?.code && activeCartId.startsWith('cart_01')) {
+        try {
+          await medusaSdk.client.fetch(`/store/carts/${activeCartId}/promotions`, {
+            method: 'POST',
+            body: { promo_codes: [appliedPromo.code] },
+          });
+        } catch (promoErr) {
+          console.warn('Could not re-apply promo code to Medusa cart:', promoErr);
+        }
+      }
+
       // Update email, shipping address, and billing address on Medusa cart
       const countryCode = COUNTRY_CODE_MAP[country] || 'in';
-      await medusaSdk.store.cart.update(activeCartId, {
+      const { cart: updatedCart } = await medusaSdk.store.cart.update(activeCartId, {
         email,
         shipping_address: {
           first_name: firstName,
@@ -370,18 +382,25 @@ function CheckoutContent() {
         },
       });
 
-      // Attach first available shipping option
-      try {
-        const { shipping_options } = await medusaSdk.store.fulfillment.listCartOptions({
-          cart_id: activeCartId,
-        });
-        if (shipping_options && shipping_options.length > 0) {
-          await medusaSdk.store.cart.addShippingMethod(activeCartId, {
-            option_id: shipping_options[0].id,
+      // Attach ₹0 free shipping option only if no shipping method is attached yet
+      if (!updatedCart?.shipping_methods || updatedCart.shipping_methods.length === 0) {
+        try {
+          const { shipping_options } = await medusaSdk.store.fulfillment.listCartOptions({
+            cart_id: activeCartId,
           });
+          if (shipping_options && shipping_options.length > 0) {
+            const freeOption =
+              shipping_options.find(
+                (opt: { amount?: number; name?: string }) =>
+                  Number(opt.amount ?? 0) === 0 || /free/i.test(opt.name || '')
+              ) || shipping_options[0];
+            await medusaSdk.store.cart.addShippingMethod(activeCartId, {
+              option_id: freeOption.id,
+            });
+          }
+        } catch (shipErr) {
+          console.warn('Shipping option query notice:', shipErr);
         }
-      } catch (shipErr) {
-        console.warn('Shipping option query notice:', shipErr);
       }
     } catch (err: unknown) {
       console.warn('Medusa cart setup notice:', err);
@@ -421,6 +440,7 @@ function CheckoutContent() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          cartId: activeCartId,
           amount: amountInPaise,
           currency: cart.subtotal.currencyCode || 'INR',
           receipt: `bh_${Date.now()}`,
