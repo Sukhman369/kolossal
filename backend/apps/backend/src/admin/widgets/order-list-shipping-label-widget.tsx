@@ -26,7 +26,7 @@ const OrderListShippingLabelWidget = () => {
     const clean = orderQuery.trim().replace(/^#/, "")
     if (!clean) {
       toast.error("Enter Order Number", {
-        description: "Please type an order number (e.g. 10492 or BH-PAYU-...) to print its label.",
+        description: "Please type an order number (e.g. 10492 or BH-ORD-...) to print its label.",
       })
       return
     }
@@ -62,7 +62,7 @@ const OrderListShippingLabelWidget = () => {
           <div className="flex items-center gap-1.5">
             <Input
               size="small"
-              placeholder="Order # (e.g. 1 or PAYU...)"
+              placeholder="Order # (e.g. 1 or BH-ORD-...)"
               value={orderQuery}
               onChange={(e) => setOrderQuery(e.target.value)}
               onKeyDown={(e) => {
