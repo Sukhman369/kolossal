@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { Check, ArrowRight, Sun, Moon, Copy, CheckCheck } from 'lucide-react';
+import { Check, ArrowRight, Copy, CheckCheck } from 'lucide-react';
 
 interface SubmissionResult {
   name: string;
@@ -11,7 +11,6 @@ interface SubmissionResult {
 }
 
 export default function EarlyAccessPage() {
-  const [isDark, setIsDark] = useState(true);
   const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -21,28 +20,6 @@ export default function EarlyAccessPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [submittedResult, setSubmittedResult] = useState<SubmissionResult | null>(null);
-
-  // Initialize theme from localStorage so it matches coming-soon
-  useEffect(() => {
-    try {
-      const savedTheme = localStorage.getItem('beyond_humans_theme');
-      if (savedTheme === 'light') {
-        setIsDark(false);
-      }
-    } catch {
-      // ignore
-    }
-  }, []);
-
-  const toggleTheme = () => {
-    const nextMode = !isDark;
-    setIsDark(nextMode);
-    try {
-      localStorage.setItem('beyond_humans_theme', nextMode ? 'dark' : 'light');
-    } catch {
-      // ignore
-    }
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -106,58 +83,27 @@ export default function EarlyAccessPage() {
   };
 
   return (
-    <div
-      className={`relative w-full min-h-screen min-h-[100dvh] flex flex-col justify-between items-center px-4 py-4 sm:px-8 sm:py-6 md:px-10 md:py-8 transition-colors duration-500 overflow-x-hidden overflow-y-auto ${
-        isDark ? 'bg-[#0A0A0A] text-[#FAFAFA]' : 'bg-[#FAF9F7] text-[#111111]'
-      }`}
-    >
+    <div className="relative w-full min-h-screen min-h-[100dvh] flex flex-col justify-between items-center px-4 py-4 sm:px-8 sm:py-6 md:px-10 md:py-8 transition-colors duration-500 overflow-x-hidden overflow-y-auto bg-[#FAF9F7] text-[#111111]">
       {/* Ambient background glow */}
-      <div
-        className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] sm:w-[750px] md:w-[850px] h-[550px] sm:h-[750px] md:h-[850px] rounded-full blur-[160px] pointer-events-none transition-all duration-500 ${
-          isDark ? 'bg-[#580D1A]/[0.12]' : 'bg-[#580D1A]/[0.05]'
-        }`}
-      />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] sm:w-[750px] md:w-[850px] h-[550px] sm:h-[750px] md:h-[850px] rounded-full blur-[160px] pointer-events-none transition-all duration-500 bg-[#580D1A]/[0.05]" />
 
-      {/* ── Top Header: Centered Monogram with Theme Toggle & Return Link ── */}
+      {/* ── Top Header: Centered Monogram with Return Link ── */}
       <header className="relative z-10 w-full flex items-center justify-between max-w-5xl flex-shrink-0 py-1">
         {/* Left Back Link */}
         <Link
           href="/coming-soon"
-          className={`inline-flex items-center space-x-1.5 text-[11px] sm:text-xs font-mono tracking-wider transition-colors py-1.5 px-3 rounded-full border ${
-            isDark
-              ? 'text-neutral-400 hover:text-white border-white/10 hover:border-white/20 bg-white/[0.02]'
-              : 'text-neutral-600 hover:text-black border-black/10 hover:border-black/20 bg-black/[0.02]'
-          }`}
+          className="inline-flex items-center space-x-1.5 text-[11px] sm:text-xs font-mono tracking-wider transition-colors py-1.5 px-3 rounded-full border text-neutral-600 hover:text-black border-black/10 hover:border-black/20 bg-black/[0.02]"
         >
           <span>← BACK</span>
         </Link>
 
         {/* Center Brand Monogram */}
-        <div
-          className={`text-xs sm:text-sm md:text-base font-black tracking-[0.35em] sm:tracking-[0.4em] uppercase transition-colors duration-300 ${
-            isDark ? 'text-neutral-200' : 'text-neutral-900'
-          }`}
-        >
+        <div className="text-xs sm:text-sm md:text-base font-black tracking-[0.35em] sm:tracking-[0.4em] uppercase text-neutral-900">
           BEYOND HUMANS
         </div>
 
-        {/* Top-Right Theme Toggle */}
-        <button
-          onClick={toggleTheme}
-          aria-label="Toggle Dark and Light mode"
-          title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-          className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 border cursor-pointer active:scale-90 ${
-            isDark
-              ? 'bg-white/[0.06] hover:bg-white/[0.12] border-white/15 text-neutral-300 hover:text-white shadow-sm'
-              : 'bg-black/[0.04] hover:bg-black/[0.08] border-black/10 text-neutral-700 hover:text-neutral-950 shadow-sm'
-          }`}
-        >
-          {isDark ? (
-            <Sun className="w-4 h-4 transition-transform duration-300 hover:rotate-45" />
-          ) : (
-            <Moon className="w-4 h-4 transition-transform duration-300 hover:-rotate-12" />
-          )}
-        </button>
+        {/* Right Spacer to keep monogram centered */}
+        <div className="w-[74px]" aria-hidden="true" />
       </header>
 
       {/* ── Center Content Area ── */}
@@ -167,33 +113,18 @@ export default function EarlyAccessPage() {
           /* Small Form: Name, Email, Phone */
           <div className="w-full space-y-4 sm:space-y-5">
             <div className="text-center space-y-1.5">
-              <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#e06d84] font-semibold block">
-                PRE-ORDER REGISTRATION
-              </span>
-              <h1
-                className={`text-2xl sm:text-3xl md:text-4xl font-light tracking-tight transition-colors duration-300 ${
-                  isDark ? 'text-white' : 'text-neutral-950'
-                }`}
-              >
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-light tracking-tight text-neutral-950">
                 Priority Allocation
               </h1>
-              <p
-                className={`text-xs sm:text-sm font-light transition-colors duration-300 max-w-sm mx-auto ${
-                  isDark ? 'text-neutral-400' : 'text-neutral-600'
-                }`}
-              >
+              <p className="text-xs sm:text-sm font-light max-w-sm mx-auto text-neutral-600">
                 Reserve your numbered piece from the 150-unit physical drop.
               </p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-3 pt-1">
               <div>
-                <label
-                  className={`block text-[10px] font-mono uppercase tracking-widest mb-1.5 pl-1 transition-colors duration-300 ${
-                    isDark ? 'text-neutral-400' : 'text-neutral-600'
-                  }`}
-                >
-                  Your Name <span className="text-[#e06d84]">*</span>
+                <label className="block text-[10px] font-mono uppercase tracking-widest mb-1.5 pl-1 text-neutral-600">
+                  Your Name <span className="text-[#580D1A]">*</span>
                 </label>
                 <input
                   type="text"
@@ -201,22 +132,14 @@ export default function EarlyAccessPage() {
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="e.g. Liam Vance"
                   disabled={isLoading}
-                  className={`w-full border rounded-xl px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-sans tracking-wide focus:outline-none transition-all duration-200 disabled:opacity-50 ${
-                    isDark
-                      ? 'bg-white/[0.04] hover:bg-white/[0.06] focus:bg-white/[0.08] border-white/15 focus:border-[#851830] focus:ring-1 focus:ring-[#851830]/30 text-white placeholder:text-neutral-600'
-                      : 'bg-black/[0.03] hover:bg-black/[0.05] focus:bg-black/[0.06] border-black/15 focus:border-[#851830] focus:ring-1 focus:ring-[#851830]/30 text-neutral-900 placeholder:text-neutral-400'
-                  }`}
+                  className="w-full border rounded-xl px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-sans tracking-wide focus:outline-none transition-all duration-200 disabled:opacity-50 bg-black/[0.03] hover:bg-black/[0.05] focus:bg-black/[0.06] border-black/15 focus:border-[#851830] focus:ring-1 focus:ring-[#851830]/30 text-neutral-900 placeholder:text-neutral-400"
                   required
                 />
               </div>
 
               <div>
-                <label
-                  className={`block text-[10px] font-mono uppercase tracking-widest mb-1.5 pl-1 transition-colors duration-300 ${
-                    isDark ? 'text-neutral-400' : 'text-neutral-600'
-                  }`}
-                >
-                  Email Address <span className="text-[#e06d84]">*</span>
+                <label className="block text-[10px] font-mono uppercase tracking-widest mb-1.5 pl-1 text-neutral-600">
+                  Email Address <span className="text-[#580D1A]">*</span>
                 </label>
                 <input
                   type="email"
@@ -224,31 +147,17 @@ export default function EarlyAccessPage() {
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="e.g. liam@beyondhumans.in"
                   disabled={isLoading}
-                  className={`w-full border rounded-xl px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-sans tracking-wide focus:outline-none transition-all duration-200 disabled:opacity-50 ${
-                    isDark
-                      ? 'bg-white/[0.04] hover:bg-white/[0.06] focus:bg-white/[0.08] border-white/15 focus:border-[#851830] focus:ring-1 focus:ring-[#851830]/30 text-white placeholder:text-neutral-600'
-                      : 'bg-black/[0.03] hover:bg-black/[0.05] focus:bg-black/[0.06] border-black/15 focus:border-[#851830] focus:ring-1 focus:ring-[#851830]/30 text-neutral-900 placeholder:text-neutral-400'
-                  }`}
+                  className="w-full border rounded-xl px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-sans tracking-wide focus:outline-none transition-all duration-200 disabled:opacity-50 bg-black/[0.03] hover:bg-black/[0.05] focus:bg-black/[0.06] border-black/15 focus:border-[#851830] focus:ring-1 focus:ring-[#851830]/30 text-neutral-900 placeholder:text-neutral-400"
                   required
                 />
               </div>
 
               <div>
-                <label
-                  className={`block text-[10px] font-mono uppercase tracking-widest mb-1.5 pl-1 transition-colors duration-300 ${
-                    isDark ? 'text-neutral-400' : 'text-neutral-600'
-                  }`}
-                >
-                  Phone Number <span className="text-[#e06d84]">*</span>
+                <label className="block text-[10px] font-mono uppercase tracking-widest mb-1.5 pl-1 text-neutral-600">
+                  Phone Number <span className="text-[#580D1A]">*</span>
                 </label>
                 <div className="flex items-center space-x-2">
-                  <div
-                    className={`flex items-center justify-center border rounded-xl px-3 sm:px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-mono font-medium select-none transition-colors duration-300 ${
-                      isDark
-                        ? 'bg-white/[0.04] border-white/15 text-neutral-300'
-                        : 'bg-black/[0.03] border-black/15 text-neutral-700'
-                    }`}
-                  >
+                  <div className="flex items-center justify-center border rounded-xl px-3 sm:px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-mono font-medium select-none bg-black/[0.03] border-black/15 text-neutral-700">
                     +91
                   </div>
                   <input
@@ -263,18 +172,14 @@ export default function EarlyAccessPage() {
                     }}
                     placeholder="e.g. 9876543210"
                     disabled={isLoading}
-                    className={`flex-1 border rounded-xl px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-sans tracking-wide focus:outline-none transition-all duration-200 disabled:opacity-50 ${
-                      isDark
-                        ? 'bg-white/[0.04] hover:bg-white/[0.06] focus:bg-white/[0.08] border-white/15 focus:border-[#851830] focus:ring-1 focus:ring-[#851830]/30 text-white placeholder:text-neutral-600'
-                        : 'bg-black/[0.03] hover:bg-black/[0.05] focus:bg-black/[0.06] border-black/15 focus:border-[#851830] focus:ring-1 focus:ring-[#851830]/30 text-neutral-900 placeholder:text-neutral-400'
-                    }`}
+                    className="flex-1 border rounded-xl px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-sans tracking-wide focus:outline-none transition-all duration-200 disabled:opacity-50 bg-black/[0.03] hover:bg-black/[0.05] focus:bg-black/[0.06] border-black/15 focus:border-[#851830] focus:ring-1 focus:ring-[#851830]/30 text-neutral-900 placeholder:text-neutral-400"
                     required
                   />
                 </div>
               </div>
 
               {errorMsg && (
-                <p className="text-[11px] font-mono text-rose-400 text-center pt-1" role="alert">
+                <p className="text-[11px] font-mono text-rose-600 text-center pt-1" role="alert">
                   {errorMsg}
                 </p>
               )}
@@ -283,18 +188,10 @@ export default function EarlyAccessPage() {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className={`group relative w-full flex items-center justify-center space-x-2 py-3 sm:py-3.5 px-6 rounded-xl font-medium text-xs sm:text-sm uppercase tracking-[0.2em] transition-all duration-300 cursor-pointer disabled:opacity-50 active:scale-98 shadow-lg ${
-                    isDark
-                      ? 'bg-gradient-to-r from-neutral-100 via-white to-neutral-200 hover:from-white hover:to-neutral-100 text-neutral-950 hover:shadow-[0_0_25px_rgba(255,255,255,0.2)]'
-                      : 'bg-[#580D1A] hover:bg-[#3A0811] text-white shadow-[0_4px_20px_rgba(88,13,26,0.25)] hover:shadow-[0_0_35px_rgba(88,13,26,0.4)]'
-                  }`}
+                  className="group relative w-full flex items-center justify-center space-x-2 py-3 sm:py-3.5 px-6 rounded-xl font-medium text-xs sm:text-sm uppercase tracking-[0.2em] transition-all duration-300 cursor-pointer disabled:opacity-50 active:scale-98 bg-[#580D1A] hover:bg-[#3A0811] text-white shadow-[0_4px_20px_rgba(88,13,26,0.25)] hover:shadow-[0_0_35px_rgba(88,13,26,0.4)]"
                 >
                   {isLoading ? (
-                    <span
-                      className={`w-4 h-4 border-2 rounded-full animate-spin ${
-                        isDark ? 'border-neutral-400 border-t-neutral-950' : 'border-white/40 border-t-white'
-                      }`}
-                    />
+                    <span className="w-4 h-4 border-2 rounded-full animate-spin border-white/40 border-t-white" />
                   ) : (
                     <>
                       <span>Submit Pre-Order Request</span>
@@ -310,25 +207,17 @@ export default function EarlyAccessPage() {
           <div className="w-full text-center space-y-5 animate-[slideUp_0.75s_cubic-bezier(0.16,1,0.3,1)_forwards]">
             
             {/* Subtle icon badge */}
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-full border border-[#851830]/40 bg-[#851830]/10 text-[#e06d84] mb-1">
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-full border border-[#851830]/40 bg-[#851830]/10 text-[#580D1A] mb-1">
               <Check className="w-5 h-5" />
             </div>
 
             {/* Heading Line with slide-up reveal */}
-            <h2
-              className={`text-2xl sm:text-4xl md:text-5xl font-light tracking-tight leading-tight transition-colors duration-300 ${
-                isDark ? 'text-white' : 'text-neutral-950'
-              }`}
-            >
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-light tracking-tight leading-tight text-neutral-950">
               Allocation Confirmed.
             </h2>
 
             {/* Sub-heading Line */}
-            <p
-              className={`text-xs sm:text-sm font-light max-w-sm mx-auto leading-relaxed transition-colors duration-300 ${
-                isDark ? 'text-neutral-300' : 'text-neutral-700'
-              }`}
-            >
+            <p className="text-xs sm:text-sm font-light max-w-sm mx-auto leading-relaxed text-neutral-700">
               Welcome to the inner circle, {submittedResult.name}. Your private access code and sizing window will be dispatched directly to you prior to the public release.
             </p>
 
@@ -341,24 +230,16 @@ export default function EarlyAccessPage() {
                   setCopied(true);
                   setTimeout(() => setCopied(false), 2000);
                 }}
-                className={`inline-flex items-center space-x-2.5 px-5 py-2.5 rounded-full border text-xs font-mono tracking-wider transition-all duration-300 active:scale-95 cursor-pointer ${
-                  isDark
-                    ? 'bg-white/[0.05] hover:bg-white/[0.08] border-white/10 text-neutral-300'
-                    : 'bg-black/[0.05] hover:bg-black/[0.08] border-black/10 text-neutral-800'
-                }`}
+                className="inline-flex items-center space-x-2.5 px-5 py-2.5 rounded-full border text-xs font-mono tracking-wider transition-all duration-300 active:scale-95 cursor-pointer bg-black/[0.05] hover:bg-black/[0.08] border-black/10 text-neutral-800"
                 title="Click to copy VIP pass code"
               >
                 <span className="text-neutral-500">QUEUE #{submittedResult.queueNumber}</span>
                 <span className="text-neutral-600">·</span>
-                <span
-                  className={`font-semibold ${
-                    isDark ? 'text-white' : 'text-neutral-950'
-                  }`}
-                >
+                <span className="font-semibold text-neutral-950">
                   {submittedResult.vipCode}
                 </span>
                 {copied ? (
-                  <CheckCheck className="w-3.5 h-3.5 text-emerald-400" />
+                  <CheckCheck className="w-3.5 h-3.5 text-emerald-600" />
                 ) : (
                   <Copy className="w-3.5 h-3.5 opacity-60" />
                 )}
@@ -368,9 +249,7 @@ export default function EarlyAccessPage() {
             <div className="pt-4">
               <Link
                 href="/coming-soon"
-                className={`inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-[0.2em] transition-colors ${
-                  isDark ? 'text-neutral-400 hover:text-white' : 'text-neutral-600 hover:text-neutral-950'
-                }`}
+                className="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-[0.2em] transition-colors text-neutral-600 hover:text-neutral-950"
               >
                 <span>← Return to Monolith</span>
                 <ArrowRight className="w-3.5 h-3.5" />
