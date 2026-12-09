@@ -11,6 +11,10 @@ export default function ProductCard({ product }: { product: Product }) {
   const [added, setAdded] = useState(false);
   const [selectedSize, setSelectedSize] = useState<string>(product.sizes?.[0] || 'M');
 
+  const isOnSale = Boolean(
+    product.compareAtPrice && product.compareAtPrice.amount > product.price.amount
+  );
+
   const handleQuickAdd = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
@@ -41,10 +45,28 @@ export default function ProductCard({ product }: { product: Product }) {
       >
         {/* Badge */}
         {product.badge && (
-          <div className="absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 z-10 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-[#580D1A] text-white text-[8px] sm:text-[9px] font-mono uppercase tracking-[0.16em] sm:tracking-[0.2em] font-semibold shadow-xs">
+          <div className="absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 z-10 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/95 text-neutral-900 text-[9px] sm:text-[10px] font-medium tracking-wide shadow-xs">
             {product.badge}
           </div>
         )}
+
+        {/* Sale Tag */}
+        {isOnSale && (
+          <span className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 z-10 text-[10px] sm:text-[11px] font-medium text-red-600 tracking-wide">
+            Sale
+          </span>
+        )}
+
+        {/* Mobile Quick Add (+) */}
+        <button
+          type="button"
+          onClick={handleQuickAdd}
+          disabled={isAdding}
+          aria-label={`Quick add ${product.title}`}
+          className="sm:hidden absolute bottom-2 right-2 z-10 w-9 h-9 flex items-center justify-center rounded-full bg-white/80 backdrop-blur-xs text-neutral-800 hover:text-[#580D1A] active:scale-95 transition-all cursor-pointer"
+        >
+          {added ? <Check className="w-4 h-4 text-[#580D1A]" /> : <Plus className="w-4 h-4" />}
+        </button>
 
         {/* Primary Garment Image */}
         <img
@@ -90,37 +112,47 @@ export default function ProductCard({ product }: { product: Product }) {
 
       {/* Product Details */}
       <div className="flex flex-col space-y-1 px-0.5 sm:px-1">
-        {/* Mobile Compact Layout (Title, Price & + Quick Add matching 2-col reference) */}
-        <div className="flex sm:hidden items-start justify-between gap-2">
-          <Link href={`/products/${product.handle}`} className="min-w-0 flex-1">
-            <h3 className="text-[11px] uppercase tracking-[0.08em] font-semibold text-neutral-900 truncate">
-              {product.title}
-            </h3>
-            <span className="text-[11px] font-mono text-neutral-600 block mt-0.5">
+        {/* Mobile Compact Layout (Title, Color/Subtitle & Anchored Sale Price) */}
+        <Link href={`/products/${product.handle}`} className="flex sm:hidden flex-col min-w-0">
+          <h3 className="text-[12px] font-semibold text-neutral-900 truncate">
+            {product.title}
+          </h3>
+          {(product.colors?.length || product.subtitle) && (
+            <p className="text-[11px] text-neutral-500 truncate mt-0.5">
+              {product.colors?.length
+                ? `${product.colors[0]}  ${product.colors.length} ${product.colors.length === 1 ? 'Color' : 'Colors'}`
+                : product.subtitle}
+            </p>
+          )}
+          <div className="flex items-baseline gap-2 mt-0.5">
+            <span className={`text-[12px] font-mono ${isOnSale ? 'font-semibold text-red-600' : 'font-medium text-neutral-900'}`}>
               {formatPrice(product.price.amount, product.price.currencyCode)}
             </span>
-          </Link>
-          <button
-            type="button"
-            onClick={handleQuickAdd}
-            disabled={isAdding}
-            aria-label={`Quick add ${product.title}`}
-            className="w-7 h-7 shrink-0 flex items-center justify-center rounded-full text-neutral-700 hover:text-[#580D1A] hover:bg-neutral-100 transition-colors cursor-pointer"
-          >
-            {added ? <Check className="w-3.5 h-3.5 text-[#580D1A]" /> : <Plus className="w-3.5 h-3.5" />}
-          </button>
-        </div>
+            {isOnSale && product.compareAtPrice && (
+              <span className="text-[11px] font-mono line-through text-neutral-500">
+                {formatPrice(product.compareAtPrice.amount, product.compareAtPrice.currencyCode || product.price.currencyCode)}
+              </span>
+            )}
+          </div>
+        </Link>
 
-        {/* Desktop Layout (Title on Left, Price on Right + Subtitle + Sizes) */}
+        {/* Desktop Layout (Title on Left, Price + Compare-At on Right + Subtitle + Sizes) */}
         <div className="hidden sm:flex justify-between items-baseline gap-2">
           <Link href={`/products/${product.handle}`} className="truncate">
             <h3 className="text-xs uppercase tracking-[0.16em] font-semibold text-neutral-900 group-hover:text-[#580D1A] transition-colors truncate">
               {product.title}
             </h3>
           </Link>
-          <span className="text-xs font-mono font-medium text-neutral-900 flex-shrink-0">
-            {formatPrice(product.price.amount, product.price.currencyCode)}
-          </span>
+          <div className="flex items-baseline gap-1.5 flex-shrink-0">
+            <span className={`text-xs font-mono ${isOnSale ? 'font-semibold text-red-600' : 'font-medium text-neutral-900'}`}>
+              {formatPrice(product.price.amount, product.price.currencyCode)}
+            </span>
+            {isOnSale && product.compareAtPrice && (
+              <span className="text-[11px] font-mono line-through text-neutral-400">
+                {formatPrice(product.compareAtPrice.amount, product.compareAtPrice.currencyCode || product.price.currencyCode)}
+              </span>
+            )}
+          </div>
         </div>
 
         {product.subtitle && (

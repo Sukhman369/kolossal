@@ -29,6 +29,14 @@ export class MedusaCommerceAdapter implements CommerceAdapter {
     const firstVariant = p.variants?.[0];
     const rawPrice = firstVariant?.calculated_price?.calculated_amount ?? firstVariant?.prices?.[0]?.amount ?? 5490;
     const currency = (firstVariant?.calculated_price?.currency_code || firstVariant?.prices?.[0]?.currency_code || 'INR').toUpperCase();
+    const rawOriginalPrice = firstVariant?.calculated_price?.original_amount;
+    const metadataCompareAt = p.metadata?.compare_at_price ?? p.metadata?.compareAtPrice;
+    const compareAtAmount =
+      typeof rawOriginalPrice === 'number' && rawOriginalPrice > rawPrice
+        ? rawOriginalPrice
+        : metadataCompareAt !== undefined && Number(metadataCompareAt) > rawPrice
+        ? Number(metadataCompareAt)
+        : undefined;
 
     // Dynamically derive sizes and colors from active variants first (so deleted variants never linger in UI)
     const sizeOption = (p.options || []).find((o: any) => o.title?.toLowerCase() === 'size');
@@ -65,6 +73,12 @@ export class MedusaCommerceAdapter implements CommerceAdapter {
         amount: rawPrice,
         currencyCode: currency,
       },
+      compareAtPrice: compareAtAmount
+        ? {
+            amount: compareAtAmount,
+            currencyCode: currency,
+          }
+        : undefined,
       category: p.collection?.title || (p.categories?.[0]?.name) || p.type?.value || 'Streetwear',
       tags: (p.tags || []).map((t: any) => t.value || t),
       badge: (p.metadata?.badge as string) || undefined,

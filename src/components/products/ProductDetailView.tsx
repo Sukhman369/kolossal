@@ -210,10 +210,16 @@ export default function ProductDetailView({
               </p>
             )}
             <div className="flex items-baseline space-x-3 pt-2">
-              <span className="text-2xl font-mono font-bold text-[#580D1A]">
+              <span
+                className={`text-2xl font-mono font-bold ${
+                  product.compareAtPrice && product.compareAtPrice.amount > product.price.amount
+                    ? 'text-red-600'
+                    : 'text-[#580D1A]'
+                }`}
+              >
                 {formatPrice(product.price.amount, product.price.currencyCode)}
               </span>
-              {product.compareAtPrice && (
+              {product.compareAtPrice && product.compareAtPrice.amount > product.price.amount && (
                 <span className="text-sm font-mono line-through text-neutral-400">
                   {formatPrice(product.compareAtPrice.amount, product.compareAtPrice.currencyCode || product.price.currencyCode)}
                 </span>
