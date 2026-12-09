@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Product, formatPrice } from '../../lib/commerce';
+import { Product, formatPrice, getCompareAtPrice } from '../../lib/commerce';
 import { useCart } from '../../context/CartContext';
 import ProductCard from './ProductCard';
 import PincodeDeliveryChecker from './PincodeDeliveryChecker';
@@ -209,22 +209,26 @@ export default function ProductDetailView({
                 {product.subtitle}
               </p>
             )}
-            <div className="flex items-baseline space-x-3 pt-2">
-              <span
-                className={`text-2xl font-mono font-bold ${
-                  product.compareAtPrice && product.compareAtPrice.amount > product.price.amount
-                    ? 'text-red-600'
-                    : 'text-[#580D1A]'
-                }`}
-              >
-                {formatPrice(product.price.amount, product.price.currencyCode)}
-              </span>
-              {product.compareAtPrice && product.compareAtPrice.amount > product.price.amount && (
-                <span className="text-sm font-mono line-through text-neutral-400">
-                  {formatPrice(product.compareAtPrice.amount, product.compareAtPrice.currencyCode || product.price.currencyCode)}
-                </span>
-              )}
-            </div>
+            {(() => {
+              const displayCompareAt = getCompareAtPrice(product.price, product.compareAtPrice);
+              const isOnSale = displayCompareAt.amount > product.price.amount;
+              return (
+                <div className="flex items-baseline space-x-3 pt-2">
+                  <span
+                    className={`text-2xl font-mono font-bold ${
+                      isOnSale ? 'text-red-600' : 'text-[#580D1A]'
+                    }`}
+                  >
+                    {formatPrice(product.price.amount, product.price.currencyCode)}
+                  </span>
+                  {isOnSale && (
+                    <span className="text-sm font-mono line-through text-neutral-400">
+                      {formatPrice(displayCompareAt.amount, displayCompareAt.currencyCode)}
+                    </span>
+                  )}
+                </div>
+              );
+            })()}
           </div>
 
           {/* Color Selection */}

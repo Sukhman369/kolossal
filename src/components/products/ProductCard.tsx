@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Product, formatPrice } from '../../lib/commerce';
+import { Product, formatPrice, getCompareAtPrice } from '../../lib/commerce';
 import { useCart } from '../../context/CartContext';
 import { Plus, Check } from 'lucide-react';
 
@@ -11,9 +11,8 @@ export default function ProductCard({ product }: { product: Product }) {
   const [added, setAdded] = useState(false);
   const [selectedSize, setSelectedSize] = useState<string>(product.sizes?.[0] || 'M');
 
-  const isOnSale = Boolean(
-    product.compareAtPrice && product.compareAtPrice.amount > product.price.amount
-  );
+  const displayCompareAt = getCompareAtPrice(product.price, product.compareAtPrice);
+  const isOnSale = displayCompareAt.amount > product.price.amount;
 
   const handleQuickAdd = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -128,9 +127,9 @@ export default function ProductCard({ product }: { product: Product }) {
             <span className={`text-[12px] font-mono ${isOnSale ? 'font-semibold text-red-600' : 'font-medium text-neutral-900'}`}>
               {formatPrice(product.price.amount, product.price.currencyCode)}
             </span>
-            {isOnSale && product.compareAtPrice && (
+            {isOnSale && (
               <span className="text-[11px] font-mono line-through text-neutral-500">
-                {formatPrice(product.compareAtPrice.amount, product.compareAtPrice.currencyCode || product.price.currencyCode)}
+                {formatPrice(displayCompareAt.amount, displayCompareAt.currencyCode)}
               </span>
             )}
           </div>
@@ -147,9 +146,9 @@ export default function ProductCard({ product }: { product: Product }) {
             <span className={`text-xs font-mono ${isOnSale ? 'font-semibold text-red-600' : 'font-medium text-neutral-900'}`}>
               {formatPrice(product.price.amount, product.price.currencyCode)}
             </span>
-            {isOnSale && product.compareAtPrice && (
+            {isOnSale && (
               <span className="text-[11px] font-mono line-through text-neutral-400">
-                {formatPrice(product.compareAtPrice.amount, product.compareAtPrice.currencyCode || product.price.currencyCode)}
+                {formatPrice(displayCompareAt.amount, displayCompareAt.currencyCode)}
               </span>
             )}
           </div>
